@@ -764,6 +764,13 @@ body.discret.dsc-time .rp-svg .rp-d,body.discret.dsc-time .rp-dv{filter:blur(5px
 body.discret.dsc-oth .rp-svg .rp-n{filter:blur(5px)}
 #print-area.rp-print svg{max-width:100%;height:auto}#print-area .rp-pfig{break-inside:avoid;page-break-inside:avoid}
 .pf-ic.grp-e{color:var(--g);position:relative}.grp-e-b{position:absolute;right:-3px;bottom:-2px;width:7px;height:7px;border-radius:50%;background:var(--g);border:1.5px solid var(--surface)}
+.cb-mont{margin:8px 0 4px;padding:8px 10px;border-radius:8px;background:var(--surface-2);display:grid;gap:6px}
+.cb-mont.on{background:var(--todo-soft)}
+.cb-mont-p{display:flex;align-items:center;gap:8px;font-size:13px}
+.tag-mont{display:inline-block;font-size:11px;font-weight:600;background:var(--todo-soft);color:var(--s-todo);border-radius:8px;padding:1px 7px;margin:3px 0}
+.cy-imp{color:var(--muted);font-weight:600}
+.cy-mont-l{font-size:13px;margin:8px 2px;line-height:1.6}
+td.cy-cell.imp{background:transparent!important;color:var(--muted)}
 .lbl-w{display:flex;align-items:center;gap:4px;min-width:0}
 .lbl-w .lbl{flex:1;min-width:0}
 .ppl-b{border:0;background:transparent;cursor:pointer;color:var(--muted);padding:3px 4px;border-radius:7px;display:inline-flex;align-items:center;flex:none;max-width:60%;overflow:hidden}
@@ -1214,8 +1221,8 @@ const FIREBASE_CONFIG = {
   appId: "1:29403974929:web:d0b19351eb4f058155d0b0"
 };
 const FB_VERSION = '12.16.0';
-const APP_VERSION = '1.66.0';
-const APP_DATE = '20/11/2026';
+const APP_VERSION = '1.67.0';
+const APP_DATE = '04/12/2026';
 /* =========================================================
    Utilitaires
    ========================================================= */
@@ -1273,7 +1280,7 @@ function cliCyState(c) {
   if (_cliSt.m.has(c.id)) return _cliSt.m.get(c.id);
   let st = null;
   try {
-    const mk = defaultCycleMonth(), row = cyRow(mk, c.id);
+    const mk = defaultCycleMonth(), row = cyRowE(mk, c); if (!cyInCycle(c, mk)) return '';
     if (cyClosed(mk) || cyRowDone(mk, c, row)) st = 'fin';
     else { const ss = ['rec', 'env', 'val', 'vir', 'dep', 'dsn'].map(f => cyState(mk, c, row, f).st); st = ss.includes('late') ? 'late' : ss.includes('warn') ? 'warn' : Object.keys(row).length ? 'cours' : null; }
   } catch (e) { st = null; }
@@ -2908,7 +2915,7 @@ function cbTileHTML(x, mk, today) {
     <div class="t1">${cliIc(x.id)}<span class="nm dsc-n">${esc(x.name)}</span>${motherMark(x)}</div>
     <div class="t2">${x.code ? `<span class="mono">n° ${esc(x.code)}</span>` : ''}${g ? grpTag(g) : ''}${mine ? '' : `<span>${owner ? 'portef. ' + esc(owner) : 'hors portefeuille'}</span>`}</div>
     <div class="ccn ${ccn ? '' : 'none'}" title="${ccn ? esc((ccn.i != null ? 'IDCC ' + idccStr(ccn.i) + ' — ' : '') + ccn.t) : ''}">${ccn ? (ccn.i != null && !ccnIsNone(ccn) ? `<b class="mono">${idccStr(ccn.i)}</b> ` : '') + esc(ccnShort(ccn)) + ((b.ccn || []).some(k => k.i != null && ccnOld(ccnOf(k.i))) ? ' <span class="ccn-oldw" style="display:inline" title="Une convention de ce dossier n’est plus en vigueur">⚠</span>' : '') + (b.ccn.length > 1 ? ` <span class="muted">+${b.ccn.length - 1}</span>` : '') : 'Convention collective non renseignée'}</div>
-    ${UI._cbFound && UI._cbFound.get(x.id) ? `<div class="cb-found" title="Trouvé dans le carnet">🔎 ${esc(UI._cbFound.get(x.id))}</div>` : ''}${(() => { const L = spOf(b); return L.length ? `<div class="sp-tags" title="Salariés particuliers : ${esc(L.map(k => SP_L[k][1]).join(', '))}">${L.slice(0, 6).map(k => `<span>${esc(SP_L[k][2])}</span>`).join('')}${L.length > 6 ? `<span>+${L.length - 6}</span>` : ''}</div>` : ''; })()}<div class="cb-badges">${eb ? `<span class="cb-b">${eb} BS</span>` : ''}${open.length ? `<span class="cb-b ${late ? 'late' : dueNow ? 'warn' : ''}" title="Points en cours${late ? ' (dont ' + late + ' en retard)' : ''}">${open.length} point${open.length > 1 ? 's' : ''} en cours</span>` : ''}${al ? `<span class="cb-b cb-sens" title="Alertes salariés actives">${al} alerte${al > 1 ? 's' : ''}</span>` : ''}${nv ? `<span class="cb-b" title="Prochaine date de virement du calendrier">virement ${fmtDate(parseDay(nv)).slice(0, 5)}</span>` : ''}${rel ? `<span class="cb-b cb-sens ${rel === 'fluide' ? 'rel-fluide' : rel === 'difficile' ? 'late' : 'warn'}" title="Relation client">${esc(CB_REL.find(r => r[0] === rel)[1])}</span>` : ''}</div>
+    ${montTag(x)}${UI._cbFound && UI._cbFound.get(x.id) ? `<div class="cb-found" title="Trouvé dans le carnet">🔎 ${esc(UI._cbFound.get(x.id))}</div>` : ''}${(() => { const L = spOf(b); return L.length ? `<div class="sp-tags" title="Salariés particuliers : ${esc(L.map(k => SP_L[k][1]).join(', '))}">${L.slice(0, 6).map(k => `<span>${esc(SP_L[k][2])}</span>`).join('')}${L.length > 6 ? `<span>+${L.length - 6}</span>` : ''}</div>` : ''; })()}<div class="cb-badges">${eb ? `<span class="cb-b">${eb} BS</span>` : ''}${open.length ? `<span class="cb-b ${late ? 'late' : dueNow ? 'warn' : ''}" title="Points en cours${late ? ' (dont ' + late + ' en retard)' : ''}">${open.length} point${open.length > 1 ? 's' : ''} en cours</span>` : ''}${al ? `<span class="cb-b cb-sens" title="Alertes salariés actives">${al} alerte${al > 1 ? 's' : ''}</span>` : ''}${nv ? `<span class="cb-b" title="Prochaine date de virement du calendrier">virement ${fmtDate(parseDay(nv)).slice(0, 5)}</span>` : ''}${rel ? `<span class="cb-b cb-sens ${rel === 'fluide' ? 'rel-fluide' : rel === 'difficile' ? 'late' : 'warn'}" title="Relation client">${esc(CB_REL.find(r => r[0] === rel)[1])}</span>` : ''}</div>
   </button>`;
 }
 const grpTitle = g => /^groupe\b/i.test(g.name.trim()) ? g.name : 'Groupe ' + g.name;
@@ -2927,7 +2934,7 @@ function cbFilterHTML(base, ff) { // filtre des tuiles (v1.37.0) : points en cou
   const spc = {}; for (const x of base) for (const k of spOf(cbPeek(x))) spc[k] = (spc[k] || 0) + 1; const spOpts = SP_ALL.filter(x => spc[x[0]]).map(x => o('sp:' + x[0], x[1] + ' (' + spc[x[0]] + ')')).join('');
   const tmc = new Map(); for (const x of base) for (const t of teamOf(x)) tmc.set(t.x.id, (tmc.get(t.x.id) || 0) + 1);
   const tmOpts = [...tmc.entries()].map(([id, n]) => [personOf(id), n]).filter(z => z[0]).sort((a, b) => a[0].name.localeCompare(b[0].name, 'fr')).map(([x, n]) => o('tm:' + x.id, x.name + ' (' + n + ')')).join('');
-  return `<select id="cb-ff" title="Filtrer les dossiers" class="${ff ? 'on' : ''}">${o('', 'Tous les dossiers')}${tmOpts ? `<optgroup label="Équipe : avec le collègue">${tmOpts}</optgroup>` : ''}${o('pts', 'Avec points en cours')}${o('al', 'Avec alertes salariés')}${o('rel', 'Relation à surveiller ou difficile')}${o('noccn', 'Sans convention renseignée')}${o('oldccn', 'Convention plus en vigueur')}${spOpts ? `<optgroup label="Salariés particuliers">${spOpts}</optgroup>` : ''}${lst.length ? `<optgroup label="Convention collective">${lst.map(([key, e]) => o('ccn:' + key, (e.k.i != null && !ccnIsNone(e.k) ? idccStr(e.k.i) + ' · ' : '') + ccnShort(e.k) + ' (' + e.n + ')')).join('')}</optgroup>` : ''}</select>`;
+  return `<select id="cb-ff" title="Filtrer les dossiers" class="${ff ? 'on' : ''}">${o('', 'Tous les dossiers')}${tmOpts ? `<optgroup label="Équipe : avec le collègue">${tmOpts}</optgroup>` : ''}${base.some(x => x.mont && x.mont.on) ? o('mont', 'En montage') : ''}${o('pts', 'Avec points en cours')}${o('al', 'Avec alertes salariés')}${o('rel', 'Relation à surveiller ou difficile')}${o('noccn', 'Sans convention renseignée')}${o('oldccn', 'Convention plus en vigueur')}${spOpts ? `<optgroup label="Salariés particuliers">${spOpts}</optgroup>` : ''}${lst.length ? `<optgroup label="Convention collective">${lst.map(([key, e]) => o('ccn:' + key, (e.k.i != null && !ccnIsNone(e.k) ? idccStr(e.k.i) + ' · ' : '') + ccnShort(e.k) + ' (' + e.n + ')')).join('')}</optgroup>` : ''}</select>`;
 }
 function openNewDossier() {
   const m = modal(`<div class="modal-h"><h3>Nouveau dossier</h3><button class="icon" data-close>${ICON.close}</button></div>
@@ -3093,6 +3100,7 @@ document.addEventListener('click', ev => { const z = ev.target.closest('[data-ui
 document.addEventListener('click', ev => { if (ev.target.closest('#dsc-btn')) toggleDsc(); else if (ev.target.closest('#help-btn')) openHelp(); else if (ev.target.closest('#ver')) openNews(null); });
 /* ---------- Nouveautés de la version et aide par écran (v1.45.0) ---------- */
 const NEWS = [
+  ['1.67.0', '04/12/2026', ['Carnet : option « En montage » avec un mois de passage en production. Un dossier en montage reste hors de Mon cycle, des rappels, de la progression et de la Charge à venir jusqu’à ce mois ; étiquette sur sa tuile, filtre « En montage », ligne sous le tableau de Mon cycle et rappel « entre dans votre cycle de paie ce mois-ci ».', 'Mon cycle : une date posée sur une étape valide les étapes précédentes non renseignées (réception, prépa, 1er envoi, validation, fichier de virement, dépôt, DSN) : plus de rappel ni d’alerte pour elles, une coche ✓ discrète à la place (cliquer permet quand même de saisir une date).']],
   ['1.66.0', '20/11/2026', ['Mon cycle : la colonne « Fichier vir. » note l’envoi du fichier de virement ; la date effective des virements est celle du calendrier des virements du carnet (dossier ou groupe). Le dépôt « le lendemain des virements » et les autres échéances qui en dépendent (date des virements des modèles de messages) suivent la date effective, et non plus la date d’envoi du fichier.', 'Sans date au calendrier, la date d’envoi du fichier reste utilisée ; un fichier envoyé après la date prévue décale la date effective. Les info-bulles indiquent d’où vient la date.']],
   ['1.65.0', '17/11/2026', ['Progression du cycle de paie en deux jalons : 1 · bulletins confirmés (validés par le client quand la validation est demandée, sinon envoyés), 2 · DSN déposées, comptés en bulletins (en dossiers si un nombre de bulletins manque).', 'Le disque du mois de l’onglet Mon cycle et l’historique des cycles se remplissent à moitié par chaque jalon. Le dépôt des bulletins ne compte plus dans la progression ni pour « dossier terminé » (il reste une colonne et un rappel).']],
   ['1.64.0', '17/11/2026', ['Saisir du temps pour un groupe : choisissez « Groupe … » dans la barre du chrono, la saisie manuelle, la fin d’appel ou la modification d’une saisie, tapez « 1h groupe Dupont réunion DRH » dans la barre de commande, ou lancez « Chrono du groupe » depuis son carnet.', 'La saisie reste sur le groupe ; le récap à reporter la répartit en une ligne par dossier (avec son n°) au prorata des bulletins du mois, à parts égales s’ils sont inconnus, avec la mention « (groupe …) ». Rapports : filtre « Temps de groupe » (sur le groupe ou répartis sur les dossiers). Facturation et tarifs par défaut : ceux de la société mère.']],
@@ -3787,6 +3795,16 @@ function intPick(anchor, o) { // rattacher des interlocuteurs existants au dossi
   openPplPick(anchor, { title: isG ? 'Interlocuteurs du groupe' : 'Interlocuteurs du dossier', filter: x => pKind(x) !== 'col', sel: S.meta.persons.filter(x => (x[f] || []).includes(o.id)).map(x => x.id), cid: isG ? null : o.id,
     onChange: l => { for (const x of S.meta.persons) { if (pKind(x) === 'col') continue; const has = (x[f] || []).includes(o.id); if (l.includes(x.id) && !has) x[f] = [...(x[f] || []), o.id]; else if (!l.includes(x.id) && has) { x[f] = x[f].filter(i => i !== o.id); if (!x[f].length) delete x[f]; } } touchMeta(); } });
 }
+function montTxt(c) { const m = c.mont; if (!m || !m.on) return ''; const cur = defaultCycleMonth();
+  return !m.prod ? 'Hors du cycle de paie tant qu’aucun mois de production n’est renseigné.' : m.prod <= cur ? 'En production depuis le cycle de ' + mkLabel(m.prod) + ' : le dossier fait partie de votre cycle de paie.' : 'Entrera dans votre cycle de paie au cycle de ' + mkLabel(m.prod) + ' ; d’ici là, il n’apparaît ni dans Mon cycle, ni dans les rappels, ni dans la Charge à venir.'; }
+function montHTML(c) { const m = c.mont || {}, on = !!m.on;
+  return `<div class="cb-mont ${on ? 'on' : ''}"><label class="chk"><input type="checkbox" data-cbmont ${on ? 'checked' : ''}> <b>En montage</b> (dossier en cours de mise en place, hors cycle de paie)</label>${on ? `<label class="cb-mont-p">Passage en production : <input type="month" data-cbprod value="${esc(m.prod || '')}"></label><div class="cb-hint">${esc(montTxt(c))}</div>` : ''}</div>`; }
+const montTag = c => { const m = c.mont; if (!m || !m.on) return ''; const cur = defaultCycleMonth(); if (m.prod && m.prod <= cur) return ''; return `<span class="tag-mont" title="${esc(montTxt(c))}">En montage${m.prod ? ' · production en ' + MONTHS_L[+m.prod.slice(5) - 1] + ' ' + m.prod.slice(0, 4) : ''}</span>`; };
+function montTodo(today) { // passage en production : rappel la première semaine du mois de production
+  const cur = monthKey(today), items = []; if (new Date(today).getDate() > 10) return items;
+  for (const c of S.meta.clients) if (!c.deletedAt && !c.archived && isMine(c) && c.mont && c.mont.on && c.mont.prod === cur && c.mont.seen !== cur) items.push({ mk: cur, cid: c.id, f: 'mont', txt: '🚀 ' + c.name + ' entre dans votre cycle de paie ce mois-ci (fin du montage)', d: today });
+  return items;
+}
 /* ---------- Copie d'un carnet (v1.44.0) : à la création d'un dossier ou depuis un carnet existant ----------
    Seuls les champs vides du dossier de destination sont complétés ; listes (points, journal) ajoutées ; interlocuteurs rattachés aux deux dossiers. */
 const CBCP = [['grp', 'Groupe', 1], ['ccn', 'Convention collective', 1], ['cycle', 'Paramètres du cycle de paie', 1], ['prat', 'Pratiques et particularités', 1], ['sp', 'Salariés particuliers', 1], ['ann', 'Calendrier annuel', 1], ['tarifs', 'Tarifs particuliers et facturation par défaut', 1], ['vir', 'Calendriers de réception et des virements', 1],
@@ -4004,6 +4022,7 @@ function renderCarnet() {
   const nMine = all.filter(isMine).length;
   const mk0 = defaultCycleMonth(), ff = UI.cb.ff || '';
   const ffOk = x => { if (!ff) return true; const b = cbPeek(x), cc = b.ccn || [];
+    if (ff === 'mont') return !!(x.mont && x.mont.on) && !cyInCycle(x, defaultCycleMonth());
     if (ff === 'pts') return (b.points || []).some(p => !p.done);
     if (ff === 'al') return alActive(x, mk0).length > 0;
     if (ff === 'rel') return ['surveiller', 'difficile'].includes(b.rel && b.rel.lvl);
@@ -4119,6 +4138,7 @@ function renderCarnetDossier(body, c) {
   // Identité et conventions collectives
   html += `<i data-b="ident"></i><h2>Identité et convention collective</h2><div class="card cb-sec">
     <dl class="cb-kv"><dt>Raison sociale</dt><dd>${esc(c.name)}</dd><dt>N° de dossier</dt><dd>${esc(c.code || '—')}</dd>${c.siret ? `<dt>SIRET</dt><dd class="mono">${esc(fmtSiret(c.siret))}</dd>` : ''}<dt>Groupe</dt><dd>${g ? grpTag(g) : '—'}</dd><dt>Bulletins (cycle de ${esc(MONTHS_L[+mk.slice(5) - 1])})</dt><dd>${effBs(mk, c.id).n ?? '—'}</dd></dl>
+    ${montHTML(c)}
     ${b.ccn.map((k, i) => { const r = k.i != null ? ccnOf(k.i) : null; const br = k.b || (r && r[4]) || ''; return `<div class="cb-ccn" data-ccn="${i}"><span class="ci">${k.i != null ? idccStr(k.i) : '—'}</span><div class="ct">${esc(k.t)}<div class="cs">${ccnIsNone(k) ? 'Code IDCC 9999 à déclarer en DSN · seules les règles du Code du travail s’appliquent (et les accords d’entreprise éventuels)' : (k.i != null ? 'IDCC ' + idccStr(k.i) : 'Convention non répertoriée (saisie libre)') + (br ? ' · brochure JO n° ' + esc(br) : '') + ` · <a href="${esc(ccnUrl(k))}" target="_blank" rel="noopener">Voir sur Légifrance ↗</a>` + (ccnOld(r) ? `<div class="ccn-oldw">⚠ ${esc(ccnOldTxt(r))}${r[6] && ccnOf(r[6]) && !b.ccn.some(x => x.i === r[6]) ? ` <button type="button" class="btn sm" data-cba="ccnrepl">Remplacer par l’IDCC ${idccStr(r[6])}</button>` : ''}</div>` : '')}</div></div><button class="icon xs" data-cba="ccndel" title="Retirer cette convention">${ICON.trash}</button></div>`; }).join('')}
     ${b.ccn.some(ccnIsNone) ? '' : `<div class="ccn-search"><input id="ccn-q" placeholder="${b.ccn.length ? 'Ajouter une autre convention collective' : 'Convention collective'} : nom, IDCC (ex. 1486) ou n° de brochure JO (ex. 3018)" autocomplete="off"><div class="ccn-res" id="ccn-res" hidden></div></div>
     <div class="cb-hint">Liste du ministère du Travail (${ccnDateTxt(CCN_DATE)}) : ${CCN_LIST.filter(r => r[5] === 1).length} conventions en vigueur et ${CCN_LIST.filter(ccnOld).length} anciennes ; plusieurs conventions possibles (ex. établissements différents). Introuvable ? Tapez son nom puis choisissez « Ajouter tel quel ». Vérifiez toujours la convention applicable sur Légifrance.${b.ccn.length ? '' : ' <button type="button" class="btn sm ghost" data-cba="ccnnone">Dossier sans convention collective (Code du travail)</button>'}</div>`}</div>`;
@@ -4249,6 +4269,8 @@ function bindCarnet() {
       touchMeta(); cbSaved(); return;
     }
     if (t.dataset.cbsp) { const b = cbOf(c), set = new Set(spOf(b)); if (t.checked) set.add(t.dataset.cbsp); else set.delete(t.dataset.cbsp); delete b.fj; b.sp = [...set]; if (!b.sp.length) delete b.sp; touchMeta(); cbSaved(); return; }
+    if (t.hasAttribute && t.hasAttribute('data-cbmont') && c) { if (t.checked) c.mont = { ...(c.mont || {}), on: true }; else delete c.mont; touchMeta(); return; }
+    if (t.hasAttribute && t.hasAttribute('data-cbprod') && c) { c.mont = { ...(c.mont || {}), on: true, prod: t.value || null }; touchMeta(); cbSaved(); return; }
     if (t.dataset.cal && c) { calSet(c, t.dataset.cal, t.dataset.calm, t.value); touchMeta(); cbSaved(); return; }
     if (t.dataset.vir) { const b = cbOf(c); if (t.value) b.vir[t.dataset.vir] = t.value; else delete b.vir[t.dataset.vir]; touchMeta(); cbSaved(); return; }
     if (t.dataset.cba === 'ptdone') { const id = t.closest('[data-pt]').dataset.pt; cbPointDone(c.id, id, t.checked); return; }
@@ -5316,7 +5338,7 @@ function lissGroups(k, groups) {
 const CY_STEP_L = { rec: 'réception des variables', env: '1er envoi', val: 'validation client', vir: 'envoi du fichier de virement', dep: 'dépôt des bulletins', dsn: 'DSN' };
 function cyNextStep(c) {
   if (!c || !isMine(c)) return null;
-  const mk = defaultCycleMonth(), row = cyRow(mk, c.id);
+  const mk = defaultCycleMonth(), row = cyRowE(mk, c);
   for (const f of ['rec', 'env', 'val', 'vir', 'dep', 'dsn']) { if (row[f]) continue; const st = cyState(mk, c, row, f).st; if (st === 'na' || st === 'auto') continue; return { f, mk }; }
   return null;
 }
@@ -5497,8 +5519,23 @@ function cyPut(o, full) { // enregistre les valeurs voulues en ne gardant que le
   if (Object.keys(own).length) o.cy = own; else delete o.cy;
 }
 const cyExc = c => { if (!c || isGroupObj(c) || !groupOf(c.group)) return []; const base = cyBase(c), own = c.cy || {}; return Object.keys(own).filter(k => !(k === 'notes' && !own[k]) && !jEq(own[k], base[k])); };
-const cyClients = () => S.meta.clients.filter(c => !c.deletedAt && !c.archived && isMine(c)).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+/* Dossier « en montage » (v1.67.0) : client.mont = { on: true, prod: 'AAAA-MM' | null } ; hors du cycle de paie jusqu'au mois de production. */
+const cyInCycle = (c, mk) => !(c.mont && c.mont.on) || (!!c.mont.prod && (!mk || mk >= c.mont.prod));
+const cyMontage = (c, mk) => !!(c.mont && c.mont.on) && !cyInCycle(c, mk);
+const cyClients = mk => S.meta.clients.filter(c => !c.deletedAt && !c.archived && isMine(c) && (!mk || cyInCycle(c, mk))).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
 const cyRow = (mk, cid) => (S.cycles[mk] && S.cycles[mk].rows && S.cycles[mk].rows[cid]) || {};
+/* Étapes validées implicitement (v1.67.0) : une date posée sur une étape vaut pour toutes les étapes précédentes non renseignées
+   (réception → prépa → 1er envoi → validation → fichier de virement → dépôt → DSN), sauf les étapes non concernées.
+   cyRowE renvoie une copie de la ligne avec ces étapes complétées (row._imp[f] = étape qui les valide) : jamais enregistrée. */
+const CY_ORDER = ['rec', 'prep', 'env', 'val', 'vir', 'dep', 'dsn'];
+function cyRowE(mk, c) {
+  const raw = cyRow(mk, c.id), p = cyOf(c), row = { ...raw }; let later = null, by = null;
+  for (let i = CY_ORDER.length - 1; i >= 0; i--) { const f = CY_ORDER[i];
+    if (raw[f]) { later = raw[f]; by = f; continue; }
+    const na = (f === 'val' && !p.valid) || (f === 'vir' && ['client', 'nc'].includes(p.vir)) || (f === 'dep' && p.dep === 'nc');
+    if (later && !na) { row[f] = later; (row._imp ||= {})[f] = by; } }
+  return row;
+}
 const isoDay = ms => dayKey(ms);
 const dOf = iso => iso ? parseDay(iso) : null;
 function cySet(mk, cid, patch) {
@@ -5647,9 +5684,9 @@ function cySetClosed(mk, v, manual = false) {
 }
 // Progression du portefeuille sur un cycle
 function cyProgress(mk) {
-  const cs = cyClients(), g = { n: cs.length, env: [0, 0], vir: [0, 0], dep: [0, 0], bsDep: [0, 0], dsn: [0, 0], val: [0, 0], bsDsn: 0, fin: 0, bs: 0, touched: 0, noBs: 0, conf: [0, 0], bsConf: [0, 0], noBsAll: 0 };
+  const cs = cyClients(mk), g = { n: cs.length, env: [0, 0], vir: [0, 0], dep: [0, 0], bsDep: [0, 0], dsn: [0, 0], val: [0, 0], bsDsn: 0, fin: 0, bs: 0, touched: 0, noBs: 0, conf: [0, 0], bsConf: [0, 0], noBsAll: 0 };
   for (const c of cs) {
-    const row = cyRow(mk, c.id), p = cyOf(c), n = effBs(mk, c.id).n || 0;
+    const row = cyRowE(mk, c), p = cyOf(c), n = effBs(mk, c.id).n || 0;
     if (Object.keys(row).length) g.touched++;
     g.bs += n;
     g.env[1]++; if (row.env || (p.rec === 'robot' && row.dsn)) g.env[0]++;
@@ -5714,7 +5751,8 @@ function cyTodo() {
   for (const mk of [prevMk(cur), cur]) {
     if (cyClosed(mk)) continue;
     for (const c of cs) {
-      const row = cyRow(mk, c.id), p = cyOf(c), due = cyDue(mk, c, row), when = mk === cur ? '' : ' (cycle de ' + MONTHS_L[+mk.slice(5) - 1] + ')';
+      if (!cyInCycle(c, mk)) continue;
+      const row = cyRowE(mk, c), p = cyOf(c), due = cyDue(mk, c, row), when = mk === cur ? '' : ' (cycle de ' + MONTHS_L[+mk.slice(5) - 1] + ')';
       const add = (f, txt, d) => items.push({ mk, cid: c.id, f, txt: txt + when, late: d && today > d, d });
       if (mk === cur && p.rec !== 'var' && !row.env && due.env && today >= addDays(due.env, -1)) add('env', 'Paie automatique à envoyer — ' + c.name, due.env);
       if (p.rec === 'var' && row.rec && !row.env) { const al = cyEnvAlert(c, row); if (al && today >= al) items.push({ mk, cid: c.id, f: 'env', txt: '1er envoi à faire — ' + c.name + ' (variables reçues le ' + fmtDate(dOf(row.rec)).slice(0, 5) + ')' + when, late: true, d: al }); }
@@ -5730,7 +5768,7 @@ function cyTodo() {
   }
   // Alertes salariés « à valider » dont le déclencheur est atteint et non encore validées (cycle en cours et cycle précédent)
   for (const mk of [prevMk(cur), cur]) {
-    for (const c of cs) { const row = cyRow(mk, c.id); for (const a of alActive(c, mk)) if (alState(mk, c, row, a).st === 'due') items.push({ mk, cid: c.id, f: 'al', aid: a.id, txt: 'Alerte salarié — ' + c.name + ' : ' + a.name + (a.tag ? ' (' + a.tag + ')' : '') + (mk === cur ? '' : ' (cycle de ' + MONTHS_L[+mk.slice(5) - 1] + ')') }); }
+    for (const c of cs) { if (!cyInCycle(c, mk)) continue; const row = cyRow(mk, c.id); for (const a of alActive(c, mk)) if (alState(mk, c, row, a).st === 'due') items.push({ mk, cid: c.id, f: 'al', aid: a.id, txt: 'Alerte salarié — ' + c.name + ' : ' + a.name + (a.tag ? ' (' + a.tag + ')' : '') + (mk === cur ? '' : ' (cycle de ' + MONTHS_L[+mk.slice(5) - 1] + ')') }); }
   }
   // Points en cours du carnet de bord arrivés à échéance (tous les dossiers)
   for (const c of S.meta.clients) {
@@ -5742,7 +5780,7 @@ function cyTodo() {
     for (const pt of (g.cb && g.cb.points) || []) if (!pt.done && pt.due && today >= parseDay(pt.due)) items.push({ mk: cur, gid: g.id, f: 'pt', pid: pt.id, txt: 'Point en cours — ' + grpTitle(g) + ' : ' + pt.t + ' (échéance le ' + fmtDate(parseDay(pt.due)).slice(0, 5) + ')', late: today > parseDay(pt.due), d: parseDay(pt.due) });
   }
   // Calendrier annuel des dossiers (v1.57.0)
-  items.push(...annTodo(today));
+  items.push(...annTodo(today), ...montTodo(today));
   // Notes rapides dont le rappel est arrivé (v1.54.0)
   for (const n of notesOpen()) if (n.due && today >= parseDay(n.due)) items.push({ mk: cur, cid: n.cid && clientOf(n.cid) ? n.cid : null, f: 'note', nid: n.id, txt: '🗒 Note — ' + (n.cid && clientOf(n.cid) ? clientOf(n.cid).name + ' : ' : '') + n.t + (n.due < dayKey(today) ? ' (rappel du ' + fmtDate(parseDay(n.due)).slice(0, 5) + ')' : ''), late: n.due < dayKey(today) });
   // Campagne de la DSN d'avril
@@ -5756,6 +5794,7 @@ function cyTodo() {
 // Action « Fait » d'un rappel du jour (Mon cycle et Ma journée)
 function cyTodoDo(t) {
   if (t.f === 'rel') { const r0 = cyRow(t.mk, t.cid); cySet(t.mk, t.cid, { rel: isoDay(Date.now()), relN: (r0.relN || (r0.rel ? 1 : 0)) + 1 }); toast('Relance notée (« R »)', 'Annuler', () => cySet(t.mk, t.cid, { rel: r0.rel || null, relN: r0.relN || null })); return; }
+  if (t.f === 'mont') { const c = clientOf(t.cid); if (c && c.mont) { c.mont.seen = t.mk; touchMeta(); } return; }
   if (t.f === 'ann') { const c = clientOf(t.cid); if (c) { annSetDone(c, t.key, true); toast('Noté comme fait', 'Annuler', () => annSetDone(c, t.key, false)); } return; }
   if (t.f === 'note') { const n = notesL().find(x => x.id === t.nid); if (n) noteDone(n); return; }
   if (t.f === 'pt') { cbPointDone(t.cid || t.gid, t.pid, true); toast('Point clos', 'Annuler', () => cbPointDone(t.cid || t.gid, t.pid, false)); return; }
@@ -5763,7 +5802,7 @@ function cyTodoDo(t) {
   cySet(t.mk, t.cid, { [t.f]: isoDay(Date.now()) });
   toast('Noté comme fait aujourd’hui', 'Annuler', () => cySet(t.mk, t.cid, { [t.f]: null }));
 }
-const cyTodoLbl = t => t.f === 'ann' ? 'Fait' : t.f === 'note' ? 'Traitée' : t.f === 'rel' ? 'Relance faite' : t.f === 'val' ? 'Validée aujourd’hui' : t.f === 'al' ? 'Traité' : t.f === 'pt' ? 'Point clos' : 'Fait aujourd’hui';
+const cyTodoLbl = t => t.f === 'mont' ? 'Vu' : t.f === 'ann' ? 'Fait' : t.f === 'note' ? 'Traitée' : t.f === 'rel' ? 'Relance faite' : t.f === 'val' ? 'Validée aujourd’hui' : t.f === 'al' ? 'Traité' : t.f === 'pt' ? 'Point clos' : 'Fait aujourd’hui';
 // Échéances des prochains jours (Ma journée, v1.38.0) : cycle en cours et précédent, dossiers de mon portefeuille
 function cyUpcoming(days = 7) {
   const today = startOfDay(Date.now()), lim = addDays(today, days), cur = monthKey(today), out = [];
@@ -5771,7 +5810,8 @@ function cyUpcoming(days = 7) {
   for (const mk of [prevMk(cur), cur]) {
     if (cyClosed(mk)) continue;
     for (const c of cyClients()) {
-      const row = cyRow(mk, c.id), p = cyOf(c), due = cyDue(mk, c, row), add = (d, txt) => { if (d && d > today && d <= lim) { const [k, nm] = txt.split(' — '); out.push({ d, txt, k, nm, cid: c.id, mk }); } };
+      if (!cyInCycle(c, mk)) continue;
+      const row = cyRowE(mk, c), p = cyOf(c), due = cyDue(mk, c, row), add = (d, txt) => { if (d && d > today && d <= lim) { const [k, nm] = txt.split(' — '); out.push({ d, txt, k, nm, cid: c.id, mk }); } };
       for (const f of ['env', 'vir', 'dep', 'dsn']) if (!row[f] && due[f] && cyState(mk, c, row, f).st !== 'na') add(due[f], L[f] + ' — ' + c.name);
       if (p.rec === 'var' && !row.rec && mk === cur) add(cyRelDates(mk, c).rel, 'Relance des variables — ' + c.name);
       if (p.rec === 'var' && row.rec && !row.env) add(cyEnvAlert(c, row), '1er envoi attendu — ' + c.name);
@@ -5796,7 +5836,8 @@ function cyForecast(from, to) {
   for (let mk = prevMk(prevMk(monthKey(from))); mk <= last; mk = nextMk(mk)) {
     if (cyClosed(mk)) continue;
     for (const c of cyClients()) {
-      const p = cyOf(c), row = cyRow(mk, c.id), sim = { ...row };
+      if (!cyInCycle(c, mk)) continue;
+      const p = cyOf(c), row = cyRowE(mk, c), sim = { ...row };
       if (p.rec === 'var' && !row.rec) { const r = cyRelDates(mk, c), d = r.usual || r.rel; add(d, 'rec', c, mk, r.usual ? null : { approx: 1 }); if (d) sim.rec = isoDay(d); }
       if (!row.env) { const d = p.rec !== 'var' ? cyDue(mk, c, sim).env : sim.rec ? addWorkdays(dOf(sim.rec), Math.max(1, cyEnvDelay(c) || 0)) : null; add(d, 'env', c, mk); if (d) sim.env = isoDay(d); }
       if (p.valid && !row.val) { const ls = cyLastSend(sim), d = ls ? addWorkdays(ls, Math.max(1, cyValDelay(c) || 0)) : null; add(d, 'val', c, mk); if (d) sim.val = isoDay(d); }
@@ -5928,11 +5969,14 @@ function cyCellHTML(mk, c, row, f) {
   const s = cyState(mk, c, row, f);
   let txt = '';
   if (f === 'corr') { const arr = row.corr || []; txt = arr.length ? cyLabel(arr[arr.length - 1], mk) + (arr.length > 1 ? `<sup>×${arr.length}</sup>` : '') : ''; }
+  else if (row._imp && row._imp[f]) txt = '<span class="cy-imp">✓</span>';
   else if (f === 'rec' && row.rec) txt = (row.rel ? '<span class="cy-r">R</span>' : '') + cyLabel(row.rec, mk);
   else if (f === 'rec' && row.rel) txt = '<span class="cy-r">R</span>';
+  else if (row._imp && row._imp[f]) txt = '<span class="cy-imp">✓</span>';
   else if (row[f]) txt = cyLabel(row[f], mk);
   else if (s.label) txt = `<span class="cy-lbl">${esc(s.label)}</span>`;
   const title = [s.tip, row[f] && f !== 'corr' ? 'Fait le ' + fmtDate(dOf(row[f])) : '', f === 'rec' && row.rec && row.rel ? 'après relance le ' + fmtDate(dOf(row.rel)) : '', f === 'corr' && (row.corr || []).length ? 'Corrections : ' + row.corr.map(x => fmtDate(dOf(x)).slice(0, 5)).join(', ') : ''].filter(Boolean).join(' · ');
+  if (row._imp && row._imp[f]) return `<td class="cy-cell st-done imp" data-cell="${f}" title="${esc('Validé par l’étape « ' + CY_STEP_L[row._imp[f]] + ' » du ' + fmtDate(dOf(row[f])) + ' — cliquer pour saisir une date')}">${txt}</td>`;
   return `<td class="cy-cell st-${s.st}" data-cell="${f}" title="${esc(title || 'Cliquer pour poser la date du jour')}">${txt}</td>`;
 }
 const CY_TRI = { '': '', ok: 'OK', nc: 'NC', exo: 'Exo' };
@@ -5950,10 +5994,10 @@ function openCyCols(anchor) {
 }
 function renderCycle(P) {
   cyMigrateLegacy();
-  const mk = P.cmonth, cs = cyClients(), [yy, mm] = mk.split('-').map(Number);
+  const mk = P.cmonth, cs = cyClients(mk), [yy, mm] = mk.split('-').map(Number);
   const monthLabel = MONTHS_L[mm - 1] + ' ' + yy, isApril = mm === 4, cur = monthKey(Date.now());
   const q = norm(P.cq || '');
-  let rows = cs.map(c => ({ c, row: cyRow(mk, c.id) }));
+  let rows = cs.map(c => ({ c, row: cyRowE(mk, c) }));
   const nAll = rows.length, done = rows.filter(r => cyRowDone(mk, r.c, r.row));
   const bs = rows.reduce((a, r) => a + (effBs(mk, r.c.id).n || 0), 0);
   const prevBs = cs.reduce((a, c) => a + (effBs(prevMk(mk), c.id).n || 0), 0);
@@ -5973,7 +6017,7 @@ function renderCycle(P) {
     <input id="cy-q" placeholder="Rechercher un dossier…" value="${esc(P.cq || '')}" autocomplete="off" style="min-width:200px">
     <button class="btn sm" data-cy="cols" title="Colonnes affichées sur cet appareil">Colonnes ▾</button>
     <button class="btn sm" data-cy="copy">${ICON.copy} Copier pour Excel</button></div>`;
-  if (todo.length) html += `<i data-b="afaire"></i><h2>📌 À faire aujourd’hui (${todo.length})</h2><div class="card cy-todo"><div class="cy-todo-list">${todo.map((t, i) => `<div class="cy-todo-i ${t.late ? 'late' : ''} ${t.campaign ? 'camp' : ''}" data-i="${i}"><span>${esc(t.txt)}</span>${t.campaign ? `<button class="btn sm" data-cy="goapril">Voir le cycle d’avril</button>` : `<button class="btn sm" data-cy="tododone">${t.f === 'rel' ? 'Relance faite' : t.f === 'val' ? 'Validée aujourd’hui' : t.f === 'al' ? 'Traité' : t.f === 'pt' ? 'Point clos' : 'Fait aujourd’hui'}</button>`}</div>`).join('')}</div></div>`;
+  if (todo.length) html += `<i data-b="afaire"></i><h2>📌 À faire aujourd’hui (${todo.length})</h2><div class="card cy-todo"><div class="cy-todo-list">${todo.map((t, i) => `<div class="cy-todo-i ${t.late ? 'late' : ''} ${t.campaign ? 'camp' : ''}" data-i="${i}"><span>${esc(t.txt)}</span>${t.campaign ? `<button class="btn sm" data-cy="goapril">Voir le cycle d’avril</button>` : `<button class="btn sm" data-cy="tododone">${t.f === 'mont' ? 'Vu' : t.f === 'ann' ? 'Fait' : t.f === 'rel' ? 'Relance faite' : t.f === 'val' ? 'Validée aujourd’hui' : t.f === 'al' ? 'Traité' : t.f === 'pt' ? 'Point clos' : 'Fait aujourd’hui'}</button>`}</div>`).join('')}</div></div>`;
   if (isApril) html += `<div class="warn" style="margin-top:12px">Cycle d’avril : la DSN doit déclarer la <b>DOETH</b> et la <b>taxe d’apprentissage libératoire</b>. Cochez les deux colonnes dédiées pour chaque dossier (OK, NC ou Exo).</div>`;
   const g = cyProgress(mk), cl = cyClosed(mk), restDsn = g.dsn[1] - g.dsn[0], pbs = cyProgress(prevMk(mk)).bs;
   const closeBtn = cl ? `<span class="cy-closed-badge">✓ Clôturé</span><button class="btn sm ghost" data-cy="reopen">Rouvrir</button>` : `<button class="btn sm ${g.allDsn ? 'primary' : ''}" data-cy="close" title="${g.allDsn ? 'Déclarer le cycle de paie terminé' : 'Toutes les DSN ne sont pas déposées : clôture manuelle possible (ex. cycles non suivis dans Antevorta)'}">${g.allDsn ? 'Clôturer le cycle' : 'Clôturer manuellement…'}</button>`;
@@ -6025,7 +6069,8 @@ function renderCycle(P) {
   }) || `<tr><td colspan="${cols.length + 3}" class="empty">${nAll ? 'Aucun dossier ne correspond.' : 'Aucun dossier dans votre portefeuille : marquez vos dossiers « ★ Mon portefeuille » dans le Carnet de bord (vue Liste).'}</td></tr>`}
   ${rows.length ? `<tr class="tot"><td></td><td>Total (${rows.length})</td>${cols.map(([f]) => f === 'bs' ? `<td class="c num">${rows.reduce((a, r) => a + (effBs(mk, r.c.id).n || 0), 0) || ''}</td>` : '<td></td>').join('')}<td></td></tr>` : ''}
   </tbody></table></div>
-  <div class="cy-legend muted small"><span><i class="lg-done"></i>fait</span><span><i class="lg-warn"></i>échéance proche</span><span><i class="lg-late"></i>en retard</span><span><i class="lg-na"></i>non concerné / automatique</span> · Clic sur une case vide : date du jour. Clic sur une case remplie : modifier, corriger ou effacer. Clic sur le nom : paramètres et remarques du dossier.</div>`;
+  ${(() => { const L = S.meta.clients.filter(c => !c.deletedAt && !c.archived && isMine(c) && cyMontage(c, mk)).sort((a, b) => a.name.localeCompare(b.name, 'fr')); return L.length ? `<div class="cy-mont-l">🛠 ${L.length} dossier${L.length > 1 ? 's' : ''} en montage, hors de ce cycle : ${L.map(c => `<a href="#carnet/${encodeURIComponent(c.id)}">${esc(c.name)}</a> <span class="muted">(${c.mont.prod ? 'production en ' + MONTHS_L[+c.mont.prod.slice(5) - 1] + ' ' + c.mont.prod.slice(0, 4) : 'mois de production non renseigné'})</span>`).join(', ')}</div>` : ''; })()}
+  <div class="cy-legend muted small"><span><i class="lg-done"></i>fait</span><span><span class="cy-imp">✓</span> validé par une étape suivante</span><span><i class="lg-warn"></i>échéance proche</span><span><i class="lg-late"></i>en retard</span><span><i class="lg-na"></i>non concerné / automatique</span> · Clic sur une case vide : date du jour. Clic sur une case remplie : modifier, corriger ou effacer. Clic sur le nom : paramètres et remarques du dossier.</div>`;
   const body = $('#portefeuille-body');
   const sx = body.querySelector('.tbl-wrap')?.scrollLeft || 0;
   body.innerHTML = html;
@@ -6182,10 +6227,10 @@ function cyGroupRows(mk, rows, span, grouped, fn) {
   return out;
 }
 function cyGrpHead(mk, g, nShown, span, folded) {
-  const k = g ? g.id : 'none', cs = cyClients().filter(c => grpKeyOf(c) === k);
+  const k = g ? g.id : 'none', cs = cyClients(mk).filter(c => grpKeyOf(c) === k);
   let dsn = 0, fin = 0, al = 0, late = 0;
   for (const c of cs) {
-    const row = cyRow(mk, c.id);
+    const row = cyRowE(mk, c);
     if (row.dsn) dsn++;
     if (cyRowDone(mk, c, row)) fin++;
     al += alActive(c, mk).filter(a => alState(mk, c, row, a) === 'due').length;
@@ -6472,7 +6517,7 @@ function pfSwitch(P) {
 function defaultCycleMonth() {
   const now = Date.now(), cur = monthKey(now), pm = prevMk(cur);
   if (new Date(now).getDate() < 15) {
-    const cs = cyClients(); if (!cyClosed(pm) && cs.some(c => { const r = cyRow(pm, c.id); return Object.keys(r).length && !cyRowDone(pm, c, r); })) return pm;
+    const cs = cyClients(pm); if (!cyClosed(pm) && cs.some(c => { const r = cyRowE(pm, c); return Object.keys(r).length && !cyRowDone(pm, c, r); })) return pm;
   }
   return cur;
 }
