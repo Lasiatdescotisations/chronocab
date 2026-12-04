@@ -1221,7 +1221,7 @@ const FIREBASE_CONFIG = {
   appId: "1:29403974929:web:d0b19351eb4f058155d0b0"
 };
 const FB_VERSION = '12.16.0';
-const APP_VERSION = '1.67.0';
+const APP_VERSION = '1.67.1';
 const APP_DATE = '04/12/2026';
 /* =========================================================
    Utilitaires
@@ -3100,6 +3100,7 @@ document.addEventListener('click', ev => { const z = ev.target.closest('[data-ui
 document.addEventListener('click', ev => { if (ev.target.closest('#dsc-btn')) toggleDsc(); else if (ev.target.closest('#help-btn')) openHelp(); else if (ev.target.closest('#ver')) openNews(null); });
 /* ---------- Nouveautés de la version et aide par écran (v1.45.0) ---------- */
 const NEWS = [
+  ['1.67.1', '04/12/2026', ['Correctif : le mois de passage en production d’un dossier en montage se saisit sous la forme 01/2027 (ou « janvier 2027 ») sur tous les navigateurs ; le texte « undefined » et l’étiquette manquante sur la tuile sont corrigés, y compris pour un mois déjà saisi.']],
   ['1.67.0', '04/12/2026', ['Carnet : option « En montage » avec un mois de passage en production. Un dossier en montage reste hors de Mon cycle, des rappels, de la progression et de la Charge à venir jusqu’à ce mois ; étiquette sur sa tuile, filtre « En montage », ligne sous le tableau de Mon cycle et rappel « entre dans votre cycle de paie ce mois-ci ».', 'Mon cycle : une date posée sur une étape valide les étapes précédentes non renseignées (réception, prépa, 1er envoi, validation, fichier de virement, dépôt, DSN) : plus de rappel ni d’alerte pour elles, une coche ✓ discrète à la place (cliquer permet quand même de saisir une date).']],
   ['1.66.0', '20/11/2026', ['Mon cycle : la colonne « Fichier vir. » note l’envoi du fichier de virement ; la date effective des virements est celle du calendrier des virements du carnet (dossier ou groupe). Le dépôt « le lendemain des virements » et les autres échéances qui en dépendent (date des virements des modèles de messages) suivent la date effective, et non plus la date d’envoi du fichier.', 'Sans date au calendrier, la date d’envoi du fichier reste utilisée ; un fichier envoyé après la date prévue décale la date effective. Les info-bulles indiquent d’où vient la date.']],
   ['1.65.0', '17/11/2026', ['Progression du cycle de paie en deux jalons : 1 · bulletins confirmés (validés par le client quand la validation est demandée, sinon envoyés), 2 · DSN déposées, comptés en bulletins (en dossiers si un nombre de bulletins manque).', 'Le disque du mois de l’onglet Mon cycle et l’historique des cycles se remplissent à moitié par chaque jalon. Le dépôt des bulletins ne compte plus dans la progression ni pour « dossier terminé » (il reste une colonne et un rappel).']],
@@ -3795,14 +3796,14 @@ function intPick(anchor, o) { // rattacher des interlocuteurs existants au dossi
   openPplPick(anchor, { title: isG ? 'Interlocuteurs du groupe' : 'Interlocuteurs du dossier', filter: x => pKind(x) !== 'col', sel: S.meta.persons.filter(x => (x[f] || []).includes(o.id)).map(x => x.id), cid: isG ? null : o.id,
     onChange: l => { for (const x of S.meta.persons) { if (pKind(x) === 'col') continue; const has = (x[f] || []).includes(o.id); if (l.includes(x.id) && !has) x[f] = [...(x[f] || []), o.id]; else if (!l.includes(x.id) && has) { x[f] = x[f].filter(i => i !== o.id); if (!x[f].length) delete x[f]; } } touchMeta(); } });
 }
-function montTxt(c) { const m = c.mont; if (!m || !m.on) return ''; const cur = defaultCycleMonth();
-  return !m.prod ? 'Hors du cycle de paie tant qu’aucun mois de production n’est renseigné.' : m.prod <= cur ? 'En production depuis le cycle de ' + mkLabel(m.prod) + ' : le dossier fait partie de votre cycle de paie.' : 'Entrera dans votre cycle de paie au cycle de ' + mkLabel(m.prod) + ' ; d’ici là, il n’apparaît ni dans Mon cycle, ni dans les rappels, ni dans la Charge à venir.'; }
+function montTxt(c) { const m = c.mont; if (!m || !m.on) return ''; const cur = defaultCycleMonth(), pr = montProd(c);
+  return m.prod && !pr ? 'Mois de production illisible : saisissez-le sous la forme 01/2027.' : !pr ? 'Hors du cycle de paie tant qu’aucun mois de production n’est renseigné.' : pr <= cur ? 'En production depuis le cycle de ' + mkLabel(pr) + ' : le dossier fait partie de votre cycle de paie.' : 'Entrera dans votre cycle de paie au cycle de ' + mkLabel(pr) + ' ; d’ici là, il n’apparaît ni dans Mon cycle, ni dans les rappels, ni dans la Charge à venir.'; }
 function montHTML(c) { const m = c.mont || {}, on = !!m.on;
-  return `<div class="cb-mont ${on ? 'on' : ''}"><label class="chk"><input type="checkbox" data-cbmont ${on ? 'checked' : ''}> <b>En montage</b> (dossier en cours de mise en place, hors cycle de paie)</label>${on ? `<label class="cb-mont-p">Passage en production : <input type="month" data-cbprod value="${esc(m.prod || '')}"></label><div class="cb-hint">${esc(montTxt(c))}</div>` : ''}</div>`; }
-const montTag = c => { const m = c.mont; if (!m || !m.on) return ''; const cur = defaultCycleMonth(); if (m.prod && m.prod <= cur) return ''; return `<span class="tag-mont" title="${esc(montTxt(c))}">En montage${m.prod ? ' · production en ' + MONTHS_L[+m.prod.slice(5) - 1] + ' ' + m.prod.slice(0, 4) : ''}</span>`; };
+  return `<div class="cb-mont ${on ? 'on' : ''}"><label class="chk"><input type="checkbox" data-cbmont ${on ? 'checked' : ''}> <b>En montage</b> (dossier en cours de mise en place, hors cycle de paie)</label>${on ? `<label class="cb-mont-p">Passage en production : <input data-cbprod inputmode="numeric" placeholder="ex. 01/2027" value="${esc(montProd(c) ? montProd(c).slice(5) + '/' + montProd(c).slice(0, 4) : m.prod || '')}" style="width:110px"></label><div class="cb-hint">${esc(montTxt(c))}</div>` : ''}</div>`; }
+const montTag = c => { const m = c.mont; if (!m || !m.on) return ''; const cur = defaultCycleMonth(), pr = montProd(c); if (pr && pr <= cur) return ''; return `<span class="tag-mont" title="${esc(montTxt(c))}">En montage${pr ? ' · production en ' + MONTHS_L[+pr.slice(5) - 1] + ' ' + pr.slice(0, 4) : ''}</span>`; };
 function montTodo(today) { // passage en production : rappel la première semaine du mois de production
   const cur = monthKey(today), items = []; if (new Date(today).getDate() > 10) return items;
-  for (const c of S.meta.clients) if (!c.deletedAt && !c.archived && isMine(c) && c.mont && c.mont.on && c.mont.prod === cur && c.mont.seen !== cur) items.push({ mk: cur, cid: c.id, f: 'mont', txt: '🚀 ' + c.name + ' entre dans votre cycle de paie ce mois-ci (fin du montage)', d: today });
+  for (const c of S.meta.clients) if (!c.deletedAt && !c.archived && isMine(c) && c.mont && c.mont.on && montProd(c) === cur && c.mont.seen !== cur) items.push({ mk: cur, cid: c.id, f: 'mont', txt: '🚀 ' + c.name + ' entre dans votre cycle de paie ce mois-ci (fin du montage)', d: today });
   return items;
 }
 /* ---------- Copie d'un carnet (v1.44.0) : à la création d'un dossier ou depuis un carnet existant ----------
@@ -4270,7 +4271,7 @@ function bindCarnet() {
     }
     if (t.dataset.cbsp) { const b = cbOf(c), set = new Set(spOf(b)); if (t.checked) set.add(t.dataset.cbsp); else set.delete(t.dataset.cbsp); delete b.fj; b.sp = [...set]; if (!b.sp.length) delete b.sp; touchMeta(); cbSaved(); return; }
     if (t.hasAttribute && t.hasAttribute('data-cbmont') && c) { if (t.checked) c.mont = { ...(c.mont || {}), on: true }; else delete c.mont; touchMeta(); return; }
-    if (t.hasAttribute && t.hasAttribute('data-cbprod') && c) { c.mont = { ...(c.mont || {}), on: true, prod: t.value || null }; touchMeta(); cbSaved(); return; }
+    if (t.hasAttribute && t.hasAttribute('data-cbprod') && c) { const v = t.value.trim(), mk = parseMk(v); if (v && !mk) { toast('Mois illisible : saisissez-le sous la forme 01/2027'); t.focus(); return; } c.mont = { ...(c.mont || {}), on: true, prod: mk }; touchMeta(); cbSaved(); return; }
     if (t.dataset.cal && c) { calSet(c, t.dataset.cal, t.dataset.calm, t.value); touchMeta(); cbSaved(); return; }
     if (t.dataset.vir) { const b = cbOf(c); if (t.value) b.vir[t.dataset.vir] = t.value; else delete b.vir[t.dataset.vir]; touchMeta(); cbSaved(); return; }
     if (t.dataset.cba === 'ptdone') { const id = t.closest('[data-pt]').dataset.pt; cbPointDone(c.id, id, t.checked); return; }
@@ -5520,7 +5521,17 @@ function cyPut(o, full) { // enregistre les valeurs voulues en ne gardant que le
 }
 const cyExc = c => { if (!c || isGroupObj(c) || !groupOf(c.group)) return []; const base = cyBase(c), own = c.cy || {}; return Object.keys(own).filter(k => !(k === 'notes' && !own[k]) && !jEq(own[k], base[k])); };
 /* Dossier « en montage » (v1.67.0) : client.mont = { on: true, prod: 'AAAA-MM' | null } ; hors du cycle de paie jusqu'au mois de production. */
-const cyInCycle = (c, mk) => !(c.mont && c.mont.on) || (!!c.mont.prod && (!mk || mk >= c.mont.prod));
+// Mois saisi librement (v1.67.1) : « 01/2027 », « 1/27 », « 2027-01 », « janvier 2027 », « janv. 2027 » → 'AAAA-MM' (null si illisible)
+function parseMk(v) {
+  v = String(v || '').trim().toLowerCase(); if (!v) return null; let m, y;
+  let r = /^(\d{4})-(\d{1,2})$/.exec(v); if (r) { y = +r[1]; m = +r[2]; }
+  else if ((r = /^(\d{1,2})\s*[\/.\-\s]\s*(\d{2}|\d{4})$/.exec(v))) { m = +r[1]; y = +r[2]; }
+  else { const n = norm(v).replace(/\./g, ' '), i = ['jan', 'fev', 'mar', 'avr', 'mai', 'juin', 'juil', 'aou', 'sep', 'oct', 'nov', 'dec'].findIndex(k => n.startsWith(k)); r = /(\d{2,4})\s*$/.exec(n); if (i >= 0 && r) { m = i + 1; y = +r[1]; } }
+  if (!m || m < 1 || m > 12 || !y) return null; if (y < 100) y += 2000; if (y < 2000 || y > 2100) return null;
+  return y + '-' + pad(m);
+}
+const montProd = c => { const v = c && c.mont && c.mont.prod; return v ? (/^\d{4}-\d{2}$/.test(v) ? v : parseMk(v)) : null; };
+const cyInCycle = (c, mk) => !(c.mont && c.mont.on) || (!!montProd(c) && (!mk || mk >= montProd(c)));
 const cyMontage = (c, mk) => !!(c.mont && c.mont.on) && !cyInCycle(c, mk);
 const cyClients = mk => S.meta.clients.filter(c => !c.deletedAt && !c.archived && isMine(c) && (!mk || cyInCycle(c, mk))).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
 const cyRow = (mk, cid) => (S.cycles[mk] && S.cycles[mk].rows && S.cycles[mk].rows[cid]) || {};
@@ -6069,7 +6080,7 @@ function renderCycle(P) {
   }) || `<tr><td colspan="${cols.length + 3}" class="empty">${nAll ? 'Aucun dossier ne correspond.' : 'Aucun dossier dans votre portefeuille : marquez vos dossiers « ★ Mon portefeuille » dans le Carnet de bord (vue Liste).'}</td></tr>`}
   ${rows.length ? `<tr class="tot"><td></td><td>Total (${rows.length})</td>${cols.map(([f]) => f === 'bs' ? `<td class="c num">${rows.reduce((a, r) => a + (effBs(mk, r.c.id).n || 0), 0) || ''}</td>` : '<td></td>').join('')}<td></td></tr>` : ''}
   </tbody></table></div>
-  ${(() => { const L = S.meta.clients.filter(c => !c.deletedAt && !c.archived && isMine(c) && cyMontage(c, mk)).sort((a, b) => a.name.localeCompare(b.name, 'fr')); return L.length ? `<div class="cy-mont-l">🛠 ${L.length} dossier${L.length > 1 ? 's' : ''} en montage, hors de ce cycle : ${L.map(c => `<a href="#carnet/${encodeURIComponent(c.id)}">${esc(c.name)}</a> <span class="muted">(${c.mont.prod ? 'production en ' + MONTHS_L[+c.mont.prod.slice(5) - 1] + ' ' + c.mont.prod.slice(0, 4) : 'mois de production non renseigné'})</span>`).join(', ')}</div>` : ''; })()}
+  ${(() => { const L = S.meta.clients.filter(c => !c.deletedAt && !c.archived && isMine(c) && cyMontage(c, mk)).sort((a, b) => a.name.localeCompare(b.name, 'fr')); return L.length ? `<div class="cy-mont-l">🛠 ${L.length} dossier${L.length > 1 ? 's' : ''} en montage, hors de ce cycle : ${L.map(c => `<a href="#carnet/${encodeURIComponent(c.id)}">${esc(c.name)}</a> <span class="muted">(${montProd(c) ? 'production en ' + MONTHS_L[+montProd(c).slice(5) - 1] + ' ' + montProd(c).slice(0, 4) : 'mois de production non renseigné'})</span>`).join(', ')}</div>` : ''; })()}
   <div class="cy-legend muted small"><span><i class="lg-done"></i>fait</span><span><span class="cy-imp">✓</span> validé par une étape suivante</span><span><i class="lg-warn"></i>échéance proche</span><span><i class="lg-late"></i>en retard</span><span><i class="lg-na"></i>non concerné / automatique</span> · Clic sur une case vide : date du jour. Clic sur une case remplie : modifier, corriger ou effacer. Clic sur le nom : paramètres et remarques du dossier.</div>`;
   const body = $('#portefeuille-body');
   const sx = body.querySelector('.tbl-wrap')?.scrollLeft || 0;
