@@ -769,6 +769,7 @@ body.discret.dsc-oth .rp-svg .rp-n{filter:blur(5px)}
 .cb-mont-p{display:flex;align-items:center;gap:8px;font-size:13px}
 .tag-mont{display:inline-block;font-size:11px;font-weight:600;background:var(--todo-soft);color:var(--s-todo);border-radius:8px;padding:1px 7px;margin:3px 0}
 .cy-imp{color:var(--muted);font-weight:600}
+.cy-plan{font-size:11.5px;color:var(--ink-2);font-style:italic}
 .cy-mont-l{font-size:13px;margin:8px 2px;line-height:1.6}
 td.cy-cell.imp{background:transparent!important;color:var(--muted)}
 .lbl-w{display:flex;align-items:center;gap:4px;min-width:0}
@@ -1121,6 +1122,113 @@ textarea.copy{width:100%;height:160px;font-family:var(--mono);font-size:12px}
   .toast{justify-content:space-between}
   .login{margin:0 8px}
 }
+/* Assistant de montage (v1.70.0) */
+.mo-prog{font-family:var(--mono);font-size:12.5px;color:var(--ink-2);margin-left:6px}
+.mo-wrap{gap:14px;grid-template-columns:minmax(0,1fr)}
+.mo-wrap > *{min-width:0}
+.mo-sum{display:flex;gap:16px;align-items:center}
+.mo-sum svg{flex:none}
+.mo-sum-t{display:grid;gap:4px;min-width:0}
+.mo-secs{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.mo-sc{font:inherit;font-size:12px;border:0;border-radius:10px;padding:3px 10px;background:var(--surface-2);color:var(--ink-2);cursor:pointer}
+.mo-sc.done{background:var(--accent-soft);color:var(--accent-2)}
+.mo-grid{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.mo-main{flex:999 1 560px;min-width:0;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.mo-side{flex:1 1 280px;min-width:0;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.mo-sec{border:1px solid var(--line);border-radius:10px;overflow:hidden;scroll-margin-top:90px}
+.mo-sh{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.mo-sh h3{margin:0;font-size:14.5px}
+.mo-sh .sp{flex:1}
+.mo-n{width:22px;height:22px;border-radius:6px;background:var(--accent-soft);color:var(--accent-2);font-weight:700;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+.mo-sub{font-size:12px;color:var(--muted)}
+.mo-cnt{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.mo-it{display:grid;grid-template-columns:24px minmax(0,1fr) auto 64px 26px;gap:8px;align-items:center;padding:7px 12px;border-bottom:1px solid var(--surface-2);font-size:13.5px}
+.mo-it:last-of-type{border-bottom:0}
+.mo-box{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--line-2);background:var(--surface);color:var(--accent-ink);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.mo-box.on{background:var(--accent);border-color:var(--accent)}
+.mo-t{font-weight:500}
+.mo-h{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.mo-s-na .mo-t{color:var(--muted);text-decoration:line-through}
+.mo-s-na{background:var(--bg)}
+.mo-lk{margin-left:8px;color:var(--accent);text-decoration:none;font-weight:500;white-space:nowrap}
+.mo-lk.cab{color:#6b4fa0}
+.mo-chip{font:inherit;font-size:12px;font-weight:600;border:0;border-radius:10px;padding:3px 9px;cursor:pointer;white-space:nowrap;background:var(--surface-2);color:var(--ink-2)}
+.mo-c-ask,.mo-c-plan{background:var(--inv-soft);color:#1d5fae}
+.mo-c-wait{background:var(--todo-soft);color:#b5461a}
+.mo-c-ok{background:var(--accent-soft);color:var(--accent-2)}
+.mo-c-na{background:var(--bg);color:var(--muted)}
+.mo-states .mo-chip{border:1.5px solid transparent;padding:5px 11px}
+.mo-states .mo-chip.on{border-color:currentColor}
+.mo-d{font-size:12px;color:var(--ink-2);display:grid;line-height:1.3}
+.mo-rel{font-size:11px;color:var(--muted)}
+.mo-rel.late{color:var(--s-todo);font-weight:600}
+.mo-sf{display:flex;gap:10px;align-items:center;padding:6px 12px}
+.mo-box2{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:7px;grid-template-columns:minmax(0,1fr);min-width:0}
+.mo-bh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.mo-bh h3{margin:0;font-size:14px}
+.mo-ql{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:9px;align-items:center;padding:6px 8px;border-radius:8px;background:var(--bg);color:var(--ink);text-decoration:none;font-size:13px}
+.mo-ql:hover{background:var(--surface-2)}
+.mo-qt{display:grid;min-width:0}
+.mo-qt b{font-weight:500}
+.mo-qt span{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mo-ab{width:30px;height:28px;border-radius:7px;font-size:10.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.mo-ab.g{background:var(--accent-soft);color:var(--accent-2)}
+.mo-ab.b{background:var(--inv-soft);color:#1d5fae}
+.mo-ab.o{background:var(--todo-soft);color:#b5461a}
+.mo-ab.v{background:#efe9f7;color:#5b3f8f}
+.mo-na{font:inherit;font-size:13px;text-align:left;border:0;border-radius:8px;padding:7px 9px;background:var(--bg);display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;cursor:pointer;color:var(--ink)}
+.mo-na b{font-size:12px;color:var(--ink-2)}
+.mo-na.late{background:var(--todo-soft)}
+.mo-na.late b{color:#b5461a}
+.mo-na.rdv{background:var(--inv-soft)}
+.mo-jadd{display:flex;gap:6px}
+.mo-jadd input{flex:1;min-width:0}
+.mo-j{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:8px;font-size:12.5px;line-height:1.4;align-items:start}
+.mo-j .d{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.mo-lab{font-size:12px;font-weight:600;color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.mo-states{display:flex;gap:6px;flex-wrap:wrap}
+.mo-f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.mo-info{font-size:13px;padding:9px 11px;border-radius:9px;background:var(--surface-2);color:var(--ink-2)}
+.mo-info.late{background:var(--todo-soft);color:#7a2f10}
+.tag-mo{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--ink-2);margin:3px 0 3px 6px}
+.tag-mo i{display:inline-block;width:34px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--accent) var(--p,0%),var(--surface-3) var(--p,0%))}
+.tag-mo.done{color:var(--accent-2)}
+.mo-opt{font:inherit;font-size:13px;padding:5px 11px;border-radius:15px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);cursor:pointer}
+.mo-opt.on{border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--accent-2);font-weight:600}
+.an-modal{width:min(820px,100%)}
+.an-b{gap:16px}
+.an-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.an-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.an-s{display:grid;gap:4px;border-top:1px solid var(--line);padding-top:12px;scroll-margin-top:8px}
+.an-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.an-h h4{margin:0;font-size:12.5px;font-weight:700;color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em}
+.an-h span{font-size:12px;color:var(--muted)}
+.an-h .sp{flex:1}
+.an-q{display:grid;gap:6px;padding:8px 0;border-bottom:1px solid var(--surface-2)}
+.an-qt{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.an-qt span{font-size:12px;color:var(--muted)}
+.an-x{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-2)}
+.an-row{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--surface-2);flex-wrap:wrap}
+.an-row > .icon{margin-left:auto}
+.an-cols{display:grid;gap:5px;flex:1 1 300px;min-width:0}
+.an-cols input{width:100%;box-sizing:border-box}
+.an-hint{font-size:12.5px;color:var(--ink-2)}
+.an-sels{display:flex;gap:5px;flex-wrap:wrap;flex:1 1 100%}
+.an-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:6px}
+.an-ap{align-items:flex-start;padding:6px 0}
+.mo-tb{gap:12px}
+.mo-ts{border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:6px}
+.mo-tsh,.mo-ti{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.mo-tsh input{flex:1 1 160px}
+.mo-tst{font-weight:600}
+.mo-ti input{flex:1 1 180px;min-width:0}
+.mo-cl{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:9px}
+.mo-cl > div:first-child{flex:1 1 300px}
+.mo-cl details{flex:1 1 100%}
+.mo-clon{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:6px}
+.mo-clon .chk{display:flex;margin:2px 0}
+@media (prefers-color-scheme: dark){ .mo-ab.v{background:#2c2540;color:#c4b2ea} .mo-lk.cab{color:#b9a3e3} .mo-c-ask,.mo-c-plan,.mo-ab.b{color:#8fb8ee} .mo-c-wait,.mo-ab.o,.mo-na.late b{color:#f0a27e} .mo-info.late{color:#f5c3ab} }
+@media (max-width:640px){ .mo-it{grid-template-columns:24px minmax(0,1fr) auto 26px} .mo-it .mo-d{display:none} }
 </style>
 </head>
 <body>
@@ -1221,7 +1329,7 @@ const FIREBASE_CONFIG = {
   appId: "1:29403974929:web:d0b19351eb4f058155d0b0"
 };
 const FB_VERSION = '12.16.0';
-const APP_VERSION = '1.68.0';
+const APP_VERSION = '1.70.0';
 const APP_DATE = '10/12/2026';
 /* =========================================================
    Utilitaires
@@ -2915,7 +3023,7 @@ function cbTileHTML(x, mk, today) {
     <div class="t1">${cliIc(x.id)}<span class="nm dsc-n">${esc(x.name)}</span>${motherMark(x)}</div>
     <div class="t2">${x.code ? `<span class="mono">n° ${esc(x.code)}</span>` : ''}${g ? grpTag(g) : ''}${mine ? '' : `<span>${owner ? 'portef. ' + esc(owner) : 'hors portefeuille'}</span>`}</div>
     <div class="ccn ${ccn ? '' : 'none'}" title="${ccn ? esc((ccn.i != null ? 'IDCC ' + idccStr(ccn.i) + ' — ' : '') + ccn.t) : ''}">${ccn ? (ccn.i != null && !ccnIsNone(ccn) ? `<b class="mono">${idccStr(ccn.i)}</b> ` : '') + esc(ccnShort(ccn)) + ((b.ccn || []).some(k => k.i != null && ccnOld(ccnOf(k.i))) ? ' <span class="ccn-oldw" style="display:inline" title="Une convention de ce dossier n’est plus en vigueur">⚠</span>' : '') + (b.ccn.length > 1 ? ` <span class="muted">+${b.ccn.length - 1}</span>` : '') : 'Convention collective non renseignée'}</div>
-    ${montTag(x)}${UI._cbFound && UI._cbFound.get(x.id) ? `<div class="cb-found" title="Trouvé dans le carnet">🔎 ${esc(UI._cbFound.get(x.id))}</div>` : ''}${(() => { const L = spOf(b); return L.length ? `<div class="sp-tags" title="Salariés particuliers : ${esc(L.map(k => SP_L[k][1]).join(', '))}">${L.slice(0, 6).map(k => `<span>${esc(SP_L[k][2])}</span>`).join('')}${L.length > 6 ? `<span>+${L.length - 6}</span>` : ''}</div>` : ''; })()}<div class="cb-badges">${eb ? `<span class="cb-b">${eb} BS</span>` : ''}${open.length ? `<span class="cb-b ${late ? 'late' : dueNow ? 'warn' : ''}" title="Points en cours${late ? ' (dont ' + late + ' en retard)' : ''}">${open.length} point${open.length > 1 ? 's' : ''} en cours</span>` : ''}${al ? `<span class="cb-b cb-sens" title="Alertes salariés actives">${al} alerte${al > 1 ? 's' : ''}</span>` : ''}${nv ? `<span class="cb-b" title="Prochaine date de virement du calendrier">virement ${fmtDate(parseDay(nv)).slice(0, 5)}</span>` : ''}${rel ? `<span class="cb-b cb-sens ${rel === 'fluide' ? 'rel-fluide' : rel === 'difficile' ? 'late' : 'warn'}" title="Relation client">${esc(CB_REL.find(r => r[0] === rel)[1])}</span>` : ''}</div>
+    ${montTag(x)}${moTileTag(x)}${UI._cbFound && UI._cbFound.get(x.id) ? `<div class="cb-found" title="Trouvé dans le carnet">🔎 ${esc(UI._cbFound.get(x.id))}</div>` : ''}${(() => { const L = spOf(b); return L.length ? `<div class="sp-tags" title="Salariés particuliers : ${esc(L.map(k => SP_L[k][1]).join(', '))}">${L.slice(0, 6).map(k => `<span>${esc(SP_L[k][2])}</span>`).join('')}${L.length > 6 ? `<span>+${L.length - 6}</span>` : ''}</div>` : ''; })()}<div class="cb-badges">${eb ? `<span class="cb-b">${eb} BS</span>` : ''}${open.length ? `<span class="cb-b ${late ? 'late' : dueNow ? 'warn' : ''}" title="Points en cours${late ? ' (dont ' + late + ' en retard)' : ''}">${open.length} point${open.length > 1 ? 's' : ''} en cours</span>` : ''}${al ? `<span class="cb-b cb-sens" title="Alertes salariés actives">${al} alerte${al > 1 ? 's' : ''}</span>` : ''}${nv ? `<span class="cb-b" title="Prochaine date de virement du calendrier">virement ${fmtDate(parseDay(nv)).slice(0, 5)}</span>` : ''}${rel ? `<span class="cb-b cb-sens ${rel === 'fluide' ? 'rel-fluide' : rel === 'difficile' ? 'late' : 'warn'}" title="Relation client">${esc(CB_REL.find(r => r[0] === rel)[1])}</span>` : ''}</div>
   </button>`;
 }
 const grpTitle = g => /^groupe\b/i.test(g.name.trim()) ? g.name : 'Groupe ' + g.name;
@@ -3100,6 +3208,8 @@ document.addEventListener('click', ev => { const z = ev.target.closest('[data-ui
 document.addEventListener('click', ev => { if (ev.target.closest('#dsc-btn')) toggleDsc(); else if (ev.target.closest('#help-btn')) openHelp(); else if (ev.target.closest('#ver')) openNews(null); });
 /* ---------- Nouveautés de la version et aide par écran (v1.45.0) ---------- */
 const NEWS = [
+  ['1.70.0', '10/12/2026', ['Nouvel assistant de montage, dans le carnet de chaque dossier « En montage » : une liste de contrôle en 7 rubriques (juridique, caisses et organismes, accès et mandats, prévoyance et mutuelle, analyse réglementaire, mise en production, post-production). Chaque étape a un état (à faire, demandé, en attente, fait, non concerné), une date, un interlocuteur, une note et son journal ; une relance datée remonte dans « À faire aujourd’hui ».', 'Accès rapides complétés avec le SIREN du dossier (avis Sirene, Pappers, Annuaire des entreprises, net-entreprises, Urssaf, impots.gouv, Agirc-Arrco, codes risques AT/MP) et liens du cabinet (Réglages › Mon travail › Assistant de montage), aussi affichés sur les étapes concernées. Progression sur la tuile, journal du montage, export de la liste.', 'Rendez-vous d’analyse réglementaire : déroulement du cycle de paie, congés payés, journée de solidarité, points de la convention collective (modèle par IDCC), primes, accords et usages, compte rendu à exporter. Une fois validé par le client, Antevorta propose d’appliquer ses choix aux paramètres du cycle, aux calendriers et au calendrier annuel ; le bloc « Règles du dossier » les garde dans le carnet.', 'La liste des étapes est un modèle du cabinet modifiable dans les Réglages ; chaque dossier peut ajouter ses propres étapes.']],
+  ['1.69.0', '10/12/2026', ['Dépôt des bulletins « Choix du client » : notez chaque mois la date annoncée par le client (clic sur la case Dépôts de Mon cycle). Elle s’affiche « ≈ 12/12 » dans la case et devient l’échéance du dépôt : case orange la veille, rappel « Déposer les bulletins » le jour J dans À faire aujourd’hui, rouge en cas de retard, Charge à venir.']],
   ['1.68.0', '10/12/2026', ['Paramètres du cycle : nouveau choix « Choix du client (date fixée à chaque fois) » pour le dépôt des bulletins. Pas de date calculée ni de rappel automatique ; la case reste à noter dans Mon cycle.']],
   ['1.67.1', '04/12/2026', ['Correctif : le mois de passage en production d’un dossier en montage se saisit sous la forme 01/2027 (ou « janvier 2027 ») sur tous les navigateurs ; le texte « undefined » et l’étiquette manquante sur la tuile sont corrigés, y compris pour un mois déjà saisi.']],
   ['1.67.0', '04/12/2026', ['Carnet : option « En montage » avec un mois de passage en production. Un dossier en montage reste hors de Mon cycle, des rappels, de la progression et de la Charge à venir jusqu’à ce mois ; étiquette sur sa tuile, filtre « En montage », ligne sous le tableau de Mon cycle et rappel « entre dans votre cycle de paie ce mois-ci ».', 'Mon cycle : une date posée sur une étape valide les étapes précédentes non renseignées (réception, prépa, 1er envoi, validation, fichier de virement, dépôt, DSN) : plus de rappel ni d’alerte pour elles, une coche ✓ discrète à la place (cliquer permet quand même de saisir une date).']],
@@ -3807,6 +3917,486 @@ function montTodo(today) { // passage en production : rappel la première semain
   for (const c of S.meta.clients) if (!c.deletedAt && !c.archived && isMine(c) && c.mont && c.mont.on && montProd(c) === cur && c.mont.seen !== cur) items.push({ mk: cur, cid: c.id, f: 'mont', txt: '🚀 ' + c.name + ' entre dans votre cycle de paie ce mois-ci (fin du montage)', d: today });
   return items;
 }
+/* ---------- Assistant de montage (v1.70.0) ----------
+   client.mo = { start, st: { [id d'étape]: { s, d, who, del, rel, note } }, add: [{ id, sec, l, h }], j: [{ id, t, sid, x }], an: { … } }
+     s : ask (demandé), wait (en attente), plan (planifié), ok (fait), na (non concerné) ; absent = à faire.
+   settings.moTpl = [{ id, t, sub, items: [{ id, l, h, ok, lk, auto, an }] }] (absent = liste de base MO_DEF)
+   settings.cabL = [{ id, l, u, on: [ids d'étapes] }] (liens du cabinet) ; settings.moCcn = { IDCC: [{ t, h, k }] } (modèles par convention)
+   Jamais d'identifiants ni de mots de passe ; le RIB est seulement noté « reçu ». */
+const MO_I = (id, l, h, o = {}) => ({ id, l, h, ...o });
+const MO_DEF = [
+  { id: 'jur', t: 'Juridique', sub: 'Identité de l’entreprise, code APE et convention collective', items: [
+    MO_I('kbis', 'Extrait Kbis', 'Moins de 3 mois, demandé au client', { ok: 'Reçu', lk: 'pappers' }),
+    MO_I('sirene', 'Avis de situation Sirene', 'Sur le site de l’Insee, avec le SIRET', { ok: 'Reçu', lk: 'sirene' }),
+    MO_I('pappers', 'Fiche Pappers', 'Dirigeants, capital, établissements', { ok: 'Reçu', lk: 'pappers' }),
+    MO_I('ape', 'Code APE', 'Activité principale de l’entreprise', { ok: 'Validé', lk: 'annu' }),
+    MO_I('ccn', 'Convention collective', 'À reporter dans le bloc Identité du carnet', { ok: 'Validé', lk: 'annu' })] },
+  { id: 'org', t: 'Caisses et organismes', sub: 'Organismes rattachés au dossier', items: [
+    MO_I('urssaf', 'Urssaf ou MSA', 'Régime général ou régime agricole', { ok: 'Validé', lk: 'urssaf' }),
+    MO_I('atmp', 'Code risque AT/MP et taux', 'Attribué par la Carsat · compte AT/MP sur net-entreprises', { ok: 'Validé', lk: 'risque' }),
+    MO_I('retraite', 'Retraite complémentaire', 'Caisse Agirc-Arrco, à retrouver avec le SIREN', { ok: 'Validé', lk: 'arrco' }),
+    MO_I('prev', 'Prévoyance obligatoire', 'Organisme et garanties', { ok: 'Validé' }),
+    MO_I('mut', 'Mutuelle', 'Organisme, contrat responsable', { ok: 'Validé' }),
+    MO_I('opco', 'OPCO', 'Selon la convention collective', { ok: 'Validé' }),
+    MO_I('autres', 'Autres organismes conventionnels', 'À vérifier selon la convention collective', { ok: 'Validé' })] },
+  { id: 'acc', t: 'Accès et mandats', sub: 'Comptes et délégations du cabinet', items: [
+    MO_I('rnet', 'Rattachement au compte net-entreprises', 'Déclarant : le cabinet', { ok: 'Fait', lk: 'net' }),
+    MO_I('rurssaf', 'Rattachement du compte Urssaf', 'Espace tiers déclarant', { ok: 'Fait', lk: 'urssaf' }),
+    MO_I('murssaf', 'Mandat Urssaf', 'Validé d’office à la création, dès que le compte Urssaf est accessible', { ok: 'Validé', lk: 'urssaf', auto: 'rurssaf' }),
+    MO_I('rib', 'RIB du client', 'Pour le paiement des cotisations sociales · reçu, jamais recopié ici', { ok: 'Reçu' }),
+    MO_I('mpas', 'Mandat impots.gouv · prélèvement à la source', 'Mandat SEPA interentreprises créé dans l’espace professionnel, signé par le client', { ok: 'Validé', lk: 'impots' }),
+    MO_I('mret', 'Mandat retraite', 'Rarement demandé', { ok: 'Validé' }),
+    MO_I('mprev', 'Mandats prévoyance et mutuelle', 'Formulaires des organismes, à signer par le dirigeant', { ok: 'Validé' })] },
+  { id: 'pm', t: 'Prévoyance et mutuelle', sub: 'Contrats, DUE et fiches de paramétrage', items: [
+    MO_I('cprev', 'Contrat de prévoyance', 'Conditions générales et particulières, garanties, taux', { ok: 'Reçu' }),
+    MO_I('cmut', 'Contrat de mutuelle', 'Garanties, répartition employeur / salarié', { ok: 'Reçu' }),
+    MO_I('dueprev', 'DUE prévoyance', 'Décision unilatérale de l’employeur', { ok: 'Reçu' }),
+    MO_I('duemut', 'DUE mutuelle', 'Décision unilatérale de l’employeur', { ok: 'Reçu' }),
+    MO_I('fpp', 'Fiche de paramétrage prévoyance · PDF', 'Sur net-entreprises ou auprès de l’organisme', { ok: 'Reçu', lk: 'net' }),
+    MO_I('fpx', 'Fiche de paramétrage prévoyance · XML', 'Sur net-entreprises ou auprès de l’organisme', { ok: 'Reçu', lk: 'net' }),
+    MO_I('fmp', 'Fiche de paramétrage mutuelle · PDF', 'Sur net-entreprises ou auprès de l’organisme', { ok: 'Reçu', lk: 'net' }),
+    MO_I('fmx', 'Fiche de paramétrage mutuelle · XML', 'Sur net-entreprises ou auprès de l’organisme', { ok: 'Reçu', lk: 'net' })] },
+  { id: 'an', t: 'Analyse réglementaire', sub: 'Rendez-vous avec le client · règles appliquées au dossier', items: [
+    MO_I('an', 'Rendez-vous d’analyse réglementaire', 'Date, participants · fiche du rendez-vous', { ok: 'Fait', an: 'rdv' }),
+    MO_I('ancyc', 'Déroulement du cycle de paie', 'Variables, validation, virements, mise à disposition des bulletins, DSN', { ok: 'Validé', an: 'cyc' }),
+    MO_I('ancp', 'Congés payés', 'Ouvrables ou ouvrés, période, fractionnement, report', { ok: 'Validé', an: 'cp' }),
+    MO_I('ansol', 'Journée de solidarité', 'Modalité et jour retenus', { ok: 'Validé', an: 'sol' }),
+    MO_I('anccn', 'Dispositions de la convention collective', 'Points propres à la convention du dossier', { ok: 'Validé', an: 'ccn' }),
+    MO_I('anpri', 'Primes permanentes et particulières', 'Montant, périodicité, conditions · à paramétrer dans Silae', { ok: 'Validé', an: 'pri' }),
+    MO_I('anacc', 'Accords d’entreprise', 'Copie à demander au client', { ok: 'Validé', an: 'acc' }),
+    MO_I('anus', 'Usages de l’entreprise', 'Avantages et pratiques constantes', { ok: 'Validé', an: 'us' }),
+    MO_I('ancr', 'Compte rendu validé par le client', 'Les choix rejoignent le carnet du dossier', { ok: 'Validé', an: 'cr' })] },
+  { id: 'prod', t: 'Mise en production', sub: 'Avant le premier cycle de paie', items: [
+    MO_I('dsnact', 'Activation de la DSN', 'Avant le premier dépôt', { ok: 'Activée', lk: 'net' }),
+    MO_I('silae', 'Rattachement dans Silae', 'Bonnes entités · affectation en gestion interne', { ok: 'Fait' })] },
+  { id: 'post', t: 'Post-production', sub: 'Après le premier cycle de paie', items: [
+    MO_I('dsn1', 'Validation de la première DSN', 'Compte rendu de dépôt et bilan d’anomalies', { ok: 'Validé', lk: 'net' }),
+    MO_I('cycle1', 'Validation du premier cycle de paie', 'Clôt le montage', { ok: 'Validé' })] }
+];
+const MO_ST = { todo: 'À faire', ask: 'Demandé', wait: 'En attente', plan: 'Planifié', ok: 'Fait', na: 'Non concerné' };
+const MO_DEL = 5; // délai de relance par défaut, en jours ouvrés
+const moTpl = () => { const t = S.meta.settings.moTpl; return Array.isArray(t) && t.length ? t : MO_DEF; };
+const moOn = c => !!(c && !c.deletedAt && ((c.mont && c.mont.on) || c.mo));
+const moPeek = c => c.mo || { st: {}, j: [] };
+const moOf = c => { const m = (c.mo ||= {}); m.st ||= {}; m.j ||= []; if (!m.start) m.start = dayKey(Date.now()); return m; };
+const cabL = () => (S.meta.settings.cabL || []).filter(x => x && x.u);
+function moSecs(c) {
+  const m = moPeek(c), T = moTpl(), ids = new Set(T.map(s => s.id));
+  const out = T.map(s => ({ ...s, items: [...(s.items || []), ...(m.add || []).filter(a => a.sec === s.id).map(a => ({ ok: 'Fait', ...a, own: 1 }))] }));
+  const orph = (m.add || []).filter(a => !ids.has(a.sec)); if (orph.length) out.push({ id: '_', t: 'Autres étapes', sub: 'Propres à ce dossier', items: orph.map(a => ({ ok: 'Fait', ...a, own: 1 })) });
+  return out;
+}
+const moItem = (c, sid) => { for (const s of moSecs(c)) for (const it of s.items) if (it.id === sid) return { it, sec: s }; return null; };
+function moStepSt(c, it) {
+  const m = moPeek(c), r = (m.st || {})[it.id];
+  if (r && r.s) return r;
+  if (it.auto) { const a = (m.st || {})[it.auto]; if (a && a.s === 'ok') return { ...(r || {}), s: 'ok', d: a.d, imp: 1 }; }
+  return { ...(r || {}), s: 'todo' };
+}
+const moStLbl = (it, s) => s === 'ok' ? (it.ok || 'Fait') : MO_ST[s] || 'À faire';
+function moStats(c, secs) {
+  let n = 0, ok = 0, wait = 0;
+  for (const s of secs || moSecs(c)) for (const it of s.items) { const r = moStepSt(c, it); if (r.s === 'na') continue; n++; if (r.s === 'ok') ok++; else if (r.s === 'ask' || r.s === 'wait') wait++; }
+  return { n, ok, wait, pct: n ? Math.round(ok * 100 / n) : 0 };
+}
+function moLog(c, sid, x) { const m = moOf(c); m.j.push({ id: newId(), t: Date.now(), ...(sid ? { sid } : {}), x }); if (m.j.length > 400) m.j.splice(0, m.j.length - 400); }
+const moRelOf = (r, from) => dayKey(addWorkdays(startOfDay(from ? parseDay(from) : Date.now()), Math.max(1, +r.del || MO_DEL)));
+function moSet(c, it, patch, quiet) { // change l'état ou les champs d'une étape ; journalise les changements d'état
+  const m = moOf(c), old = m.st[it.id] || {}, prevS = moStepSt(c, it).s, r = { ...old, ...patch }, today = dayKey(Date.now());
+  for (const k of Object.keys(r)) if (r[k] === '' || r[k] == null) delete r[k];
+  if ('s' in patch) {
+    if (patch.s === 'todo') { if (it.auto) r.s = 'todo'; else delete r.s; }
+    if (patch.s !== prevS && !('d' in patch)) { if (patch.s === 'todo') delete r.d; else r.d = today; }
+    if (patch.s === 'ask' || patch.s === 'wait') { if (!r.rel || prevS !== patch.s) r.rel = moRelOf(r, r.d); } else delete r.rel;
+  }
+  if (Object.keys(r).length) m.st[it.id] = r; else delete m.st[it.id];
+  if ('s' in patch && patch.s !== prevS && !quiet) moLog(c, it.id, it.l + ' : ' + moStLbl(it, patch.s).toLowerCase() + (r.who && (patch.s === 'ask' || patch.s === 'wait') ? ' (auprès de ' + r.who + ')' : ''));
+  touchMeta();
+  if (patch.s === 'ok' && prevS !== 'ok' && it.id === 'cycle1' && c.mont && c.mont.on) {
+    const mont = { ...c.mont };
+    toast('Premier cycle validé : retirer l’étiquette « En montage » de ' + c.name + ' ?', 'Retirer', () => { delete c.mont; moLog(c, null, 'Fin du montage : étiquette « En montage » retirée'); touchMeta(); toast('Montage terminé', 'Annuler', () => { c.mont = mont; touchMeta(); }); });
+  }
+}
+function moTick(c, sid) {
+  const x = moItem(c, sid); if (!x) return; const r = moStepSt(c, x.it), was = c.mo ? JSON.stringify(c.mo.st[sid] || null) : 'null';
+  moSet(c, x.it, { s: r.s === 'ok' ? 'todo' : 'ok' });
+  toast(x.it.l + ' : ' + (r.s === 'ok' ? 'à faire' : moStLbl(x.it, 'ok').toLowerCase()), 'Annuler', () => { const v = JSON.parse(was); if (v) c.mo.st[sid] = v; else delete c.mo.st[sid]; touchMeta(); });
+}
+// Liens utiles, complétés avec le SIREN / SIRET du carnet
+function moLinks(c) {
+  const siret = String(c.siret || '').replace(/\D/g, ''), sn = siret.length >= 9 ? siret.slice(0, 9) : '', q = encodeURIComponent(c.name || '');
+  return {
+    sirene: ['Avis de situation Sirene', 'Avis Sirene', siret.length === 14 ? 'https://api-avis-situation-sirene.insee.fr/identification/pdf/' + siret : 'https://avis-situation-sirene.insee.fr/', siret.length === 14 ? 'PDF de l’Insee · SIRET ' + fmtSiret(siret) : 'SIRET à renseigner dans le carnet pour ouvrir l’avis directement', 'SI', 'g'],
+    pappers: ['Pappers', 'Pappers', sn ? 'https://www.pappers.fr/entreprise/' + sn : 'https://www.pappers.fr/recherche?q=' + q, 'Kbis, dirigeants, capital, établissements', 'PA', 'g'],
+    annu: ['Annuaire des entreprises', 'Annuaire des entreprises', sn ? 'https://annuaire-entreprises.data.gouv.fr/entreprise/' + sn : 'https://annuaire-entreprises.data.gouv.fr/rechercher?terme=' + q, 'Code APE, convention collective, dirigeants', 'AE', 'g'],
+    net: ['net-entreprises', 'net-entreprises', 'https://www.net-entreprises.fr', 'Rattachement, DSN, compte AT/MP, fiches de paramétrage', 'NE', 'b'],
+    urssaf: ['Urssaf · se connecter', 'Urssaf', 'https://www.urssaf.fr', 'Espace tiers déclarant, mandat (« Se connecter » sur la page d’accueil)', 'UR', 'b'],
+    impots: ['impots.gouv · espace professionnel', 'impots.gouv', 'https://www.impots.gouv.fr', 'Mandat SEPA pour le prélèvement à la source', 'IG', 'b'],
+    msa: ['MSA', 'MSA', 'https://www.msa.fr', 'Si le client relève du régime agricole', 'MSA', 'b'],
+    arrco: ['Connaître ma caisse de retraite', 'Agirc-Arrco', 'https://www.agirc-arrco.fr', 'Service Agirc-Arrco, avec le SIREN', 'AA', 'o'],
+    risque: ['Codes risques et taux AT/MP', 'Codes risques', 'https://www.legisocial.fr/reperes-sociaux/taux-cotisations-accident-du-travail-2026.html', 'Barème des taux collectifs (Legisocial)', 'AT', 'o']
+  };
+}
+function moStepLinks(c, it, L) {
+  const a = [];
+  for (const k of cabL()) if ((k.on || []).includes(it.id)) a.push(`<a class="mo-lk cab" href="${esc(k.u)}" target="_blank" rel="noopener">↗ ${esc(k.l || 'Lien du cabinet')}</a>`);
+  if (it.lk && L[it.lk]) a.push(`<a class="mo-lk" href="${esc(L[it.lk][2])}" target="_blank" rel="noopener">↗ ${esc(L[it.lk][1])}</a>`);
+  return a.join('');
+}
+const moShort = d => d ? fmtDate(parseDay(d)).slice(0, 5) : '';
+function moRowHTML(c, it, L, today) {
+  const r = moStepSt(c, it), s = r.s, rel = (s === 'ask' || s === 'wait') && r.rel, relLate = rel && rel <= today, an = it.an && c.mo && c.mo.an;
+  const dTxt = s === 'plan' && it.id === 'an' && an && an.rdv && an.rdv.d ? an.rdv.d : r.d;
+  return `<div class="mo-it mo-s-${s}" data-mosid="${esc(it.id)}">
+    <button class="mo-box ${s === 'ok' ? 'on' : ''}" data-mo="tick" title="${s === 'ok' ? 'Remettre à faire' : 'Marquer « ' + esc(moStLbl(it, 'ok')) + ' » aujourd’hui'}" aria-label="${esc(it.l)}">${s === 'ok' ? '✓' : ''}</button>
+    <div class="mo-l"><div class="mo-t">${esc(it.l)}${it.own ? ' <span class="muted small">· propre au dossier</span>' : ''}</div><div class="mo-h">${esc(it.h || '')}${r.imp ? ' · validé avec le rattachement' : ''}${r.who && s !== 'ok' && s !== 'todo' ? ' · auprès de ' + esc(r.who) : ''}${r.note ? ' · ' + esc(r.note.split('\n')[0]).slice(0, 80) : ''}${moStepLinks(c, it, L)}</div></div>
+    <button class="mo-chip mo-c-${s}" data-mo="step" title="Changer l’état, noter une relance">${esc(moStLbl(it, s))}</button>
+    <span class="mo-d">${dTxt ? moShort(dTxt) : '—'}${rel ? `<span class="mo-rel ${relLate ? 'late' : ''}" title="Relance prévue">⏰ ${moShort(rel)}</span>` : ''}</span>
+    <button class="icon xs" data-mo="step" title="Détail de l’étape" aria-label="Détail de l’étape">${ICON.chev}</button></div>`;
+}
+const moRing = (pct, sz = 64) => { const r = sz / 2 - 6, C = 2 * Math.PI * r, v = C * pct / 100; return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true"><circle cx="${sz / 2}" cy="${sz / 2}" r="${r}" fill="none" stroke="var(--surface-3)" stroke-width="8"/><circle cx="${sz / 2}" cy="${sz / 2}" r="${r}" fill="none" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${v.toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${sz / 2} ${sz / 2})"/></svg>`; };
+function moNext(c, secs) { // relances et rendez-vous à venir
+  const out = [], m = moPeek(c);
+  for (const s of secs) for (const it of s.items) { const r = moStepSt(c, it); if ((r.s === 'ask' || r.s === 'wait') && r.rel) out.push({ d: r.rel, t: 'Relancer : ' + it.l + (r.who ? ' (' + r.who + ')' : ''), sid: it.id }); }
+  const rdv = m.an && m.an.rdv; if (rdv && rdv.d && moStepSt(c, { id: 'an' }).s !== 'ok') out.push({ d: rdv.d, t: 'Rendez-vous d’analyse réglementaire' + (rdv.who ? ' avec ' + rdv.who : '') + (rdv.h ? ' à ' + rdv.h : ''), sid: 'an', rdv: 1 });
+  return out.sort((a, b) => a.d.localeCompare(b.d));
+}
+function moBlockHTML(c) {
+  if (!moOn(c)) return '';
+  const m = moPeek(c), secs = moSecs(c), stt = moStats(c, secs), L = moLinks(c), today = dayKey(Date.now()), nx = moNext(c, secs);
+  const jr = (m.j || []).slice().sort((a, b) => b.t - a.t), jAll = UI.moJAll === c.id, jShow = jAll ? jr : jr.slice(0, 6);
+  const secSt = s => moStats(c, [s]);
+  let h = `<i data-b="montage"></i><div class="toolbar"><h2>Assistant de montage</h2><span class="mo-prog">${stt.ok} / ${stt.n} étapes · ${stt.pct} %</span><span class="sp"></span><button class="btn sm ghost" data-mo="exp" title="Copier, imprimer ou télécharger la liste">${ICON.down} Exporter la liste</button><button class="btn sm" data-mo="an" title="Fiche du rendez-vous d’analyse réglementaire">Rendez-vous d’analyse</button></div>
+  <div class="card cb-sec mo-wrap">
+    <div class="mo-sum">${moRing(stt.pct)}<div class="mo-sum-t"><div><b>${stt.pct} %</b> · ${stt.ok} étape${stt.ok > 1 ? 's' : ''} faite${stt.ok > 1 ? 's' : ''} sur ${stt.n}</div><div class="cb-hint">${m.start ? 'Commencé le ' + fmtDate(parseDay(m.start)) : 'Pas encore commencé'}${stt.wait ? ' · ' + stt.wait + ' étape' + (stt.wait > 1 ? 's' : '') + ' en attente d’un tiers' : ''}${nx[0] ? ' · prochaine action le ' + moShort(nx[0].d) : ''}${c.mont && c.mont.on && montProd(c) ? ' · production en ' + mkLabel(montProd(c)) : ''}</div>
+      <div class="mo-secs">${secs.map(s => { const x = secSt(s); return `<button class="mo-sc ${x.n && x.ok === x.n ? 'done' : ''}" data-mo="goto" data-sec="${esc(s.id)}">${esc(s.t)} ${x.ok}/${x.n}</button>`; }).join('')}</div></div></div>
+    <div class="mo-grid"><div class="mo-main">${secs.map((s, i) => { const x = secSt(s); return `<section class="mo-sec" id="mo-sec-${esc(s.id)}"><div class="mo-sh"><span class="mo-n">${i + 1}</span><h3>${esc(s.t)}</h3><span class="mo-sub">${esc(s.sub || '')}</span><span class="sp"></span><span class="mo-cnt">${x.ok} / ${x.n}</span></div>
+      ${s.items.map(it => moRowHTML(c, it, L, today)).join('')}
+      <div class="mo-sf">${s.id === 'an' ? `<button class="btn sm ghost" data-mo="an">Ouvrir la fiche du rendez-vous</button>` : ''}<button class="linkish" data-mo="add" data-sec="${esc(s.id)}">＋ Ajouter une étape à ce dossier</button></div></section>`; }).join('')}</div>
+    <aside class="mo-side">
+      <div class="mo-box2"><div class="mo-bh"><h3>Accès rapides</h3><span class="cb-hint">${String(c.siret || '').replace(/\D/g, '').length === 14 ? 'complétés avec le SIREN du dossier' : 'renseignez le SIRET pour des liens directs'}</span></div>
+        ${cabL().map(k => `<a class="mo-ql" href="${esc(k.u)}" target="_blank" rel="noopener"><span class="mo-ab v">CAB</span><span class="mo-qt"><b>${esc(k.l || 'Lien du cabinet')}</b><span>Lien interne du cabinet</span></span>↗</a>`).join('')}
+        ${Object.values(L).map(([t, , u, s, ab, col]) => `<a class="mo-ql" href="${esc(u)}" target="_blank" rel="noopener"><span class="mo-ab ${col}">${ab}</span><span class="mo-qt"><b>${esc(t)}</b><span>${esc(s)}</span></span>↗</a>`).join('')}
+        <div class="cb-hint">Le code risque AT/MP ne se déduit pas du code APE : la Carsat l’attribue d’après l’activité réelle ; on le lit dans le compte AT/MP (net-entreprises).${cabL().length ? '' : ' Liens du cabinet : Réglages › Mon travail › Assistant de montage.'}</div></div>
+      <div class="mo-box2"><div class="mo-bh"><h3>Prochaines actions</h3></div>${nx.length ? nx.slice(0, 6).map(a => `<button class="mo-na ${a.d <= today ? 'late' : ''} ${a.rdv ? 'rdv' : ''}" data-mo="${a.rdv ? 'an' : 'stepid'}" data-sid="${esc(a.sid)}"><b>${a.d === today ? 'Aujourd’hui' : a.d === dayKey(addDays(startOfDay(Date.now()), 1)) ? 'Demain' : moShort(a.d)}</b><span>${esc(a.t)}</span></button>`).join('') : '<div class="cb-hint">Aucune relance prévue. Une étape « Demandé » ou « En attente » prévoit une relance après son délai habituel ; elle remonte dans « À faire aujourd’hui ».</div>'}</div>
+      <div class="mo-box2"><div class="mo-bh"><h3>Journal du montage</h3><span class="cb-hint">${jr.length} entrée${jr.length > 1 ? 's' : ''}</span></div>
+        <div class="mo-jadd"><input id="mo-jt" placeholder="Noter un échange, un envoi, une réponse…" autocomplete="off"><button class="btn sm primary" data-mo="jadd">Noter</button></div>
+        ${jShow.map(e => { const x = e.sid && moItem(c, e.sid); return `<div class="mo-j"><span class="d">${fmtDate(e.t).slice(0, 5)}</span><span class="x">${x && !e.x.startsWith(x.it.l) ? '<b>' + esc(x.it.l) + '</b> — ' : ''}${esc(e.x)}</span>${e.sid ? '' : `<button class="icon xs" data-mo="jdel" data-jid="${esc(e.id)}" title="Supprimer">${ICON.trash}</button>`}</div>`; }).join('') || '<div class="cb-hint">Les changements d’état s’inscrivent ici automatiquement.</div>'}
+        ${jr.length > 6 ? `<button class="linkish" data-mo="jall">${jAll ? 'Réduire' : 'Voir tout le journal'}</button>` : ''}</div>
+    </aside></div></div>`;
+  return h;
+}
+const moTileTag = x => { if (x.deletedAt || !(x.mont && x.mont.on)) return ''; const s = moStats(x); if (!x.mo && !s.ok) return `<span class="tag-mo" title="Assistant de montage pas encore commencé">Montage 0/${s.n}</span>`; return `<span class="tag-mo ${s.n && s.ok === s.n ? 'done' : ''}" title="Assistant de montage : ${s.ok} étapes faites sur ${s.n}${s.wait ? ', ' + s.wait + ' en attente' : ''}"><i style="--p:${s.pct}%"></i>Montage ${s.ok}/${s.n}</span>`; };
+// À faire aujourd'hui : relances des étapes et rendez-vous d'analyse
+function moTodo(today) {
+  const items = [], tk = dayKey(today);
+  for (const c of S.meta.clients) {
+    if (c.deletedAt || c.archived || !isMine(c) || !c.mo) continue;
+    for (const s of moSecs(c)) for (const it of s.items) { const r = moStepSt(c, it);
+      if ((r.s === 'ask' || r.s === 'wait') && r.rel && r.rel <= tk) items.push({ mk: monthKey(today), cid: c.id, f: 'mo', sid: it.id, txt: '🧩 Montage — ' + c.name + ' : relancer « ' + it.l + ' »' + (r.who ? ' auprès de ' + r.who : '') + (r.d ? ' (' + (r.s === 'ask' ? 'demandé' : 'en attente depuis') + ' le ' + moShort(r.d) + ')' : ''), late: r.rel < tk, d: parseDay(r.rel) }); }
+    const rdv = c.mo.an && c.mo.an.rdv; if (rdv && rdv.d && rdv.d <= tk && moStepSt(c, { id: 'an' }).s !== 'ok' && moStepSt(c, { id: 'an' }).s !== 'na') items.push({ mk: monthKey(today), cid: c.id, f: 'mord', txt: '🧩 ' + c.name + ' : rendez-vous d’analyse réglementaire ' + (rdv.d === tk ? 'aujourd’hui' + (rdv.h ? ' à ' + rdv.h : '') : 'du ' + moShort(rdv.d) + ' à noter'), late: rdv.d < tk, d: parseDay(rdv.d) });
+  }
+  return items;
+}
+function moTodoDo(t) {
+  const c = clientOf(t.cid); if (!c || !c.mo) return;
+  if (t.f === 'mord') { const it = moItem(c, 'an'); if (it) moSet(c, it.it, { s: 'ok', d: c.mo.an.rdv.d }); toast('Rendez-vous noté comme fait : complétez la fiche du rendez-vous', 'Ouvrir', () => openMoAn(c.id)); return; }
+  const x = moItem(c, t.sid); if (!x) return; const old = { ...(c.mo.st[t.sid] || {}) };
+  moRelance(c, x.it);
+  toast('Relance notée, prochaine le ' + moShort(c.mo.st[t.sid].rel), 'Annuler', () => { c.mo.st[t.sid] = old; c.mo.j.pop(); touchMeta(); });
+}
+function moRelance(c, it) { const m = moOf(c), r = { ...(m.st[it.id] || {}) }; if (!r.s) r.s = 'ask'; r.rel = moRelOf(r); m.st[it.id] = r; moLog(c, it.id, it.l + ' : relance faite' + (r.who ? ' auprès de ' + r.who : '') + ', prochaine le ' + moShort(r.rel)); touchMeta(); }
+function moGo(cid, sec) { location.hash = 'carnet/' + encodeURIComponent(cid); setTimeout(() => { const el = sec ? document.getElementById('mo-sec-' + sec) : document.querySelector('[data-blk="montage"]'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 160); }
+// Détail d'une étape
+function openMoStep(cid, sid) {
+  const c = clientOf(cid); if (!c) return; const x0 = moItem(c, sid); if (!x0) return;
+  const m = modal('<div id="mo-step"></div>'), root = m.el.querySelector('#mo-step');
+  const draw = () => {
+    const x = moItem(c, sid); if (!x) { m.close(); return; } const it = x.it, r = moStepSt(c, it), s = r.s, today = dayKey(Date.now());
+    const st = ['todo', 'ask', 'wait', ...(it.an ? ['plan'] : []), 'ok', 'na'], jr = moPeek(c).j.filter(e => e.sid === sid).sort((a, b) => b.t - a.t);
+    const dl = { ask: 'Demandé le', wait: 'En attente depuis le', plan: 'Prévu le', ok: moStLbl(it, 'ok') + ' le', na: 'Noté le' }[s];
+    root.innerHTML = `<div class="modal-h"><div><div class="muted small">${esc(c.name)} · ${esc(x.sec.t)}</div><h3>${esc(it.l)}</h3></div><button class="icon" data-close>${ICON.close}</button></div>
+    <div class="modal-b">${it.h ? `<div class="muted small">${esc(it.h)}${moStepLinks(c, it, moLinks(c)) ? ' · ' + moStepLinks(c, it, moLinks(c)) : ''}</div>` : ''}
+      <div><div class="mo-lab">État</div><div class="mo-states">${st.map(v => `<button type="button" class="mo-chip mo-c-${v} ${v === s ? 'on' : ''}" data-ms="${v}">${esc(moStLbl(it, v))}</button>`).join('')}</div>${r.imp ? '<div class="cb-hint">Validé d’office avec l’étape « ' + esc((moItem(c, it.auto) || { it: { l: '' } }).it.l) + ' ».</div>' : ''}</div>
+      <div class="mo-f2">${dl ? `<label class="fld"><span>${esc(dl)}</span><input type="date" data-mf="d" value="${esc(r.d || '')}"></label>` : ''}
+        <label class="fld"><span>Auprès de</span><input data-mf="who" value="${esc(r.who || '')}" placeholder="ex. Dirigeant, DRH, organisme" list="mo-who-dl"></label>
+        <label class="fld"><span>Délai habituel (jours ouvrés)</span><input type="number" min="1" max="60" data-mf="del" value="${esc(r.del || '')}" placeholder="${MO_DEL}"></label>
+        ${s === 'ask' || s === 'wait' ? `<label class="fld"><span>Relance prévue le</span><input type="date" data-mf="rel" value="${esc(r.rel || '')}"></label>` : ''}</div>
+      <datalist id="mo-who-dl">${['Dirigeant', 'DRH', 'Expert-comptable', 'Urssaf', 'Organisme de prévoyance', 'Mutuelle', 'Banque'].map(v => `<option value="${v}">`).join('')}</datalist>
+      ${(s === 'ask' || s === 'wait') && r.rel ? `<div class="mo-info ${r.rel <= today ? 'late' : ''}">⏰ La relance ${r.rel <= today ? 'est dans' : 'apparaîtra dans'} « À faire aujourd’hui »${r.rel <= today ? '' : ' le ' + moShort(r.rel)}.</div>` : ''}
+      <label class="fld"><span>Note</span><textarea data-mf="note" rows="3" placeholder="Ne jamais noter d’identifiants ni de mots de passe ici.">${esc(r.note || '')}</textarea></label>
+      <div><div style="display:flex;align-items:center;gap:8px"><span class="mo-lab">Journal de l’étape</span></div>
+        <div class="mo-jadd"><input id="mo-sj" placeholder="Noter un échange, un envoi…" autocomplete="off"><button class="btn sm" data-mx="jadd">Noter</button></div>
+        ${jr.map(e => `<div class="mo-j"><span class="d">${fmtDate(e.t).slice(0, 5)}</span><span class="x">${esc(e.x)}</span></div>`).join('') || '<div class="cb-hint">Rien de noté pour cette étape.</div>'}</div></div>
+    <div class="modal-f">${it.own ? `<button class="btn ghost" data-mx="del">${ICON.trash} Supprimer l’étape</button>` : ''}${it.an ? `<button class="btn" data-mx="an">Fiche du rendez-vous</button>` : ''}<span class="sp"></span>${s === 'ask' || s === 'wait' ? `<button class="btn" data-mx="rel">Relance faite aujourd’hui</button>` : ''}${s !== 'ok' ? `<button class="btn primary" data-mx="ok">Marquer « ${esc(moStLbl(it, 'ok'))} »</button>` : `<button class="btn primary" data-close>Fermer</button>`}</div>`;
+    root.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', m.close));
+  };
+  root.addEventListener('click', ev => {
+    const x = moItem(c, sid); if (!x) return; const it = x.it, b = ev.target.closest('[data-ms],[data-mx]'); if (!b) return;
+    if (b.dataset.ms) { moSet(c, it, { s: b.dataset.ms }); draw(); return; }
+    const a = b.dataset.mx;
+    if (a === 'ok') { moSet(c, it, { s: 'ok' }); m.close(); toast(it.l + ' : ' + moStLbl(it, 'ok').toLowerCase()); }
+    else if (a === 'rel') { moRelance(c, it); draw(); }
+    else if (a === 'an') { m.close(); openMoAn(c.id, it.an); }
+    else if (a === 'jadd') { const i = root.querySelector('#mo-sj'), v = i.value.trim(); if (!v) { i.focus(); return; } moLog(c, sid, v); touchMeta(); draw(); }
+    else if (a === 'del') { const mo = moOf(c), add = mo.add || [], i = add.findIndex(z => z.id === sid); if (i < 0) return; const [rm] = add.splice(i, 1), st = mo.st[sid]; delete mo.st[sid]; touchMeta(); m.close(); toast('Étape supprimée', 'Annuler', () => { add.splice(i, 0, rm); if (st) mo.st[sid] = st; mo.add = add; touchMeta(); }); }
+  });
+  root.addEventListener('change', ev => {
+    const t = ev.target, f = t.dataset.mf; if (!f) return; const x = moItem(c, sid); if (!x) return;
+    let v = t.value.trim(); if (f === 'del') v = v ? Math.max(1, Math.min(60, +v || MO_DEL)) : '';
+    const p = { [f]: v }; const r = moStepSt(c, x.it);
+    if ((f === 'del' || f === 'd') && (r.s === 'ask' || r.s === 'wait')) p.rel = moRelOf({ ...r, ...p }, f === 'd' ? v || null : r.d);
+    moSet(c, x.it, p); draw();
+  });
+  root.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'mo-sj') { ev.preventDefault(); root.querySelector('[data-mx=jadd]').click(); } });
+  draw();
+}
+/* Export de la liste et compte rendu */
+function openMExport(M, fn, title) {
+  const m = modal(`<div class="modal-h"><h3>${esc(title)}</h3><button class="icon" data-close>${ICON.close}</button></div><div class="modal-b"><div class="muted small">${esc(M.title)} — ${M.sections.length} rubriques.</div></div>
+    <div class="modal-f"><button class="btn" data-x="txt">${ICON.copy} Copier le texte</button><button class="btn" data-x="file">${ICON.down} Fichier .txt</button><span class="sp"></span><button class="btn" data-x="print">Imprimer</button><button class="btn primary" data-x="pdf">Fichier PDF</button></div>`);
+  m.el.addEventListener('click', ev => { const b = ev.target.closest('[data-x]'); if (!b) return; const x = b.dataset.x;
+    if (x === 'txt') copyText(cbxText(M)); else if (x === 'file') downloadText(fn + '.txt', cbxText(M), 'text/plain');
+    else if (x === 'print') { m.close(); cbxPrint(M, true); } else { m.close(); try { cbxPdfSave(fn + '.pdf', cbxPdf(M, true)); } catch (e) { toast('Création du PDF impossible ici : utilisez « Imprimer » ou « Copier le texte »'); } } });
+}
+const moFn = (c, w) => (w + '_' + norm(c.name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '_' + dayKey(Date.now())).slice(0, 80);
+function moListM(c) {
+  const secs = moSecs(c), s0 = moStats(c, secs);
+  return { title: 'Assistant de montage — ' + c.name, sub: (c.code ? 'n° ' + c.code + ' · ' : '') + s0.ok + ' étapes faites sur ' + s0.n + ' (' + s0.pct + ' %)', stamp: 'Liste au ' + fmtDate(Date.now()),
+    sections: secs.map(s => ({ t: s.t, items: s.items.map(it => { const r = moStepSt(c, it); return [it.l, moStLbl(it, r.s) + (r.d ? ' le ' + fmtDate(parseDay(r.d)) : '') + (r.who ? ' · auprès de ' + r.who : '') + ((r.s === 'ask' || r.s === 'wait') && r.rel ? ' · relance le ' + fmtDate(parseDay(r.rel)) : '') + (r.note ? '\n' + r.note : '')]; }) })) };
+}
+/* ---------- Rendez-vous d'analyse réglementaire ---------- */
+const AN_CP = [['dec', 'Décompte des jours', 'ouvrables : 30 jours par an · ouvrés : 25 jours par an', [['ouvrables', 'Jours ouvrables'], ['ouvres', 'Jours ouvrés'], ['?', 'À décider']]],
+  ['per', 'Période de référence', 'légale, ou fixée par accord', [['legal', '1er juin – 31 mai'], ['civ', 'Année civile'], ['autre', 'Autre (préciser)']]],
+  ['frac', 'Fractionnement', 'jours supplémentaires si le congé principal est pris hors période', [['oui', 'Jours accordés'], ['ren', 'Renonciation du salarié'], ['acc', 'Exclu par accord'], ['?', 'À décider']]],
+  ['rep', 'Report des congés non pris', 'au-delà de la période de prise', [['non', 'Pas de report'], ['oui', 'Report autorisé'], ['cas', 'Au cas par cas'], ['?', 'À décider']]]];
+const AN_SOL = [['pent', 'Lundi de Pentecôte travaillé'], ['fer', 'Autre jour férié travaillé'], ['rtt', 'Jour de RTT ou de repos'], ['h7', '7 heures fractionnées'], ['off', 'Offerte par l’employeur'], ['?', 'À décider']];
+const AN_CANAL = [['coffre', 'Coffre-fort numérique'], ['mysilae', 'MySilae uniquement'], ['mail', 'PDF par e-mail au client'], ['papier', 'Papier']];
+const AN_K = { choix: 'Choix du client', conv: 'Conventionnel', disc: 'À discuter' };
+const AN_PK = { perm: 'Permanente', part: 'Particulière' };
+const AN_PV = { mois: 'Chaque mois', trim: 'Chaque trimestre', an: 'Une fois par an', ponct: 'Ponctuelle' };
+const AN_PO = { conv: 'Convention', acc: 'Accord', usage: 'Usage', contrat: 'Contrat', dec: 'Décision unilatérale' };
+const AN_AS = { recu: 'Reçu', dem: 'À demander' };
+const anLbl = (L, v) => (L.find(x => x[0] === v) || [, ''])[1];
+const anGet = (o, p) => p.split('.').reduce((a, k) => a == null ? a : a[k], o);
+function anSet(o, p, v) { const ks = p.split('.'), last = ks.pop(); let a = o; for (const k of ks) a = (a[k] ||= {}); if (v === '' || v == null) delete a[last]; else a[last] = v; }
+const anIdcc = c => { const k = (cbPeek(c).ccn || []).find(x => x.i != null && !ccnIsNone(x)); return k ? String(k.i) : ''; };
+function anInit(c) { // crée la fiche à partir des paramètres du cycle et du modèle de la convention
+  const m = moOf(c); if (m.an) return m.an; const p = cyOf(c), id = anIdcc(c), mod = id && (S.meta.settings.moCcn || {})[id];
+  m.an = { cyc: { rec: p.rec, varDay: p.varDay || null, envDelay: p.envDelay, valid: !!p.valid, valDelay: p.valDelay, vir: p.vir, dep: p.dep, depDay: p.depDay, dsn: p.dsn || 15, ...(p.dep === 'nc' ? { canal: 'mysilae' } : {}) }, cp: {}, sol: {}, ccn: (mod || []).map(x => ({ id: newId(), t: x.t, h: x.h || '', k: x.k || 'choix' })), pri: [], acc: [], us: [] };
+  for (const k of Object.keys(m.an.cyc)) if (m.an.cyc[k] == null) delete m.an.cyc[k];
+  return m.an;
+}
+const anSeg = (path, cur, opts) => `<div class="mo-states">${opts.map(([v, l]) => `<button type="button" class="mo-opt ${String(cur) === String(v) ? 'on' : ''}" data-ans="${path}" data-v="${esc(v)}">${esc(l)}</button>`).join('')}</div>`;
+const anQ = (t, h, body) => `<div class="an-q"><div class="an-qt"><b>${esc(t)}</b>${h ? `<span>${esc(h)}</span>` : ''}</div>${body}</div>`;
+const anSel = (path, cur, opts, empty) => `<select data-anf="${path}">${empty != null ? `<option value="">${esc(empty)}</option>` : ''}${opts.map(([v, l]) => `<option value="${esc(v)}" ${String(cur ?? '') === String(v) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+const AN_VARD = [...Array.from({ length: 21 }, (_, i) => ['m' + (i + 10), 'Vers le ' + (i + 10)]), ['m31', 'Fin de mois'], ...Array.from({ length: 10 }, (_, i) => ['n' + (i + 1), 'Le ' + (i ? i + 1 : '1er') + ' du mois suivant'])];
+function anHTML(c) {
+  const an = anInit(c), cy = an.cyc || {}, cp = an.cp || {}, sol = an.sol || {}, rdv = an.rdv || {}, id = anIdcc(c), k0 = (cbPeek(c).ccn || [])[0], mod = id && (S.meta.settings.moCcn || {})[id];
+  const st = an.valid ? `<span class="mo-chip mo-c-ok">Validé par le client le ${moShort(an.valid)}</span>` : an.sent ? `<span class="mo-chip mo-c-wait">Envoyé au client le ${moShort(an.sent)}</span>` : rdv.d ? `<span class="mo-chip mo-c-plan">Rendez-vous ${rdv.d < dayKey(Date.now()) ? 'du' : 'prévu le'} ${moShort(rdv.d)}</span>` : '<span class="mo-chip mo-c-todo">À planifier</span>';
+  const row = (l, inner) => `<div class="an-row">${inner}<button class="icon xs" data-anx="${l}" title="Retirer">${ICON.trash}</button></div>`;
+  return `<div class="modal-h"><div><div class="muted small">${esc(c.name)} · Analyse réglementaire</div><h3>Rendez-vous d’analyse réglementaire</h3><div class="muted small">${k0 ? 'Convention collective : ' + esc(ccnShort(k0)) + (id ? ' · IDCC ' + idccStr(+id) : '') : 'Convention collective non renseignée dans le carnet'}</div></div>${st}<button class="icon" data-close>${ICON.close}</button></div>
+  <div class="modal-b an-b">
+    <div class="an-3"><label class="fld"><span>Le</span><input type="date" data-anf="rdv.d" value="${esc(rdv.d || '')}"></label><label class="fld"><span>À</span><input type="time" data-anf="rdv.h" value="${esc(rdv.h || '')}"></label><label class="fld"><span>Avec</span><input data-anf="rdv.who" value="${esc(rdv.who || '')}" placeholder="ex. Mme Garnier, DRH"></label><label class="fld"><span>Où</span><input data-anf="rdv.where" value="${esc(rdv.where || '')}" placeholder="Visio, chez le client…"></label></div>
+    <section class="an-s" id="an-cyc"><div class="an-h"><h4>Déroulement du cycle de paie</h4><span>remplira les paramètres du cycle du dossier</span></div>
+      ${anQ('Réception des variables', 'transmises par le client', anSeg('cyc.rec', cy.rec, Object.entries(CY_LBL.rec)) + (cy.rec === 'var' || !cy.rec ? `<label class="an-x">Habituellement ${anSel('cyc.varDay', cy.varDay, AN_VARD, '—')}</label>` : ''))}
+      ${anQ('Premier envoi des bulletins', 'alerte si l’envoi tarde après la réception', anSeg('cyc.envDelay', cy.envDelay == null ? CY_ENV_DEF : cy.envDelay, [[1, '1 jour ouvré'], [2, '2 jours ouvrés'], [3, '3 jours ouvrés'], [5, '5 jours ouvrés'], [0, 'Pas d’alerte']]))}
+      ${anQ('Validation des bulletins par le client', 'avant les virements et la mise à disposition', anSeg('cyc.valid', cy.valid ? 1 : 0, [[0, 'Non demandée'], [1, 'Demandée']]) + (cy.valid ? `<label class="an-x">Relance après ${anSel('cyc.valDelay', cy.valDelay == null ? CY_VAL_DEF : cy.valDelay, [[1, '1 jour ouvré'], [2, '2 jours ouvrés'], [3, '3 jours ouvrés'], [0, 'pas de relance']])}</label>` : ''))}
+      ${anQ('Virements des salaires', 'qui prépare les paiements, et à quelle date', anSeg('cyc.vir', cy.vir, Object.entries(CY_LBL.vir)) + (cy.vir !== 'client' && cy.vir !== 'nc' ? `<label class="an-x">Date effective ${anSel('cyc.virRule', cy.virRule, CAL_K.vir.rules, 'à préciser')}</label>` : ''))}
+      ${anQ('Mise à disposition des bulletins', 'canal choisi par le client', anSeg('cyc.canal', cy.canal, AN_CANAL))}
+      ${cy.canal === 'mysilae' ? '<div class="cb-hint">MySilae uniquement : pas d’étape de dépôt dans Mon cycle (dépôt « Non concerné »).</div>' : anQ('Date de dépôt des bulletins', 'dans le canal choisi', anSeg('cyc.dep', cy.dep, Object.entries(CY_LBL.dep).filter(([v]) => v !== 'nc')) + (cy.dep === 'fixed' ? `<label class="an-x">Le <input type="number" min="1" max="31" data-anf="cyc.depDay" value="${esc(cy.depDay || '')}" style="width:64px"></label>` : ''))}
+      ${anQ('Échéance DSN', 'selon l’effectif et la date de paiement des salaires', anSeg('cyc.dsn', cy.dsn || 15, [[5, 'Le 5 du mois suivant'], [15, 'Le 15 du mois suivant']]))}</section>
+    <section class="an-s" id="an-cp"><div class="an-h"><h4>Congés payés</h4><span>choix du client</span></div>
+      ${AN_CP.map(([k, t, h, o]) => anQ(t, h, anSeg('cp.' + k, cp[k], o) + (k === 'per' && cp.per === 'autre' ? `<label class="an-x">Période <input data-anf="cp.perTxt" value="${esc(cp.perTxt || '')}" placeholder="ex. 1er avril – 31 mars"></label>` : '') + (k === 'rep' && cp.rep === 'oui' ? `<label class="an-x">Jusqu’au <input data-anf="cp.repTxt" value="${esc(cp.repTxt || '')}" placeholder="ex. 31 mai de l’année suivante"></label>` : ''))).join('')}</section>
+    <section class="an-s" id="an-sol"><div class="an-h"><h4>Journée de solidarité</h4><span>par accord, sinon fixée par l’employeur après avis du CSE</span></div>
+      ${anQ('Modalité', 'une seule par entreprise, ou par établissement', anSeg('sol.mod', sol.mod, AN_SOL))}
+      <div class="an-2"><label class="fld"><span>Jour retenu</span><input type="date" data-anf="sol.day" value="${esc(sol.day || '')}"></label><label class="fld"><span>Dans la paie</span><input data-anf="sol.paie" value="${esc(sol.paie || '')}" placeholder="ex. rubrique « Journée de solidarité »"></label></div>
+      <div class="cb-hint">7 heures pour un temps plein, au prorata pour un temps partiel, une journée pour un forfait jours. La contribution de solidarité pour l’autonomie (0,3 %) reste due quelle que soit la modalité.</div></section>
+    <section class="an-s" id="an-ccn"><div class="an-h"><h4>Convention collective</h4><span>${id ? 'points propres à l’IDCC ' + idccStr(+id) : 'points propres à la convention du dossier'}</span><span class="sp"></span><button class="linkish" data-ana="ccn">＋ Ajouter un point</button></div>
+      ${(an.ccn || []).map((x, i) => row('ccn.' + i, `<div class="an-cols"><input data-anl="ccn.${i}.t" value="${esc(x.t || '')}" placeholder="Point (ex. Prime de vacances)"><input data-anl="ccn.${i}.h" value="${esc(x.h || '')}" placeholder="Ce que prévoit la convention" class="an-hint"><input data-anl="ccn.${i}.d" value="${esc(x.d || '')}" placeholder="Décision retenue avec le client"></div>${anSel('ccn.' + i + '.k', x.k || 'choix', Object.entries(AN_K)).replace('data-anf=', 'data-anl=')}`)).join('') || '<div class="cb-hint">Aucun point noté.</div>'}
+      <div class="an-tools">${id && !(an.ccn || []).length && mod ? `<button class="btn sm" data-ana="ccnmod">Reprendre le modèle IDCC ${idccStr(+id)} (${mod.length} points)</button>` : ''}${id && (an.ccn || []).length ? `<button class="btn sm ghost" data-ana="ccnsave">${mod ? 'Mettre à jour' : 'Enregistrer'} le modèle de l’IDCC ${idccStr(+id)}</button>` : ''}<span class="cb-hint">${id ? 'Le modèle propose ces points (sans les décisions) aux prochains dossiers de cette convention.' : 'Renseignez la convention collective dans le carnet pour utiliser un modèle.'} Vérifiez toujours le texte de la convention.</span></div></section>
+    <section class="an-s" id="an-pri"><div class="an-h"><h4>Primes</h4><span>permanentes ou particulières · à paramétrer dans Silae</span><span class="sp"></span><button class="linkish" data-ana="pri">＋ Ajouter une prime</button></div>
+      ${(an.pri || []).map((x, i) => row('pri.' + i, `<div class="an-cols"><input data-anl="pri.${i}.t" value="${esc(x.t || '')}" placeholder="Prime (ex. Prime d’ancienneté)"><input data-anl="pri.${i}.d" value="${esc(x.d || '')}" placeholder="Montant ou base, conditions"></div><div class="an-sels">${anSel('pri.' + i + '.k', x.k || 'perm', Object.entries(AN_PK))}${anSel('pri.' + i + '.v', x.v || 'mois', Object.entries(AN_PV))}${x.v === 'an' ? anSel('pri.' + i + '.m', x.m || '', MONTHS_L.map((l, j) => [j + 1, 'en ' + l]), 'mois…') : ''}${anSel('pri.' + i + '.o', x.o || 'usage', Object.entries(AN_PO))}</div>`.replace(/data-anf=/g, 'data-anl='))).join('') || '<div class="cb-hint">Aucune prime notée.</div>'}</section>
+    <section class="an-s" id="an-acc"><div class="an-h"><h4>Accords d’entreprise</h4><span>copie à demander au client</span><span class="sp"></span><button class="linkish" data-ana="acc">＋ Ajouter un accord</button></div>
+      ${(an.acc || []).map((x, i) => row('acc.' + i, `<div class="an-cols"><input data-anl="acc.${i}.t" value="${esc(x.t || '')}" placeholder="Accord (ex. Accord d’intéressement)"><input data-anl="acc.${i}.d" value="${esc(x.d || '')}" placeholder="Objet, date de signature, durée"></div>${anSel('acc.' + i + '.s', x.s || 'dem', Object.entries(AN_AS)).replace('data-anf=', 'data-anl=')}`)).join('') || '<div class="cb-hint">Aucun accord noté.</div>'}</section>
+    <section class="an-s" id="an-us"><div class="an-h"><h4>Usages de l’entreprise</h4><span>pratiques constantes, générales et fixes</span><span class="sp"></span><button class="linkish" data-ana="us">＋ Ajouter un usage</button></div>
+      ${(an.us || []).map((x, i) => row('us.' + i, `<div class="an-cols"><input data-anl="us.${i}.t" value="${esc(x.t || '')}" placeholder="Usage (ex. Titres-restaurant)"><input data-anl="us.${i}.d" value="${esc(x.d || '')}" placeholder="Détail"></div>`)).join('') || '<div class="cb-hint">Aucun usage noté.</div>'}</section>
+    <section class="an-s" id="an-cr"><label class="fld"><span>Notes du rendez-vous</span><textarea data-anf="notes" rows="3" placeholder="Points à confirmer, documents à demander…">${esc(an.notes || '')}</textarea></label>
+      <div class="mo-info">Une fois le compte rendu validé par le client, Antevorta propose d’appliquer ces choix : paramètres du cycle de paie, calendriers de réception et des virements, calendrier annuel (journée de solidarité, primes annuelles). Le compte rendu reste dans le bloc « Règles du dossier » du carnet.</div></section>
+  </div>
+  <div class="modal-f"><button class="btn" data-ana="cr">${ICON.down} Compte rendu</button>${an.valid ? `<button class="btn ghost" data-ana="apply">Appliquer les choix…</button>` : ''}<span class="sp"></span><button class="btn" data-ana="sent">${an.sent ? 'Renvoyé' : 'Envoyé'} au client</button><button class="btn primary" data-ana="valid">Validé par le client</button></div>`;
+}
+function openMoAn(cid, focus) {
+  const c = clientOf(cid); if (!c) return; anInit(c);
+  const m = modal('<div id="mo-an"></div>', 'wide an-modal'), root = m.el.querySelector('#mo-an');
+  const draw = () => { const sc = root.querySelector('.an-b')?.scrollTop || 0; root.innerHTML = anHTML(c); root.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', m.close)); const bb = root.querySelector('.an-b'); if (bb) bb.scrollTop = sc; };
+  const save = () => { touchMeta(); };
+  const an = () => c.mo.an;
+  root.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-ans],[data-ana],[data-anx]'); if (!b) return;
+    if (b.dataset.ans) { let v = b.dataset.v; const p = b.dataset.ans; if (['cyc.envDelay', 'cyc.dsn'].includes(p)) v = +v; if (p === 'cyc.valid') v = v === '1'; if (p === 'cyc.canal' && v === 'mysilae') an().cyc.dep = 'nc'; if (p === 'cyc.canal' && v !== 'mysilae' && an().cyc.dep === 'nc') an().cyc.dep = 'next'; anSet(an(), p, String(anGet(an(), p)) === String(v) && !['cyc.rec', 'cyc.vir', 'cyc.dsn', 'cyc.valid', 'cyc.envDelay'].includes(p) ? '' : v); save(); draw(); return; }
+    if (b.dataset.anx) { const [l, i] = b.dataset.anx.split('.'), arr = an()[l], [rm] = arr.splice(+i, 1); save(); draw(); toast('Ligne retirée', 'Annuler', () => { arr.splice(+i, 0, rm); save(); draw(); }); return; }
+    const a = b.dataset.ana;
+    if (['ccn', 'pri', 'acc', 'us'].includes(a)) { (an()[a] ||= []).push({ id: newId(), ...(a === 'pri' ? { k: 'perm', v: 'mois', o: 'usage' } : a === 'acc' ? { s: 'dem' } : a === 'ccn' ? { k: 'choix' } : {}) }); save(); draw(); setTimeout(() => { const ins = root.querySelectorAll(`[data-anl^="${a}."]`); ins[ins.length - (a === 'pri' ? 6 : a === 'us' ? 2 : a === 'acc' ? 3 : 4)]?.focus(); }, 30); return; }
+    if (a === 'ccnmod') { const id = anIdcc(c), mod = (S.meta.settings.moCcn || {})[id] || []; an().ccn = mod.map(x => ({ id: newId(), t: x.t, h: x.h || '', k: x.k || 'choix' })); save(); draw(); return; }
+    if (a === 'ccnsave') { const id = anIdcc(c); if (!id) return; const L = (an().ccn || []).filter(x => x.t).map(x => ({ t: x.t, ...(x.h ? { h: x.h } : {}), k: x.k || 'choix' })); (S.meta.settings.moCcn ||= {})[id] = L; touchMeta(); toast('Modèle de l’IDCC ' + idccStr(+id) + ' enregistré : ' + L.length + ' point' + (L.length > 1 ? 's' : '')); draw(); return; }
+    if (a === 'cr') { openMExport(anM(c), moFn(c, 'compte-rendu-analyse'), 'Compte rendu du rendez-vous'); return; }
+    if (a === 'sent') { an().sent = dayKey(Date.now()); const x = moItem(c, 'ancr'); if (x && moStepSt(c, x.it).s !== 'ok') moSet(c, x.it, { s: 'wait' }, true); moLog(c, 'ancr', 'Compte rendu envoyé au client pour validation'); save(); draw(); toast('Compte rendu noté comme envoyé ; relance prévue dans « À faire aujourd’hui »'); return; }
+    if (a === 'valid') { an().valid = dayKey(Date.now()); for (const s of moSecs(c)) for (const it of s.items) if (it.an && !['ok', 'na'].includes(moStepSt(c, it).s)) moSet(c, it, { s: 'ok' }, true); moLog(c, 'ancr', 'Compte rendu validé par le client'); save(); m.close(); openMoApply(c.id); return; }
+    if (a === 'apply') { m.close(); openMoApply(c.id); }
+  });
+  root.addEventListener('change', ev => {
+    const t = ev.target; let v = t.value.trim();
+    if (t.dataset.anf) { const p = t.dataset.anf; if (['cyc.valDelay', 'cyc.depDay'].includes(p)) v = v === '' ? '' : +v; anSet(an(), p, v);
+      if (p === 'rdv.d') { const x = moItem(c, 'an'); if (x) { const s = moStepSt(c, x.it).s; if (v && (s === 'todo' || s === 'plan')) { moSet(c, x.it, { s: 'plan', d: v }, true); moLog(c, 'an', 'Rendez-vous d’analyse fixé au ' + moShort(v) + (an().rdv && an().rdv.who ? ' avec ' + an().rdv.who : '')); } else if (!v && s === 'plan') moSet(c, x.it, { s: 'todo' }, true); } }
+      save(); if (['cyc.varDay', 'cyc.valDelay', 'cyc.virRule', 'cyc.depDay', 'rdv.h', 'rdv.who', 'rdv.where', 'notes', 'sol.paie', 'sol.day', 'cp.perTxt', 'cp.repTxt'].includes(p)) return; draw(); return; }
+    if (t.dataset.anl) { const [l, i, f] = t.dataset.anl.split('.'), x = (an()[l] || [])[+i]; if (!x) return; if (f === 'm') v = v ? +v : ''; if (v === '') delete x[f]; else x[f] = v; save(); if (t.tagName === 'SELECT') draw(); }
+  });
+  draw();
+  if (focus && focus !== 'rdv') setTimeout(() => root.querySelector('#an-' + focus)?.scrollIntoView({ block: 'start' }), 60);
+}
+function anCycTxt(cy) {
+  const p = { ...CY_DEF, ...cy }, L = [];
+  L.push(['Réception des variables', cyColTxt(p, 'rec')]); L.push(['Premier envoi', cyColTxt(p, 'env')]); L.push(['Validation des bulletins', cyColTxt(p, 'val')]);
+  L.push(['Virements', cyColTxt(p, 'vir') + (cy.virRule ? ' · ' + anLbl(CAL_K.vir.rules, cy.virRule).toLowerCase() : '')]);
+  if (cy.canal) L.push(['Mise à disposition des bulletins', anLbl(AN_CANAL, cy.canal)]);
+  L.push(['Dépôt des bulletins', cyColTxt(p, 'dep')]); L.push(['Échéance DSN', cyColTxt(p, 'dsn')]);
+  return L;
+}
+function anCpTxt(cp) { const L = []; for (const [k, t, , o] of AN_CP) if (cp[k]) L.push([t, anLbl(o, cp[k]) + (k === 'per' && cp.perTxt ? ' : ' + cp.perTxt : '') + (k === 'rep' && cp.repTxt ? ' jusqu’au ' + cp.repTxt : '')]); return L; }
+const anSolTxt = sol => sol.mod ? anLbl(AN_SOL, sol.mod) + (sol.day ? ' · ' + fmtDate(parseDay(sol.day)) : '') + (sol.paie ? ' · ' + sol.paie : '') : '';
+const anPriTxt = x => [AN_PK[x.k || 'perm'], x.v === 'an' && x.m ? 'en ' + MONTHS_L[x.m - 1] : AN_PV[x.v || 'mois'], AN_PO[x.o || 'usage']].join(' · ') + (x.d ? ' — ' + x.d : '');
+function anM(c) {
+  const an = c.mo.an, rdv = an.rdv || {}, sec = (t, items) => ({ t, items: items.length ? items : [['', 'Rien de noté']] });
+  return { title: 'Analyse réglementaire — ' + c.name, sub: (c.code ? 'n° ' + c.code + ' · ' : '') + ((cbPeek(c).ccn || [])[0] ? 'Convention : ' + ccnShort(cbPeek(c).ccn[0]) : ''), stamp: an.valid ? 'Validé par le client le ' + fmtDate(parseDay(an.valid)) : 'Compte rendu au ' + fmtDate(Date.now()),
+    sections: [sec('Rendez-vous', [rdv.d ? ['Date', fmtDate(parseDay(rdv.d)) + (rdv.h ? ' à ' + rdv.h : '')] : null, rdv.who ? ['Avec', rdv.who] : null, rdv.where ? ['Lieu', rdv.where] : null].filter(Boolean)),
+      sec('Déroulement du cycle de paie', anCycTxt(an.cyc || {})), sec('Congés payés', anCpTxt(an.cp || {})), sec('Journée de solidarité', anSolTxt(an.sol || {}) ? [['Modalité', anSolTxt(an.sol)]] : []),
+      sec('Convention collective', (an.ccn || []).filter(x => x.t).map(x => [x.t, AN_K[x.k || 'choix'] + (x.d ? ' — ' + x.d : '') + (x.h ? '\n' + x.h : '')])),
+      sec('Primes', (an.pri || []).filter(x => x.t).map(x => [x.t, anPriTxt(x)])), sec('Accords d’entreprise', (an.acc || []).filter(x => x.t).map(x => [x.t, AN_AS[x.s || 'dem'] + (x.d ? ' — ' + x.d : '')])),
+      sec('Usages de l’entreprise', (an.us || []).filter(x => x.t).map(x => [x.t, x.d || ''])), sec('Notes', an.notes ? [['', an.notes]] : [])] };
+}
+/* Application des choix validés : aperçu, cases à cocher, Annuler */
+function moApplyPlan(c) {
+  const an = c.mo.an, cy = an.cyc || {}, p = cyOf(c), want = { ...p }, out = [];
+  for (const k of ['rec', 'varDay', 'envDelay', 'valid', 'valDelay', 'vir', 'dep', 'depDay', 'dsn']) if (k in cy) want[k] = cy[k];
+  if (cy.canal === 'mysilae') want.dep = 'nc';
+  const diffs = CYX_COLS.filter(([col]) => col !== 'notes').map(([col, l]) => [l, cyColTxt(p, col), cyColTxt(want, col)]).filter(x => x[1] !== x[2]);
+  if (diffs.length) out.push({ k: 'cy', t: 'Paramètres du cycle de paie' + (groupOf(c.group) ? ' (exceptions au groupe si besoin)' : ''), d: diffs.map(([l, a, b]) => l + ' : ' + a + ' → ' + b), run: () => cyPut(c, { ...want, notes: (c.cy || {}).notes || '' }) });
+  const prod = montProd(c) || monthKey(Date.now()), months = Array.from({ length: 12 }, (_, i) => { let m = prod; for (let j = 0; j < i; j++) m = nextMk(m); return m; });
+  if ((cy.rec || p.rec) === 'var' && want.varDay) { const C = cbPeek(c).rec || {}, G = calGrp(c, 'rec'), free = months.filter(m => !C[m] && !G[m]); if (free.length) out.push({ k: 'rec', t: 'Calendrier de réception des variables', d: [free.length + ' mois à partir de ' + mkLabel(prod) + ', d’après la date habituelle (' + cyVarLabel(want.varDay) + ')'], run: () => { const CC = ((c.cb ||= {}).rec ||= {}); for (const m of free) { const d = calRule(c, 'rec', m, 'hab'); if (d) CC[m] = d; } } }); }
+  if (cy.virRule && !['client', 'nc'].includes(want.vir)) { const C = cbPeek(c).vir || {}, G = calGrp(c, 'vir'), free = months.filter(m => !C[m] && !G[m]); if (free.length) out.push({ k: 'vir', t: 'Calendrier des virements', d: [free.length + ' mois à partir de ' + mkLabel(prod) + ' : ' + anLbl(CAL_K.vir.rules, cy.virRule).toLowerCase()], run: () => { const CC = ((c.cb ||= {}).vir ||= {}); for (const m of free) { const d = calRule(c, 'vir', m, cy.virRule); if (d) CC[m] = d; } } }); }
+  const has = t => (cbPeek(c).ann || []).some(e => norm(e.t) === norm(t)), ev = [];
+  const sol = an.sol || {}; if (sol.mod && !['off', '?'].includes(sol.mod) && !has('Journée de solidarité')) ev.push({ t: 'Journée de solidarité', kind: 'm', months: [sol.day ? +sol.day.slice(5, 7) : 5], note: anLbl(AN_SOL, sol.mod) + (sol.paie ? ' · ' + sol.paie : '') });
+  for (const x of an.pri || []) { if (!x.t || has(x.t)) continue; if (x.v === 'an' && x.m) ev.push({ t: x.t, kind: 'm', months: [x.m], note: x.d || '' }); else if (x.v === 'trim') ev.push({ t: x.t, kind: 'm', months: [3, 6, 9, 12], note: x.d || '' }); }
+  for (const e of ev) out.push({ k: 'ann:' + e.t, t: 'Calendrier annuel : ' + e.t, d: [annRecTxt(e) + (e.note ? ' — ' + e.note : '')], run: () => { const b = cbOf(c); (b.ann ||= []).push({ id: newId(), t: e.t, kind: 'm', months: e.months, lead: 7, ...(e.note ? { note: e.note } : {}) }); } });
+  return out;
+}
+function openMoApply(cid) {
+  const c = clientOf(cid); if (!c || !c.mo || !c.mo.an) return; const plan = moApplyPlan(c);
+  const m = modal(`<div class="modal-h"><h3>Appliquer les choix du client — ${esc(c.name)}</h3><button class="icon" data-close>${ICON.close}</button></div>
+    <div class="modal-b">${plan.length ? `<div class="muted small">Le compte rendu est validé. Cochez ce qu’Antevorta doit reporter dans le carnet (rien n’est remplacé sans votre accord ; « Annuler » reste possible).</div>
+      ${plan.map((x, i) => `<label class="chk an-ap"><input type="checkbox" data-api="${i}" checked> <span><b>${esc(x.t)}</b>${x.d.map(l => `<span class="muted small" style="display:block">${esc(l)}</span>`).join('')}</span></label>`).join('')}` : '<div class="muted">Rien à reporter : les paramètres du cycle, les calendriers et le calendrier annuel correspondent déjà aux choix du client.</div>'}
+      <div class="cb-hint">Congés payés, journée de solidarité, points de la convention, primes, accords et usages restent consultables dans le bloc « Règles du dossier » du carnet. Pensez à paramétrer les primes et les règles de congés dans Silae.</div></div>
+    <div class="modal-f"><span class="sp"></span><button class="btn" data-close>${plan.length ? 'Plus tard' : 'Fermer'}</button>${plan.length ? '<button class="btn primary" data-apgo>Appliquer</button>' : ''}</div>`);
+  m.el.querySelector('[data-apgo]')?.addEventListener('click', () => {
+    const snap = JSON.stringify({ cy: c.cy || null, rec: (c.cb || {}).rec || null, vir: (c.cb || {}).vir || null, ann: (c.cb || {}).ann || null }); let n = 0;
+    m.el.querySelectorAll('[data-api]:checked').forEach(i => { plan[+i.dataset.api].run(); n++; });
+    if (!n) { m.close(); return; }
+    c.mo.an.applied = dayKey(Date.now()); moLog(c, 'ancr', 'Choix du client appliqués au carnet (' + n + ' élément' + (n > 1 ? 's' : '') + ')'); touchMeta(); m.close();
+    toast(n + ' élément' + (n > 1 ? 's' : '') + ' reporté' + (n > 1 ? 's' : '') + ' dans le carnet', 'Annuler', () => { const s = JSON.parse(snap); if (s.cy) c.cy = s.cy; else delete c.cy; const b = (c.cb ||= {}); for (const k of ['rec', 'vir', 'ann']) { if (s[k]) b[k] = s[k]; else delete b[k]; } delete c.mo.an.applied; touchMeta(); });
+  });
+}
+// Bloc « Règles du dossier » du carnet (issues du rendez-vous d'analyse)
+function moRulesHTML(c) {
+  const an = c.mo && c.mo.an; if (!an) return '';
+  const cpL = anCpTxt(an.cp || {}), solT = anSolTxt(an.sol || {}), ccn = (an.ccn || []).filter(x => x.t), pri = (an.pri || []).filter(x => x.t), acc = (an.acc || []).filter(x => x.t), us = (an.us || []).filter(x => x.t), cy = an.cyc || {};
+  if (!cpL.length && !solT && !ccn.length && !pri.length && !acc.length && !us.length && !an.notes && !cy.canal && !an.valid) return '';
+  const dl = (t, v) => v ? `<dt>${esc(t)}</dt><dd>${v}</dd>` : '';
+  return `<i data-b="regles" data-half="1"></i><div class="toolbar"><h2>Règles du dossier</h2><span class="sp"></span><button class="btn sm" data-mo="an">Ouvrir la fiche</button></div><div class="card cb-sec">
+    <div class="cb-hint">Issues du rendez-vous d’analyse réglementaire${an.rdv && an.rdv.d ? ' du ' + fmtDate(parseDay(an.rdv.d)) : ''} · ${an.valid ? 'compte rendu validé par le client le ' + fmtDate(parseDay(an.valid)) : 'compte rendu pas encore validé'}</div>
+    <dl class="cb-kv">${dl('Congés payés', cpL.map(([t, v]) => esc(t + ' : ' + v)).join('<br>'))}${dl('Journée de solidarité', esc(solT))}${dl('Mise à disposition des bulletins', esc(anLbl(AN_CANAL, cy.canal)))}
+      ${dl('Convention collective', ccn.map(x => '<b>' + esc(x.t) + '</b> · ' + esc(AN_K[x.k || 'choix']) + (x.d ? ' — ' + esc(x.d) : '')).join('<br>'))}
+      ${dl('Primes', pri.map(x => '<b>' + esc(x.t) + '</b> · ' + esc(anPriTxt(x))).join('<br>'))}
+      ${dl('Accords d’entreprise', acc.map(x => '<b>' + esc(x.t) + '</b> · ' + esc(AN_AS[x.s || 'dem']) + (x.d ? ' — ' + esc(x.d) : '')).join('<br>'))}
+      ${dl('Usages', us.map(x => '<b>' + esc(x.t) + '</b>' + (x.d ? ' — ' + esc(x.d) : '')).join('<br>'))}${dl('Notes', esc(an.notes || '').replace(/\n/g, '<br>'))}</dl></div>`;
+}
+/* ---------- Réglages : modèle du cabinet, liens du cabinet, modèles par convention ---------- */
+function moSetHTML() {
+  const T = moTpl(), n = T.reduce((a, s) => a + (s.items || []).length, 0), cl = cabL(), cm = Object.keys(S.meta.settings.moCcn || {});
+  return `<i data-b="montage" data-half="1"></i><h2>Assistant de montage</h2><div class="card settings">
+    <div class="setting"><div>Liste des étapes<div class="d">Modèle du cabinet, commun à tous les dossiers en montage : ${T.length} rubriques, ${n} étapes${S.meta.settings.moTpl ? ' (modifié)' : ' (liste de base)'}. Dans chaque dossier, on peut ajouter des étapes ou noter « Non concerné ».</div></div><button class="btn sm" data-mo="tpl">Modifier…</button></div>
+    <div class="setting"><div>Liens du cabinet<div class="d">Formulaires ou pages internes (ex. demandes de rattachement et de mandats), en tête des accès rapides et sur les étapes choisies : ${cl.length ? cl.map(k => esc(k.l || k.u)).join(', ') : 'aucun'}. Jamais d’identifiants ni de mots de passe.</div></div><button class="btn sm" data-mo="cab">Gérer…</button></div>
+    <div class="setting"><div>Modèles par convention collective<div class="d">Points à aborder au rendez-vous d’analyse, enregistrés depuis la fiche du rendez-vous : ${cm.length ? cm.map(i => 'IDCC ' + idccStr(+i)).join(', ') : 'aucun pour l’instant'}.</div></div>${cm.length ? '<button class="btn sm" data-mo="ccnm">Voir…</button>' : ''}</div></div>`;
+}
+const MO_OKL = ['Fait', 'Reçu', 'Validé', 'Activée'];
+function openMoTpl() {
+  let T = JSON.parse(JSON.stringify(moTpl()));
+  const m = modal('<div id="mo-tpl"></div>', 'wide'), root = m.el.querySelector('#mo-tpl'), LK = moLinks({ name: '' });
+  const draw = () => { const sc = root.querySelector('.modal-b')?.scrollTop || 0;
+    root.innerHTML = `<div class="modal-h"><h3>Assistant de montage — liste des étapes du cabinet</h3><button class="icon" data-close>${ICON.close}</button></div>
+    <div class="modal-b mo-tb"><div class="muted small">Commune à tous les dossiers. Une étape retirée disparaît des dossiers (leur état est gardé si vous la remettez avec le même nom interne). Les étapes de l’analyse réglementaire ouvrent la fiche du rendez-vous.</div>
+      ${T.map((s, si) => `<div class="mo-ts"><div class="mo-tsh"><input data-tf="${si}.t" value="${esc(s.t)}" class="mo-tst"><input data-tf="${si}.sub" value="${esc(s.sub || '')}" placeholder="Sous-titre"><button class="icon xs" data-tm="${si}.-1" title="Monter">↑</button><button class="icon xs" data-tm="${si}.1" title="Descendre">↓</button><button class="icon xs" data-tx="${si}" title="Retirer la rubrique">${ICON.trash}</button></div>
+        ${(s.items || []).map((it, ii) => `<div class="mo-ti"><input data-tf="${si}.items.${ii}.l" value="${esc(it.l)}" placeholder="Étape"><input data-tf="${si}.items.${ii}.h" value="${esc(it.h || '')}" placeholder="Précision" class="an-hint"><select data-tf="${si}.items.${ii}.ok" title="Libellé une fois faite">${MO_OKL.map(v => `<option ${(it.ok || 'Fait') === v ? 'selected' : ''}>${v}</option>`).join('')}</select><select data-tf="${si}.items.${ii}.lk" title="Lien utile">${[['', 'Sans lien'], ...Object.entries(LK).map(([k, v]) => [k, v[1]])].map(([v, l]) => `<option value="${v}" ${(it.lk || '') === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select><button class="icon xs" data-tm="${si}.${ii}.-1" title="Monter">↑</button><button class="icon xs" data-tm="${si}.${ii}.1" title="Descendre">↓</button><button class="icon xs" data-tx="${si}.${ii}" title="Retirer l’étape">${ICON.trash}</button></div>`).join('')}
+        <button class="linkish" data-ta="${si}">＋ Ajouter une étape</button></div>`).join('')}
+      <button class="btn sm" data-ta="sec">＋ Ajouter une rubrique</button></div>
+    <div class="modal-f"><button class="btn ghost" data-tr>Revenir à la liste de base</button><span class="sp"></span><button class="btn" data-close>Annuler</button><button class="btn primary" data-ts>Enregistrer</button></div>`;
+    root.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', m.close)); const bb = root.querySelector('.modal-b'); if (bb) bb.scrollTop = sc; };
+  root.addEventListener('change', ev => { const t = ev.target; if (!t.dataset.tf) return; const ks = t.dataset.tf.split('.'), last = ks.pop(); let o = T; for (const k of ks) o = o[k]; const v = t.value.trim(); if (v) o[last] = v; else if (last !== 't' && last !== 'l') delete o[last]; });
+  root.addEventListener('click', ev => { const b = ev.target.closest('[data-tm],[data-tx],[data-ta],[data-tr],[data-ts]'); if (!b) return;
+    if (b.dataset.tm) { const a = b.dataset.tm.split('.').map(Number); if (a.length === 2) { const [i, d] = a, j = i + d; if (j < 0 || j >= T.length) return; [T[i], T[j]] = [T[j], T[i]]; } else { const [si, i, d] = a, L = T[si].items, j = i + d; if (j < 0 || j >= L.length) return; [L[i], L[j]] = [L[j], L[i]]; } draw(); return; }
+    if (b.dataset.tx) { const a = b.dataset.tx.split('.').map(Number); if (a.length === 1) { if (!confirm('Retirer la rubrique « ' + T[a[0]].t + ' » et ses étapes ?')) return; T.splice(a[0], 1); } else T[a[0]].items.splice(a[1], 1); draw(); return; }
+    if (b.dataset.ta === 'sec') { T.push({ id: 's' + newId(), t: 'Nouvelle rubrique', sub: '', items: [] }); draw(); return; }
+    if (b.dataset.ta != null) { T[+b.dataset.ta].items.push({ id: 'e' + newId(), l: '', h: '', ok: 'Fait' }); draw(); const ins = root.querySelectorAll(`[data-tf^="${b.dataset.ta}.items."][data-tf$=".l"]`); ins[ins.length - 1]?.focus(); return; }
+    if (b.hasAttribute('data-tr')) { if (!confirm('Revenir à la liste de base de l’assistant de montage ?')) return; const old = S.meta.settings.moTpl; delete S.meta.settings.moTpl; touchMeta(); m.close(); toast('Liste de base rétablie', 'Annuler', () => { S.meta.settings.moTpl = old; touchMeta(); }); return; }
+    if (b.hasAttribute('data-ts')) { for (const s of T) s.items = (s.items || []).filter(it => (it.l || '').trim()); const old = S.meta.settings.moTpl; S.meta.settings.moTpl = T; touchMeta(); m.close(); toast('Liste des étapes enregistrée', 'Annuler', () => { if (old) S.meta.settings.moTpl = old; else delete S.meta.settings.moTpl; touchMeta(); }); }
+  });
+  draw();
+}
+function openCabLinks() {
+  let K = JSON.parse(JSON.stringify(S.meta.settings.cabL || [])); const T = moTpl(), DEF_ON = ['rnet', 'rurssaf', 'murssaf'];
+  const m = modal('<div id="mo-cab"></div>', 'wide'), root = m.el.querySelector('#mo-cab');
+  const draw = () => { root.innerHTML = `<div class="modal-h"><h3>Liens du cabinet</h3><button class="icon" data-close>${ICON.close}</button></div>
+    <div class="modal-b"><div class="muted small">Pages internes du cabinet (formulaire de demande de rattachement et de mandat, procédure…). Elles s’affichent en tête des accès rapides de l’assistant et, en « ↗ », sur les étapes cochées. N’y mettez jamais d’identifiant ni de mot de passe.</div>
+      ${K.map((k, i) => `<div class="mo-cl"><div class="an-cols"><input data-kf="${i}.l" value="${esc(k.l || '')}" placeholder="Nom (ex. Demande de rattachement et de mandat)"><input data-kf="${i}.u" value="${esc(k.u || '')}" placeholder="Adresse (https://…)" inputmode="url"></div><button class="icon xs" data-kx="${i}" title="Retirer">${ICON.trash}</button>
+        <details><summary class="cb-hint">Afficher sur ${(k.on || []).length} étape${(k.on || []).length > 1 ? 's' : ''}</summary><div class="mo-clon">${T.map(s => `<div><b class="small">${esc(s.t)}</b>${(s.items || []).map(it => `<label class="chk small"><input type="checkbox" data-kon="${i}" value="${esc(it.id)}" ${(k.on || []).includes(it.id) ? 'checked' : ''}> ${esc(it.l)}</label>`).join('')}</div>`).join('')}</div></details></div>`).join('') || '<div class="cb-hint">Aucun lien pour l’instant.</div>'}
+      <div><button class="btn sm" data-ka>＋ Ajouter un lien</button></div></div>
+    <div class="modal-f"><span class="sp"></span><button class="btn" data-close>Annuler</button><button class="btn primary" data-ks>Enregistrer</button></div>`;
+    root.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', m.close)); };
+  root.addEventListener('change', ev => { const t = ev.target;
+    if (t.dataset.kf) { const [i, f] = t.dataset.kf.split('.'); K[+i][f] = t.value.trim(); }
+    if (t.dataset.kon != null) { const k = K[+t.dataset.kon], s = new Set(k.on || []); if (t.checked) s.add(t.value); else s.delete(t.value); k.on = [...s]; const sm = t.closest('details').querySelector('summary'); sm.textContent = 'Afficher sur ' + k.on.length + ' étape' + (k.on.length > 1 ? 's' : ''); } });
+  root.addEventListener('click', ev => { const b = ev.target.closest('[data-ka],[data-kx],[data-ks]'); if (!b) return;
+    if (b.hasAttribute('data-ka')) { K.push({ id: newId(), l: '', u: '', on: DEF_ON.filter(id => T.some(s => (s.items || []).some(it => it.id === id))) }); draw(); root.querySelectorAll('[data-kf$=".l"]')[K.length - 1]?.focus(); return; }
+    if (b.dataset.kx != null) { K.splice(+b.dataset.kx, 1); draw(); return; }
+    if (b.hasAttribute('data-ks')) { const bad = K.find(k => k.u && !/^https?:\/\//i.test(k.u)); if (bad) { toast('Adresse à corriger : elle doit commencer par https://'); return; } const old = S.meta.settings.cabL; S.meta.settings.cabL = K.filter(k => k.u).map(k => ({ id: k.id || newId(), l: k.l || 'Lien du cabinet', u: k.u, on: k.on || [] })); if (!S.meta.settings.cabL.length) delete S.meta.settings.cabL; touchMeta(); m.close(); toast('Liens du cabinet enregistrés', 'Annuler', () => { if (old) S.meta.settings.cabL = old; else delete S.meta.settings.cabL; touchMeta(); }); } });
+  draw();
+}
+function openMoCcnModels() {
+  const M = S.meta.settings.moCcn || {}, m = modal(`<div class="modal-h"><h3>Modèles par convention collective</h3><button class="icon" data-close>${ICON.close}</button></div>
+    <div class="modal-b">${Object.entries(M).map(([id, L]) => { const r = ccnOf(+id); return `<div class="mo-cl"><div><b>IDCC ${idccStr(+id)}</b>${r ? ' · ' + esc(r[2] || r[1]) : ''}<div class="muted small">${L.map(x => esc(x.t)).join(' · ')}</div></div><button class="icon xs" data-cmx="${esc(id)}" title="Supprimer le modèle">${ICON.trash}</button></div>`; }).join('') || '<div class="cb-hint">Aucun modèle.</div>'}
+      <div class="cb-hint">Un modèle s’enregistre depuis la fiche du rendez-vous d’analyse d’un dossier de cette convention, et se modifie de la même façon.</div></div>
+    <div class="modal-f"><span class="sp"></span><button class="btn" data-close>Fermer</button></div>`);
+  m.el.addEventListener('click', ev => { const b = ev.target.closest('[data-cmx]'); if (!b) return; const id = b.dataset.cmx, old = M[id]; delete M[id]; touchMeta(); b.closest('.mo-cl').remove(); toast('Modèle de l’IDCC ' + idccStr(+id) + ' supprimé', 'Annuler', () => { (S.meta.settings.moCcn ||= {})[id] = old; touchMeta(); }); });
+}
+// Actions des boutons [data-mo] (carnet du dossier, réglages)
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-mo]'); if (!b || b.closest('.overlay')) return;
+  const a = b.dataset.mo;
+  if (a === 'tpl') { openMoTpl(); return; } if (a === 'cab') { openCabLinks(); return; } if (a === 'ccnm') { openMoCcnModels(); return; }
+  const c = UI.cbId ? clientOf(UI.cbId) : null; if (!c) return;
+  const sid = b.dataset.sid || b.closest('[data-mosid]')?.dataset.mosid;
+  if (a === 'tick') moTick(c, sid);
+  else if (a === 'step' || a === 'stepid') openMoStep(c.id, sid);
+  else if (a === 'an') openMoAn(c.id);
+  else if (a === 'exp') openMExport(moListM(c), moFn(c, 'montage'), 'Exporter la liste du montage');
+  else if (a === 'goto') document.getElementById('mo-sec-' + b.dataset.sec)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  else if (a === 'jall') { UI.moJAll = UI.moJAll === c.id ? null : c.id; scheduleRender(); }
+  else if (a === 'jadd') { const i = $('#mo-jt'), v = i && i.value.trim(); if (!v) { i?.focus(); return; } moLog(c, null, v); touchMeta(); toast('Noté au journal du montage'); }
+  else if (a === 'jdel') { const mo = moOf(c), i = mo.j.findIndex(e => e.id === b.dataset.jid); if (i < 0) return; const [rm] = mo.j.splice(i, 1); touchMeta(); toast('Entrée supprimée', 'Annuler', () => { mo.j.splice(i, 0, rm); touchMeta(); }); }
+  else if (a === 'add') { const l = (prompt('Nouvelle étape pour ' + c.name + ' :') || '').trim(); if (!l) return; const mo = moOf(c); (mo.add ||= []).push({ id: 'p' + newId(), sec: b.dataset.sec, l, h: '' }); moLog(c, null, 'Étape ajoutée : ' + l); touchMeta(); }
+});
+document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target && ev.target.id === 'mo-jt') { ev.preventDefault(); document.querySelector('[data-mo=jadd]')?.click(); } });
+
 /* ---------- Copie d'un carnet (v1.44.0) : à la création d'un dossier ou depuis un carnet existant ----------
    Seuls les champs vides du dossier de destination sont complétés ; listes (points, journal) ajoutées ; interlocuteurs rattachés aux deux dossiers. */
 const CBCP = [['grp', 'Groupe', 1], ['ccn', 'Convention collective', 1], ['cycle', 'Paramètres du cycle de paie', 1], ['prat', 'Pratiques et particularités', 1], ['sp', 'Salariés particuliers', 1], ['ann', 'Calendrier annuel', 1], ['tarifs', 'Tarifs particuliers et facturation par défaut', 1], ['vir', 'Calendriers de réception et des virements', 1],
@@ -4144,6 +4734,7 @@ function renderCarnetDossier(body, c) {
     ${b.ccn.map((k, i) => { const r = k.i != null ? ccnOf(k.i) : null; const br = k.b || (r && r[4]) || ''; return `<div class="cb-ccn" data-ccn="${i}"><span class="ci">${k.i != null ? idccStr(k.i) : '—'}</span><div class="ct">${esc(k.t)}<div class="cs">${ccnIsNone(k) ? 'Code IDCC 9999 à déclarer en DSN · seules les règles du Code du travail s’appliquent (et les accords d’entreprise éventuels)' : (k.i != null ? 'IDCC ' + idccStr(k.i) : 'Convention non répertoriée (saisie libre)') + (br ? ' · brochure JO n° ' + esc(br) : '') + ` · <a href="${esc(ccnUrl(k))}" target="_blank" rel="noopener">Voir sur Légifrance ↗</a>` + (ccnOld(r) ? `<div class="ccn-oldw">⚠ ${esc(ccnOldTxt(r))}${r[6] && ccnOf(r[6]) && !b.ccn.some(x => x.i === r[6]) ? ` <button type="button" class="btn sm" data-cba="ccnrepl">Remplacer par l’IDCC ${idccStr(r[6])}</button>` : ''}</div>` : '')}</div></div><button class="icon xs" data-cba="ccndel" title="Retirer cette convention">${ICON.trash}</button></div>`; }).join('')}
     ${b.ccn.some(ccnIsNone) ? '' : `<div class="ccn-search"><input id="ccn-q" placeholder="${b.ccn.length ? 'Ajouter une autre convention collective' : 'Convention collective'} : nom, IDCC (ex. 1486) ou n° de brochure JO (ex. 3018)" autocomplete="off"><div class="ccn-res" id="ccn-res" hidden></div></div>
     <div class="cb-hint">Liste du ministère du Travail (${ccnDateTxt(CCN_DATE)}) : ${CCN_LIST.filter(r => r[5] === 1).length} conventions en vigueur et ${CCN_LIST.filter(ccnOld).length} anciennes ; plusieurs conventions possibles (ex. établissements différents). Introuvable ? Tapez son nom puis choisissez « Ajouter tel quel ». Vérifiez toujours la convention applicable sur Légifrance.${b.ccn.length ? '' : ' <button type="button" class="btn sm ghost" data-cba="ccnnone">Dossier sans convention collective (Code du travail)</button>'}</div>`}</div>`;
+  html += moBlockHTML(c) + moRulesHTML(c);
   if (g) {
     const gb = cbPeek(g), gOpen = (gb.points || []).filter(x => !x.done), others = grpMembers(g).filter(x => x.id !== c.id);
     html += `<i data-b="groupe"></i><div class="toolbar"><h2>${esc(grpTitle(g))}</h2><span class="sp"></span><a class="btn sm" href="#carnet/groupe/${encodeURIComponent(g.id)}">📖 Carnet du groupe</a></div><div class="card cb-sec cb-gnote" style="--g:${grpColor(g)}">
@@ -5384,6 +5975,8 @@ function cmdItems(q) {
     out.push({ ic: '📖', t: c.name, s: (n ? '' : 'Récent · ') + sub + ' — ouvrir le carnet', run: () => { location.hash = 'carnet/' + encodeURIComponent(c.id); } });
     if (i < 2 && n && !qk) {
       out.push({ ic: '▶', t: 'Lancer le chrono — ' + c.name, sub: true, run: () => { startTimer({ client: c.id, task: null, label: '' }); location.hash = 'chrono'; } });
+      if (moOn(c)) { const ms = moStats(c); out.push({ ic: '🧩', t: 'Assistant de montage — ' + c.name, sub: true, s: ms.ok + ' étapes faites sur ' + ms.n, run: () => moGo(c.id) });
+        const nx = moSecs(c).flatMap(s2 => s2.items).find(it => moStepSt(c, it).s === 'todo'); if (nx) out.push({ ic: '✓', t: 'Étape du montage : « ' + nx.l + ' » — ' + c.name, sub: true, s: 'ouvrir l’étape (état, relance, note)', run: () => { moGo(c.id); setTimeout(() => openMoStep(c.id, nx.id), 260); } }); }
       if (isMine(c) && tabOn('portefeuille')) {
         out.push({ ic: '🗓', t: 'Voir dans Mon cycle — ' + c.name, sub: true, run: () => { (UI.pfv ||= {}).mode = 'cycle'; UI.pfv.cq = c.name; location.hash = 'portefeuille'; renderPortfolio(); } });
         if (tplList().length) out.push({ ic: '✉', t: 'Préparer un message — ' + c.name, sub: true, run: () => openMsg(c.id) });
@@ -5393,7 +5986,7 @@ function cmdItems(q) {
   });
   // Navigation
   const nav = [...TABS.filter(t => tabOn(t[0])).map(([v, l]) => ({ ic: '→', t: l, s: 'Onglet', k: l, run: () => { location.hash = v; } })), { ic: '⚙', t: 'Réglages', s: 'Onglet', k: 'reglages parametres options', run: () => { location.hash = 'reglages'; } },
-    ...[['planning', 'Planning habituel', 'horaires forfait journee type', 'travail'], ['reglages', 'Saisie des temps', 'arrondi facturation fin de journee format', 'travail'], ['lissage', 'Lissage des temps', '', 'travail'], ['affichage', 'Couleur et citations', 'theme couleur', 'appareil'], ['onglets', 'Onglets affichés', '', 'appareil'], ['donnees', 'Données', 'sauvegarde export import conventions remise a zero', 'donnees']].map(([b, l, k, tb]) => ({ ic: '⚙', t: 'Réglages › ' + l, s: 'Section', k: l + ' ' + k, run: () => { lsSet('setTab', tb); if (UI.view === 'reglages') renderSettings(); cmdGoBlk('reglages', b); } })),
+    ...[['planning', 'Planning habituel', 'horaires forfait journee type', 'travail'], ['reglages', 'Saisie des temps', 'arrondi facturation fin de journee format', 'travail'], ['lissage', 'Lissage des temps', '', 'travail'], ['montage', 'Assistant de montage', 'liste des etapes liens du cabinet modeles convention', 'travail'], ['affichage', 'Couleur et citations', 'theme couleur', 'appareil'], ['onglets', 'Onglets affichés', '', 'appareil'], ['donnees', 'Données', 'sauvegarde export import conventions remise a zero', 'donnees']].map(([b, l, k, tb]) => ({ ic: '⚙', t: 'Réglages › ' + l, s: 'Section', k: l + ' ' + k, run: () => { lsSet('setTab', tb); if (UI.view === 'reglages') renderSettings(); cmdGoBlk('reglages', b); } })),
     ...(tabOn('outils') ? TOOLS.map(t => ({ ic: '🧮', t: 'Outil : ' + t.t, s: t.d, k: t.t + ' ' + t.d, run: () => cmdGoBlk('outils', 'tool-' + t.id) })) : []),
     ...groupsAll().map(g => ({ ic: '📖', t: 'Carnet du groupe ' + g.name, s: 'Groupe', k: 'groupe ' + g.name, run: () => { location.hash = 'carnet/groupe/' + encodeURIComponent(g.id); } }))];
   nav.push(...(tabOn('portefeuille') ? [{ ic: '📊', t: 'Charge à venir', s: 'Mon cycle', k: 'charge prevision semaines echeances', run: () => { (UI.pfv ||= {}).mode = 'charge'; location.hash = 'portefeuille'; renderPortfolio(); } },
@@ -5615,6 +6208,7 @@ function cyDue(mk, c, row) {
   if (p.rec !== 'var' && p.recDay) due.env = prevWorkday(dayIn(mk, p.recDay));
   if (p.vir !== 'client' && p.vir !== 'nc') due.vir = cbVirDate(c, mk) || prevWorkday(addDays(last, -2));          // calendrier du carnet de bord, sinon DJM-2
   if (p.dep === 'fixed' && p.depDay) due.dep = cyDepFixed(mk, c, p);
+  if (p.dep === 'client' && row.depPlan) due.dep = dOf(row.depPlan); // date annoncée par le client pour ce mois (v1.69.0)
   else if (p.dep === 'next') { const v = cyVirEff(mk, c, row); due.dep = v ? nextWorkday(v) : null; }
   else if (p.dep === 'valid') {
     // Jour de la validation de la paie : repérée par l'envoi des virements, sinon par la dernière correction ou le 1er envoi
@@ -5659,7 +6253,8 @@ function cyState(mk, c, row, f) {
   const ve = (f === 'vir' || f === 'dep') ? cyVirEff(mk, c, row) : null, cal = cbVirDate(c, mk);
   const why = f === 'vir' ? (cal ? ' · virements effectifs le ' + fmtDate(cal) + ' (calendrier des virements)' : ' · date par défaut : l’avant-veille de la fin du mois (renseignez le calendrier des virements du carnet)')
     : f === 'dep' && p.dep === 'next' && ve ? ' · lendemain des virements effectifs du ' + fmtDate(ve) + (cal ? ' (calendrier des virements)' : ' (date d’envoi du fichier : pas de date au calendrier)') : '';
-  if (!d && f === 'dep' && p.dep === 'client') return { st: 'todo', tip: 'Date de dépôt choisie par le client à chaque fois : pas de rappel automatique. Cliquer pour noter le dépôt.' };
+  if (!d && f === 'dep' && p.dep === 'client') return { st: 'todo', tip: 'Date de dépôt choisie par le client à chaque fois. Cliquer pour noter la date annoncée (rappel la veille) ou le dépôt fait.' };
+  if (f === 'dep' && p.dep === 'client' && row.depPlan) { const t2 = 'Dépôt annoncé par le client pour le ' + fmtDate(d); if (today > d) return { st: 'late', tip: t2 }; if (today >= addDays(d, -1)) return { st: 'warn', tip: t2 }; return { st: 'todo', tip: t2 }; }
   if (!d) return { st: 'todo', tip: f === 'dep' && p.dep === 'next' ? 'Échéance connue une fois le fichier de virement envoyé, ou d’après le calendrier des virements du carnet' : undefined };
   const lbl = f === 'vir' ? 'Fichier de virement à envoyer au plus tard le ' : 'Échéance : ';
   if (today > d) return { st: 'late', tip: lbl + fmtDate(d) + why };
@@ -5793,7 +6388,7 @@ function cyTodo() {
     for (const pt of (g.cb && g.cb.points) || []) if (!pt.done && pt.due && today >= parseDay(pt.due)) items.push({ mk: cur, gid: g.id, f: 'pt', pid: pt.id, txt: 'Point en cours — ' + grpTitle(g) + ' : ' + pt.t + ' (échéance le ' + fmtDate(parseDay(pt.due)).slice(0, 5) + ')', late: today > parseDay(pt.due), d: parseDay(pt.due) });
   }
   // Calendrier annuel des dossiers (v1.57.0)
-  items.push(...annTodo(today), ...montTodo(today));
+  items.push(...annTodo(today), ...montTodo(today), ...moTodo(today));
   // Notes rapides dont le rappel est arrivé (v1.54.0)
   for (const n of notesOpen()) if (n.due && today >= parseDay(n.due)) items.push({ mk: cur, cid: n.cid && clientOf(n.cid) ? n.cid : null, f: 'note', nid: n.id, txt: '🗒 Note — ' + (n.cid && clientOf(n.cid) ? clientOf(n.cid).name + ' : ' : '') + n.t + (n.due < dayKey(today) ? ' (rappel du ' + fmtDate(parseDay(n.due)).slice(0, 5) + ')' : ''), late: n.due < dayKey(today) });
   // Campagne de la DSN d'avril
@@ -5808,6 +6403,7 @@ function cyTodo() {
 function cyTodoDo(t) {
   if (t.f === 'rel') { const r0 = cyRow(t.mk, t.cid); cySet(t.mk, t.cid, { rel: isoDay(Date.now()), relN: (r0.relN || (r0.rel ? 1 : 0)) + 1 }); toast('Relance notée (« R »)', 'Annuler', () => cySet(t.mk, t.cid, { rel: r0.rel || null, relN: r0.relN || null })); return; }
   if (t.f === 'mont') { const c = clientOf(t.cid); if (c && c.mont) { c.mont.seen = t.mk; touchMeta(); } return; }
+  if (t.f === 'mo' || t.f === 'mord') { moTodoDo(t); return; }
   if (t.f === 'ann') { const c = clientOf(t.cid); if (c) { annSetDone(c, t.key, true); toast('Noté comme fait', 'Annuler', () => annSetDone(c, t.key, false)); } return; }
   if (t.f === 'note') { const n = notesL().find(x => x.id === t.nid); if (n) noteDone(n); return; }
   if (t.f === 'pt') { cbPointDone(t.cid || t.gid, t.pid, true); toast('Point clos', 'Annuler', () => cbPointDone(t.cid || t.gid, t.pid, false)); return; }
@@ -5815,7 +6411,7 @@ function cyTodoDo(t) {
   cySet(t.mk, t.cid, { [t.f]: isoDay(Date.now()) });
   toast('Noté comme fait aujourd’hui', 'Annuler', () => cySet(t.mk, t.cid, { [t.f]: null }));
 }
-const cyTodoLbl = t => t.f === 'mont' ? 'Vu' : t.f === 'ann' ? 'Fait' : t.f === 'note' ? 'Traitée' : t.f === 'rel' ? 'Relance faite' : t.f === 'val' ? 'Validée aujourd’hui' : t.f === 'al' ? 'Traité' : t.f === 'pt' ? 'Point clos' : 'Fait aujourd’hui';
+const cyTodoLbl = t => t.f === 'mo' ? 'Relance faite' : t.f === 'mord' ? 'Rendez-vous fait' : t.f === 'mont' ? 'Vu' : t.f === 'ann' ? 'Fait' : t.f === 'note' ? 'Traitée' : t.f === 'rel' ? 'Relance faite' : t.f === 'val' ? 'Validée aujourd’hui' : t.f === 'al' ? 'Traité' : t.f === 'pt' ? 'Point clos' : 'Fait aujourd’hui';
 // Échéances des prochains jours (Ma journée, v1.38.0) : cycle en cours et précédent, dossiers de mon portefeuille
 function cyUpcoming(days = 7) {
   const today = startOfDay(Date.now()), lim = addDays(today, days), cur = monthKey(today), out = [];
@@ -5983,6 +6579,7 @@ function cyCellHTML(mk, c, row, f) {
   let txt = '';
   if (f === 'corr') { const arr = row.corr || []; txt = arr.length ? cyLabel(arr[arr.length - 1], mk) + (arr.length > 1 ? `<sup>×${arr.length}</sup>` : '') : ''; }
   else if (row._imp && row._imp[f]) txt = '<span class="cy-imp">✓</span>';
+  else if (f === 'dep' && !row.dep && row.depPlan) txt = `<span class="cy-plan">≈ ${fmtDate(dOf(row.depPlan)).slice(0, 5)}</span>`;
   else if (f === 'rec' && row.rec) txt = (row.rel ? '<span class="cy-r">R</span>' : '') + cyLabel(row.rec, mk);
   else if (f === 'rec' && row.rel) txt = '<span class="cy-r">R</span>';
   else if (row._imp && row._imp[f]) txt = '<span class="cy-imp">✓</span>';
@@ -6030,7 +6627,7 @@ function renderCycle(P) {
     <input id="cy-q" placeholder="Rechercher un dossier…" value="${esc(P.cq || '')}" autocomplete="off" style="min-width:200px">
     <button class="btn sm" data-cy="cols" title="Colonnes affichées sur cet appareil">Colonnes ▾</button>
     <button class="btn sm" data-cy="copy">${ICON.copy} Copier pour Excel</button></div>`;
-  if (todo.length) html += `<i data-b="afaire"></i><h2>📌 À faire aujourd’hui (${todo.length})</h2><div class="card cy-todo"><div class="cy-todo-list">${todo.map((t, i) => `<div class="cy-todo-i ${t.late ? 'late' : ''} ${t.campaign ? 'camp' : ''}" data-i="${i}"><span>${esc(t.txt)}</span>${t.campaign ? `<button class="btn sm" data-cy="goapril">Voir le cycle d’avril</button>` : `<button class="btn sm" data-cy="tododone">${t.f === 'mont' ? 'Vu' : t.f === 'ann' ? 'Fait' : t.f === 'rel' ? 'Relance faite' : t.f === 'val' ? 'Validée aujourd’hui' : t.f === 'al' ? 'Traité' : t.f === 'pt' ? 'Point clos' : 'Fait aujourd’hui'}</button>`}</div>`).join('')}</div></div>`;
+  if (todo.length) html += `<i data-b="afaire"></i><h2>📌 À faire aujourd’hui (${todo.length})</h2><div class="card cy-todo"><div class="cy-todo-list">${todo.map((t, i) => `<div class="cy-todo-i ${t.late ? 'late' : ''} ${t.campaign ? 'camp' : ''}" data-i="${i}"><span>${esc(t.txt)}</span>${t.campaign ? `<button class="btn sm" data-cy="goapril">Voir le cycle d’avril</button>` : `<button class="btn sm" data-cy="tododone">${cyTodoLbl(t)}</button>`}</div>`).join('')}</div></div>`;
   if (isApril) html += `<div class="warn" style="margin-top:12px">Cycle d’avril : la DSN doit déclarer la <b>DOETH</b> et la <b>taxe d’apprentissage libératoire</b>. Cochez les deux colonnes dédiées pour chaque dossier (OK, NC ou Exo).</div>`;
   const g = cyProgress(mk), cl = cyClosed(mk), restDsn = g.dsn[1] - g.dsn[0], pbs = cyProgress(prevMk(mk)).bs;
   const closeBtn = cl ? `<span class="cy-closed-badge">✓ Clôturé</span><button class="btn sm ghost" data-cy="reopen">Rouvrir</button>` : `<button class="btn sm ${g.allDsn ? 'primary' : ''}" data-cy="close" title="${g.allDsn ? 'Déclarer le cycle de paie terminé' : 'Toutes les DSN ne sont pas déposées : clôture manuelle possible (ex. cycles non suivis dans Antevorta)'}">${g.allDsn ? 'Clôturer le cycle' : 'Clôturer manuellement…'}</button>`;
@@ -6109,7 +6706,11 @@ function openCyCell(mk, cid, f, anchor) {
   const titles = { rec: row.rel && !row.rec ? 'Variables reçues le…' : 'Réception', prep: 'Préparation', env: '1er envoi', corr: 'Corrigé', val: 'Validation client', vir: 'Fichier de virement envoyé le…', dep: 'Dépôts', dsn: 'DSN' };
   const pop = document.createElement('div'); pop.id = 'cy-pop'; pop.className = 'cy-pop';
   if (f === 'rec' && !row.rec && row.rel) days.forEach((d, i) => days[i] = d); // la liste propose « reçues le … »
+  const plan = f === 'dep' && cyOf(c).dep === 'client';
   pop.innerHTML = `<div class="cy-pop-h">${titles[f]} · ${esc(c.name)}</div>
+    ${plan ? `<div class="cy-pop-sec"><b>Date annoncée par le client</b>${row.depPlan ? ' : ' + fmtDate(dOf(row.depPlan)) : ''}</div>
+      <div class="cy-pop-foot"><input type="date" class="cy-pop-plan" value="${row.depPlan || ''}" title="Date de dépôt annoncée par le client"><button class="btn sm" data-plan="1">${row.depPlan ? 'Modifier' : 'Noter'}</button></div>
+      ${row.depPlan ? `<button class="cy-pop-i" data-planclear="1">Retirer la date annoncée</button>` : ''}<div class="cy-pop-sep">Dépôt fait le :</div>` : ''}
     ${isCorr ? `<div class="cy-pop-sec">${corr.length ? 'Corrections : ' + corr.map((x, i) => `<span class="cy-chip">${fmtDate(dOf(x)).slice(0, 5)}<button data-rm="${i}" title="Retirer">×</button></span>`).join(' ') : ''}</div>
       <button class="cy-pop-i strong" data-add="${isoDay(today)}">+ Nouvelle correction aujourd’hui</button><div class="cy-pop-sep">Remplacer la dernière par :</div>` : ''}
     <div class="cy-pop-list">${days.map(d => `<button class="cy-pop-i ${isoDay(d) === curIso ? 'cur' : ''} ${d === today ? 'today' : ''}" data-set="${isoDay(d)}">${lbl(d)}${isoDay(d) === curIso ? ' ✓' : ''}</button>`).join('')}</div>
@@ -6135,6 +6736,8 @@ function openCyCell(mk, cid, f, anchor) {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.relnow) { cySet(mk, cid, { rel: isoDay(today), relN: (row.relN || (row.rel ? 1 : 0)) + 1 }); closeCyPop(); return; }
     if (b.dataset.relclear) { cySet(mk, cid, { rel: null, relN: null }); closeCyPop(); return; }
+    if (b.dataset.plan) { const v = pop.querySelector('.cy-pop-plan').value; if (!v) { pop.querySelector('.cy-pop-plan').focus(); return; } cySet(mk, cid, { depPlan: v }); closeCyPop(); toast(c.name + ' : dépôt annoncé pour le ' + fmtDate(dOf(v))); return; }
+    if (b.dataset.planclear) { cySet(mk, cid, { depPlan: null }); closeCyPop(); return; }
     if (b.dataset.set) setVal(b.dataset.set);
     else if (b.dataset.add) { cySet(mk, cid, { corr: [...new Set([...corr, b.dataset.add])].sort() }); closeCyPop(); }
     else if (b.dataset.rm) { const arr = corr.slice(); arr.splice(+b.dataset.rm, 1); cySet(mk, cid, { corr: arr }); closeCyPop(); }
@@ -6281,6 +6884,7 @@ function bindCycle() {
       const tr = cell.closest('tr[data-id]'), cid = tr.dataset.id, f = cell.dataset.cell, row = cyRow(P.cmonth, cid);
       const empty = f === 'corr' ? !(row.corr || []).length : !row[f];
       if (f === 'rec' && !row.rec && row.rel) { openCyCell(P.cmonth, cid, f, cell); return; }
+      if (f === 'dep' && !row.dep && clientOf(cid) && cyOf(clientOf(cid)).dep === 'client') { openCyCell(P.cmonth, cid, f, cell); return; }
       if (empty) {
         const v = isoDay(Date.now()), c = clientOf(cid);
         if (f === 'rec') { cySet(P.cmonth, cid, { rec: v }); toast((c ? c.name + ' : ' : '') + 'variables reçues aujourd’hui', 'C’est une relance', () => cySet(P.cmonth, cid, { rec: null, rel: v, relN: (row.relN || 0) + 1 })); return; }
@@ -7916,7 +8520,7 @@ function renderSettings() {
       <div class="setting"><div>Trous dans la journée<div class="d">Dans les Saisies : créneaux de votre horaire habituel sans aucune saisie, avec « Affecter » pour les saisir (pause de midi exclue, journées d’absence ignorées).</div></div><select data-s="gapMin">${[[0, 'Ne pas signaler'], [5, 'À partir de 5 min'], [10, 'À partir de 10 min'], [15, 'À partir de 15 min'], [30, 'À partir de 30 min'], [60, 'À partir d’une heure']].map(([v, l]) => `<option value="${v}" ${gapMin() === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
       <div class="setting"><div>Facturation par défaut<div class="d">Si ni la tâche ni le client n’imposent un choix. Le temps passé avec une personne est non facturable par défaut.</div></div><select data-s="defaultBillable"><option value="1" ${st.defaultBillable ? 'selected' : ''}>À facturer</option><option value="0" ${st.defaultBillable ? '' : 'selected'}>Non facturable</option></select></div>
     </div>
-    ${lissHTML()}`;
+    ${lissHTML()}${moSetHTML()}`;
   else if (tab === 'appareil') html += `<i data-b="affichage" data-half="1"></i><h2>Affichage</h2><div class="card settings">
       <div class="setting"><div>Couleur de l’application<div class="d">${esc(THEMES[themeKey()].l)} · sur cet appareil (l’icône de l’application installée reste verte)</div></div>${themeHTML()}</div>
       <div class="setting"><div>Figer les barres en haut de l’écran<div class="d">Sur ordinateur : barre et en-têtes du tableau de Mon cycle, en-tête et filtres du Carnet, filtres des Rapports. Sur téléphone : l’en-tête du carnet seulement.</div></div><select id="set-stick"><option value="1" ${lsGet('stick', '1') === '1' ? 'selected' : ''}>Oui</option><option value="0" ${lsGet('stick', '1') === '1' ? '' : 'selected'}>Non</option></select></div>
