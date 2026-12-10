@@ -1221,8 +1221,8 @@ const FIREBASE_CONFIG = {
   appId: "1:29403974929:web:d0b19351eb4f058155d0b0"
 };
 const FB_VERSION = '12.16.0';
-const APP_VERSION = '1.67.1';
-const APP_DATE = '04/12/2026';
+const APP_VERSION = '1.68.0';
+const APP_DATE = '10/12/2026';
 /* =========================================================
    Utilitaires
    ========================================================= */
@@ -2904,7 +2904,7 @@ const cbPeek = c => (c && c.cb) || {};
 function cbVirDate(c, mk) { const v = calDate(c, 'vir', mk); return v ? parseDay(v) : null; }
 function cbPointDone(cid, pid, on) { const c = clientOf(cid) || groupOf(cid); if (!c) return; const pt = cbOf(c).points.find(x => x.id === pid); if (!pt) return; if (on) pt.done = isoDay(Date.now()); else delete pt.done; touchMeta(); }
 function cbNextVir(c) { const v = { ...calGrp(c, 'vir'), ...(cbPeek(c).vir || {}) }, today = dayKey(Date.now()); return Object.values(v).filter(d => d >= today).sort()[0] || null; }
-const CY_LBL = { rec: { var: 'Avec variables', auto: 'Automatique (sans variables)', robot: 'Automate Silae' }, vir: { file: 'Fichier de virement envoyé', odep: 'OD + état des paiements', client: 'Client autonome', nc: 'Non concerné' }, dep: { next: 'Le lendemain des virements', valid: 'Le jour de la validation de la paie', fixed: 'Un jour fixe', nc: 'Non concerné (MySilae…)' } };
+const CY_LBL = { rec: { var: 'Avec variables', auto: 'Automatique (sans variables)', robot: 'Automate Silae' }, vir: { file: 'Fichier de virement envoyé', odep: 'OD + état des paiements', client: 'Client autonome', nc: 'Non concerné' }, dep: { next: 'Le lendemain des virements', valid: 'Le jour de la validation de la paie', fixed: 'Un jour fixe', client: 'Date choisie par le client', nc: 'Non concerné (MySilae…)' } };
 UI.cb = { f: 'mine', q: '' };
 function cbTileHTML(x, mk, today) {
   const b = cbPeek(x), mine = isMine(x), ccn = (b.ccn || [])[0], g = groupOf(x.group);
@@ -3100,6 +3100,7 @@ document.addEventListener('click', ev => { const z = ev.target.closest('[data-ui
 document.addEventListener('click', ev => { if (ev.target.closest('#dsc-btn')) toggleDsc(); else if (ev.target.closest('#help-btn')) openHelp(); else if (ev.target.closest('#ver')) openNews(null); });
 /* ---------- Nouveautés de la version et aide par écran (v1.45.0) ---------- */
 const NEWS = [
+  ['1.68.0', '10/12/2026', ['Paramètres du cycle : nouveau choix « Choix du client (date fixée à chaque fois) » pour le dépôt des bulletins. Pas de date calculée ni de rappel automatique ; la case reste à noter dans Mon cycle.']],
   ['1.67.1', '04/12/2026', ['Correctif : le mois de passage en production d’un dossier en montage se saisit sous la forme 01/2027 (ou « janvier 2027 ») sur tous les navigateurs ; le texte « undefined » et l’étiquette manquante sur la tuile sont corrigés, y compris pour un mois déjà saisi.']],
   ['1.67.0', '04/12/2026', ['Carnet : option « En montage » avec un mois de passage en production. Un dossier en montage reste hors de Mon cycle, des rappels, de la progression et de la Charge à venir jusqu’à ce mois ; étiquette sur sa tuile, filtre « En montage », ligne sous le tableau de Mon cycle et rappel « entre dans votre cycle de paie ce mois-ci ».', 'Mon cycle : une date posée sur une étape valide les étapes précédentes non renseignées (réception, prépa, 1er envoi, validation, fichier de virement, dépôt, DSN) : plus de rappel ni d’alerte pour elles, une coche ✓ discrète à la place (cliquer permet quand même de saisir une date).']],
   ['1.66.0', '20/11/2026', ['Mon cycle : la colonne « Fichier vir. » note l’envoi du fichier de virement ; la date effective des virements est celle du calendrier des virements du carnet (dossier ou groupe). Le dépôt « le lendemain des virements » et les autres échéances qui en dépendent (date des virements des modèles de messages) suivent la date effective, et non plus la date d’envoi du fichier.', 'Sans date au calendrier, la date d’envoi du fichier reste utilisée ; un fichier envoyé après la date prévue décale la date effective. Les info-bulles indiquent d’où vient la date.']],
@@ -5658,6 +5659,7 @@ function cyState(mk, c, row, f) {
   const ve = (f === 'vir' || f === 'dep') ? cyVirEff(mk, c, row) : null, cal = cbVirDate(c, mk);
   const why = f === 'vir' ? (cal ? ' · virements effectifs le ' + fmtDate(cal) + ' (calendrier des virements)' : ' · date par défaut : l’avant-veille de la fin du mois (renseignez le calendrier des virements du carnet)')
     : f === 'dep' && p.dep === 'next' && ve ? ' · lendemain des virements effectifs du ' + fmtDate(ve) + (cal ? ' (calendrier des virements)' : ' (date d’envoi du fichier : pas de date au calendrier)') : '';
+  if (!d && f === 'dep' && p.dep === 'client') return { st: 'todo', tip: 'Date de dépôt choisie par le client à chaque fois : pas de rappel automatique. Cliquer pour noter le dépôt.' };
   if (!d) return { st: 'todo', tip: f === 'dep' && p.dep === 'next' ? 'Échéance connue une fois le fichier de virement envoyé, ou d’après le calendrier des virements du carnet' : undefined };
   const lbl = f === 'vir' ? 'Fichier de virement à envoyer au plus tard le ' : 'Échéance : ';
   if (today > d) return { st: 'late', tip: lbl + fmtDate(d) + why };
@@ -6181,7 +6183,7 @@ function openCyParams(cid) {
       <label class="fld"><span>Relance si pas de validation</span><select id="cp-valdelay">${opt('', CY_VAL_DEF + ' jours ouvrés après l’envoi (par défaut)', p.valDelay == null ? '' : p.valDelay)}${[1, 3, 4, 5, 7].map(n => opt(n, n + ' jour' + (n > 1 ? 's' : '') + ' ouvré' + (n > 1 ? 's' : '') + ' après l’envoi', p.valDelay == null ? '' : p.valDelay)).join('')}${opt(0, 'Pas de relance', p.valDelay == null ? '' : p.valDelay)}</select></label></div>
       <div class="fld-row"><label class="fld"><span>Virements</span><select id="cp-vir">${opt('file', 'Fichier de virement envoyé', p.vir)}${opt('odep', 'OD + état des paiements', p.vir)}${opt('client', 'Client autonome', p.vir)}${opt('nc', 'Non concerné', p.vir)}</select></label>
       <label class="fld"><span>Échéance DSN</span><select id="cp-dsn">${opt(15, 'Le 15 du mois suivant', p.dsn)}${opt(5, 'Le 5 du mois suivant', p.dsn)}</select></label></div>
-      <div class="fld-row"><label class="fld"><span>Dépôt des bulletins</span><select id="cp-dep">${opt('next', 'Le lendemain des virements', p.dep)}${opt('valid', 'Le jour de la validation de la paie', p.dep)}${opt('fixed', 'Un jour fixe', p.dep)}${opt('nc', 'Non concerné (MySilae…)', p.dep)}</select></label>
+      <div class="fld-row"><label class="fld"><span>Dépôt des bulletins</span><select id="cp-dep">${opt('next', 'Le lendemain des virements', p.dep)}${opt('valid', 'Le jour de la validation de la paie', p.dep)}${opt('fixed', 'Un jour fixe', p.dep)}${opt('client', 'Choix du client (date fixée à chaque fois)', p.dep)}${opt('nc', 'Non concerné (MySilae…)', p.dep)}</select></label>
       <label class="fld"><span>Jour fixe de dépôt</span><input id="cp-depday" inputmode="numeric" value="${esc(p.depDay || '')}" placeholder="ex. 30, ou 1 (du mois suivant)"><span class="muted small" id="cp-dephint"></span></label></div>
       <label class="fld"><span>Remarque permanente (colonne Remarques)</span><textarea id="cp-notes" rows="3" placeholder="ex. Paies sur quel RIB ? · Virement au DJM-2 · MySilae uniquement">${esc(p.notes || '')}</textarea></label>
     </div>
