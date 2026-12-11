@@ -5,10 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Antevorta — temps & cycle de paie</title>
 <meta name="theme-color" content="#0d6656">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Antevorta">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d6656'/%3E%3Cg transform='translate(4.5 4) scale(.95)' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='13.5' r='8.3'/%3E%3Cpath d='M12 9.2v4.5l3 2.1M9.6 2.2h4.8'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1329,8 +1328,8 @@ const FIREBASE_CONFIG = {
   appId: "1:29403974929:web:d0b19351eb4f058155d0b0"
 };
 const FB_VERSION = '12.16.0';
-const APP_VERSION = '1.70.0';
-const APP_DATE = '10/12/2026';
+const APP_VERSION = '1.71.0';
+const APP_DATE = '11/12/2026';
 /* =========================================================
    Utilitaires
    ========================================================= */
@@ -3208,6 +3207,7 @@ document.addEventListener('click', ev => { const z = ev.target.closest('[data-ui
 document.addEventListener('click', ev => { if (ev.target.closest('#dsc-btn')) toggleDsc(); else if (ev.target.closest('#help-btn')) openHelp(); else if (ev.target.closest('#ver')) openNews(null); });
 /* ---------- Nouveautés de la version et aide par écran (v1.45.0) ---------- */
 const NEWS = [
+  ['1.71.0', '11/12/2026', ['Assistant de montage : nouvelle étape « Première DPAE » dans Accès et mandats, avant le rattachement du compte Urssaf. Elle suppose la fiche du premier salarié complétée ; c’est la DPAE qui active le compte Urssaf du client, après un délai plus ou moins long. Si vous avez modifié la liste des étapes, l’étape y est ajoutée une fois, au même endroit.']],
   ['1.70.0', '10/12/2026', ['Nouvel assistant de montage, dans le carnet de chaque dossier « En montage » : une liste de contrôle en 7 rubriques (juridique, caisses et organismes, accès et mandats, prévoyance et mutuelle, analyse réglementaire, mise en production, post-production). Chaque étape a un état (à faire, demandé, en attente, fait, non concerné), une date, un interlocuteur, une note et son journal ; une relance datée remonte dans « À faire aujourd’hui ».', 'Accès rapides complétés avec le SIREN du dossier (avis Sirene, Pappers, Annuaire des entreprises, net-entreprises, Urssaf, impots.gouv, Agirc-Arrco, codes risques AT/MP) et liens du cabinet (Réglages › Mon travail › Assistant de montage), aussi affichés sur les étapes concernées. Progression sur la tuile, journal du montage, export de la liste.', 'Rendez-vous d’analyse réglementaire : déroulement du cycle de paie, congés payés, journée de solidarité, points de la convention collective (modèle par IDCC), primes, accords et usages, compte rendu à exporter. Une fois validé par le client, Antevorta propose d’appliquer ses choix aux paramètres du cycle, aux calendriers et au calendrier annuel ; le bloc « Règles du dossier » les garde dans le carnet.', 'La liste des étapes est un modèle du cabinet modifiable dans les Réglages ; chaque dossier peut ajouter ses propres étapes.']],
   ['1.69.0', '10/12/2026', ['Dépôt des bulletins « Choix du client » : notez chaque mois la date annoncée par le client (clic sur la case Dépôts de Mon cycle). Elle s’affiche « ≈ 12/12 » dans la case et devient l’échéance du dépôt : case orange la veille, rappel « Déposer les bulletins » le jour J dans À faire aujourd’hui, rouge en cas de retard, Charge à venir.']],
   ['1.68.0', '10/12/2026', ['Paramètres du cycle : nouveau choix « Choix du client (date fixée à chaque fois) » pour le dépôt des bulletins. Pas de date calculée ni de rappel automatique ; la case reste à noter dans Mon cycle.']],
@@ -3941,7 +3941,8 @@ const MO_DEF = [
     MO_I('autres', 'Autres organismes conventionnels', 'À vérifier selon la convention collective', { ok: 'Validé' })] },
   { id: 'acc', t: 'Accès et mandats', sub: 'Comptes et délégations du cabinet', items: [
     MO_I('rnet', 'Rattachement au compte net-entreprises', 'Déclarant : le cabinet', { ok: 'Fait', lk: 'net' }),
-    MO_I('rurssaf', 'Rattachement du compte Urssaf', 'Espace tiers déclarant', { ok: 'Fait', lk: 'urssaf' }),
+    MO_I('dpae', 'Première DPAE', 'Fiche du premier salarié complétée · la DPAE active le compte Urssaf du client (délai variable)', { ok: 'Faite', lk: 'urssaf' }),
+    MO_I('rurssaf', 'Rattachement du compte Urssaf', 'Espace tiers déclarant · possible une fois le compte activé par la première DPAE', { ok: 'Fait', lk: 'urssaf' }),
     MO_I('murssaf', 'Mandat Urssaf', 'Validé d’office à la création, dès que le compte Urssaf est accessible', { ok: 'Validé', lk: 'urssaf', auto: 'rurssaf' }),
     MO_I('rib', 'RIB du client', 'Pour le paiement des cotisations sociales · reçu, jamais recopié ici', { ok: 'Reçu' }),
     MO_I('mpas', 'Mandat impots.gouv · prélèvement à la source', 'Mandat SEPA interentreprises créé dans l’espace professionnel, signé par le client', { ok: 'Validé', lk: 'impots' }),
@@ -3975,7 +3976,11 @@ const MO_DEF = [
 ];
 const MO_ST = { todo: 'À faire', ask: 'Demandé', wait: 'En attente', plan: 'Planifié', ok: 'Fait', na: 'Non concerné' };
 const MO_DEL = 5; // délai de relance par défaut, en jours ouvrés
-const moTpl = () => { const t = S.meta.settings.moTpl; return Array.isArray(t) && t.length ? t : MO_DEF; };
+const MO_MIG = [['dpae', 'acc', 'rurssaf']]; // étapes ajoutées à la liste de base après coup : [étape, rubrique, placée avant]
+const moTpl = () => { const st = S.meta.settings, t = st.moTpl; if (!(Array.isArray(t) && t.length)) return MO_DEF;
+  for (const [id, sec, before] of MO_MIG) { if ((st.moMig ||= []).includes(id)) continue; st.moMig.push(id); if (t.some(s => (s.items || []).some(it => it.id === id))) continue;
+    const def = MO_DEF.flatMap(s => s.items).find(it => it.id === id), S2 = t.find(s => s.id === sec) || t[0], i = (S2.items ||= []).findIndex(it => it.id === before); S2.items.splice(i < 0 ? S2.items.length : i, 0, { ...def }); }
+  return t; };
 const moOn = c => !!(c && !c.deletedAt && ((c.mont && c.mont.on) || c.mo));
 const moPeek = c => c.mo || { st: {}, j: [] };
 const moOf = c => { const m = (c.mo ||= {}); m.st ||= {}; m.j ||= []; if (!m.start) m.start = dayKey(Date.now()); return m; };
@@ -4328,7 +4333,7 @@ function moSetHTML() {
     <div class="setting"><div>Liens du cabinet<div class="d">Formulaires ou pages internes (ex. demandes de rattachement et de mandats), en tête des accès rapides et sur les étapes choisies : ${cl.length ? cl.map(k => esc(k.l || k.u)).join(', ') : 'aucun'}. Jamais d’identifiants ni de mots de passe.</div></div><button class="btn sm" data-mo="cab">Gérer…</button></div>
     <div class="setting"><div>Modèles par convention collective<div class="d">Points à aborder au rendez-vous d’analyse, enregistrés depuis la fiche du rendez-vous : ${cm.length ? cm.map(i => 'IDCC ' + idccStr(+i)).join(', ') : 'aucun pour l’instant'}.</div></div>${cm.length ? '<button class="btn sm" data-mo="ccnm">Voir…</button>' : ''}</div></div>`;
 }
-const MO_OKL = ['Fait', 'Reçu', 'Validé', 'Activée'];
+const MO_OKL = ['Fait', 'Faite', 'Reçu', 'Validé', 'Activée'];
 function openMoTpl() {
   let T = JSON.parse(JSON.stringify(moTpl()));
   const m = modal('<div id="mo-tpl"></div>', 'wide'), root = m.el.querySelector('#mo-tpl'), LK = moLinks({ name: '' });
