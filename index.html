@@ -1228,6 +1228,18 @@ textarea.copy{width:100%;height:160px;font-family:var(--mono);font-size:12px}
 .mo-clon .chk{display:flex;margin:2px 0}
 @media (prefers-color-scheme: dark){ .mo-ab.v{background:#2c2540;color:#c4b2ea} .mo-lk.cab{color:#b9a3e3} .mo-c-ask,.mo-c-plan,.mo-ab.b{color:#8fb8ee} .mo-c-wait,.mo-ab.o,.mo-na.late b{color:#f0a27e} .mo-info.late{color:#f5c3ab} }
 @media (max-width:640px){ .mo-it{grid-template-columns:24px minmax(0,1fr) auto 26px} .mo-it .mo-d{display:none} }
+.mo-ty{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:2px}
+.mo-ty .mo-opt{font-size:12px;padding:3px 10px}
+.mo-prev{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--bg)}
+.mo-prev .fld input{width:100%;box-sizing:border-box}
+.mo-prev-h{grid-column:1/-1;font-size:12px;font-weight:600;color:var(--ink-2)}
+.mo-bl{display:grid;gap:6px;border:1px solid var(--line);border-radius:10px;padding:10px}
+.mo-bl-r{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.mo-bl-r input[type=text],.mo-bl-r input:not([type]){flex:1 1 160px;min-width:0}
+.mo-bl-r.done input:not([type=checkbox]){text-decoration:line-through;color:var(--muted)}
+.dsn-drop{border:2px dashed var(--line-2);border-radius:12px;padding:22px;text-align:center;color:var(--ink-2);cursor:pointer}
+.dsn-drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.dsn-ap{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--surface-2)}
 </style>
 </head>
 <body>
@@ -1328,8 +1340,8 @@ const FIREBASE_CONFIG = {
   appId: "1:29403974929:web:d0b19351eb4f058155d0b0"
 };
 const FB_VERSION = '12.16.0';
-const APP_VERSION = '1.71.0';
-const APP_DATE = '11/12/2026';
+const APP_VERSION = '1.72.0';
+const APP_DATE = '13/12/2026';
 /* =========================================================
    Utilitaires
    ========================================================= */
@@ -3207,6 +3219,7 @@ document.addEventListener('click', ev => { const z = ev.target.closest('[data-ui
 document.addEventListener('click', ev => { if (ev.target.closest('#dsc-btn')) toggleDsc(); else if (ev.target.closest('#help-btn')) openHelp(); else if (ev.target.closest('#ver')) openNews(null); });
 /* ---------- Nouveautés de la version et aide par écran (v1.45.0) ---------- */
 const NEWS = [
+  ['1.72.0', '13/12/2026', ['Assistant de montage : type de montage au choix — création, reprise depuis une DSN, reprise depuis une sauvegarde Silae ou reprise manuelle. Une reprise ajoute la rubrique « Reprise du dossier » (lettre confraternelle, documents, compteurs, absences en cours, acomptes et saisies, étapes propres à la DSN, à la sauvegarde Silae ou à la saisie manuelle, changement de déclarant DSN) et retire la première DPAE, le compte Urssaf étant déjà actif.', 'Fiche « Ancien prestataire » (cabinet, interlocuteur, coordonnées, fin de mission, dernier mois traité) : il est proposé comme interlocuteur des étapes de reprise, et les relances remontent dans « À faire aujourd’hui ».', 'Paie à blanc de contrôle : mois contrôlé et écarts trouvés, à cocher une fois corrigés.', 'Lire une DSN : Antevorta lit le fichier sur place, sans le conserver ni garder de données individuelles, et propose de compléter le carnet (SIRET, convention collective, nombre de bulletins) et les étapes du montage (code APE, code risque et taux AT/MP, contrats de prévoyance et de mutuelle déclarés).']],
   ['1.71.0', '11/12/2026', ['Assistant de montage : nouvelle étape « Première DPAE » dans Accès et mandats, avant le rattachement du compte Urssaf. Elle suppose la fiche du premier salarié complétée ; c’est la DPAE qui active le compte Urssaf du client, après un délai plus ou moins long. Si vous avez modifié la liste des étapes, l’étape y est ajoutée une fois, au même endroit.']],
   ['1.70.0', '10/12/2026', ['Nouvel assistant de montage, dans le carnet de chaque dossier « En montage » : une liste de contrôle en 7 rubriques (juridique, caisses et organismes, accès et mandats, prévoyance et mutuelle, analyse réglementaire, mise en production, post-production). Chaque étape a un état (à faire, demandé, en attente, fait, non concerné), une date, un interlocuteur, une note et son journal ; une relance datée remonte dans « À faire aujourd’hui ».', 'Accès rapides complétés avec le SIREN du dossier (avis Sirene, Pappers, Annuaire des entreprises, net-entreprises, Urssaf, impots.gouv, Agirc-Arrco, codes risques AT/MP) et liens du cabinet (Réglages › Mon travail › Assistant de montage), aussi affichés sur les étapes concernées. Progression sur la tuile, journal du montage, export de la liste.', 'Rendez-vous d’analyse réglementaire : déroulement du cycle de paie, congés payés, journée de solidarité, points de la convention collective (modèle par IDCC), primes, accords et usages, compte rendu à exporter. Une fois validé par le client, Antevorta propose d’appliquer ses choix aux paramètres du cycle, aux calendriers et au calendrier annuel ; le bloc « Règles du dossier » les garde dans le carnet.', 'La liste des étapes est un modèle du cabinet modifiable dans les Réglages ; chaque dossier peut ajouter ses propres étapes.']],
   ['1.69.0', '10/12/2026', ['Dépôt des bulletins « Choix du client » : notez chaque mois la date annoncée par le client (clic sur la case Dépôts de Mon cycle). Elle s’affiche « ≈ 12/12 » dans la case et devient l’échéance du dépôt : case orange la veille, rappel « Déposer les bulletins » le jour J dans À faire aujourd’hui, rouge en cas de retard, Charge à venir.']],
@@ -3924,6 +3937,8 @@ function montTodo(today) { // passage en production : rappel la première semain
    settings.cabL = [{ id, l, u, on: [ids d'étapes] }] (liens du cabinet) ; settings.moCcn = { IDCC: [{ t, h, k }] } (modèles par convention)
    Jamais d'identifiants ni de mots de passe ; le RIB est seulement noté « reçu ». */
 const MO_I = (id, l, h, o = {}) => ({ id, l, h, ...o });
+const MO_REP = ['dsn', 'silae', 'man'];
+const MO_TY = { crea: 'Création', dsn: 'Reprise · DSN', silae: 'Reprise · sauvegarde Silae', man: 'Reprise manuelle' };
 const MO_DEF = [
   { id: 'jur', t: 'Juridique', sub: 'Identité de l’entreprise, code APE et convention collective', items: [
     MO_I('kbis', 'Extrait Kbis', 'Moins de 3 mois, demandé au client', { ok: 'Reçu', lk: 'pappers' }),
@@ -3931,6 +3946,24 @@ const MO_DEF = [
     MO_I('pappers', 'Fiche Pappers', 'Dirigeants, capital, établissements', { ok: 'Reçu', lk: 'pappers' }),
     MO_I('ape', 'Code APE', 'Activité principale de l’entreprise', { ok: 'Validé', lk: 'annu' }),
     MO_I('ccn', 'Convention collective', 'À reporter dans le bloc Identité du carnet', { ok: 'Validé', lk: 'annu' })] },
+  { id: 'rep', t: 'Reprise du dossier', sub: 'Ancien prestataire, données reprises, contrôle', items: [
+    MO_I('replettre', 'Lettre confraternelle', 'Si l’ancien prestataire est un cabinet d’expertise comptable', { ok: 'Envoyée', ty: MO_REP }),
+    MO_I('repdocs', 'Documents de l’ancien prestataire', 'Derniers bulletins, journaux de paie, registre du personnel, contrats', { ok: 'Reçus', ty: MO_REP }),
+    MO_I('repcpt', 'Compteurs des salariés', 'Congés payés, RTT, repos, au dernier mois traité', { ok: 'Reçus', ty: MO_REP }),
+    MO_I('repabs', 'Absences et situations en cours', 'Arrêts et subrogation, temps partiel thérapeutique, congés parentaux', { ok: 'Reçu', ty: MO_REP }),
+    MO_I('repavs', 'Acomptes, prêts et saisies sur salaire', 'Soldes restant à retenir', { ok: 'Reçu', ty: MO_REP }),
+    MO_I('repdsn', 'DSN de l’année obtenues', 'Toutes les DSN mensuelles de l’année, avec leurs comptes rendus · « Lire une DSN » complète le carnet', { ok: 'Reçues', ty: ['dsn'], lk: 'net' }),
+    MO_I('repdsnimp', 'Import des DSN dans Silae', 'Création des salariés, des contrats et des cumuls', { ok: 'Fait', ty: ['dsn'] }),
+    MO_I('repdsnctl', 'Contrôle des salariés et des contrats créés', 'Identifiants de contrat repris à l’identique, pour la continuité de la DSN', { ok: 'Validé', ty: ['dsn'] }),
+    MO_I('repdsncpl', 'Compléments absents de la DSN', 'Compteurs de congés et de RTT, rubriques propres au client', { ok: 'Fait', ty: ['dsn'] }),
+    MO_I('repsav', 'Sauvegarde Silae obtenue', 'Sauvegarde du dossier demandée à l’ancien prestataire', { ok: 'Reçue', ty: ['silae'] }),
+    MO_I('repsavrest', 'Restauration dans Silae', 'Dans l’environnement du cabinet', { ok: 'Fait', ty: ['silae'] }),
+    MO_I('repsavctl', 'Contrôle du paramétrage restauré', 'Organismes, taux, rubriques, profils', { ok: 'Validé', ty: ['silae'] }),
+    MO_I('repsavplan', 'Adaptation au plan de paie du cabinet', 'Rubriques et profils du cabinet', { ok: 'Fait', ty: ['silae'] }),
+    MO_I('repmansal', 'Création des salariés et des contrats', 'Depuis le registre du personnel et les contrats de travail', { ok: 'Fait', ty: ['man'] }),
+    MO_I('repmancum', 'Saisie des cumuls de l’année', 'Brut, net imposable, prélèvement à la source, heures supplémentaires… au dernier mois traité', { ok: 'Fait', ty: ['man'] }),
+    MO_I('repdecl', 'Changement de déclarant DSN', 'Le cabinet devient déclarant ; l’ancien prestataire cesse ses dépôts', { ok: 'Fait', ty: MO_REP, lk: 'net' }),
+    MO_I('repblanc', 'Paie à blanc de contrôle', 'Comparée au dernier bulletin de l’ancien prestataire · écarts notés dans le détail', { ok: 'Validée', ty: MO_REP })] },
   { id: 'org', t: 'Caisses et organismes', sub: 'Organismes rattachés au dossier', items: [
     MO_I('urssaf', 'Urssaf ou MSA', 'Régime général ou régime agricole', { ok: 'Validé', lk: 'urssaf' }),
     MO_I('atmp', 'Code risque AT/MP et taux', 'Attribué par la Carsat · compte AT/MP sur net-entreprises', { ok: 'Validé', lk: 'risque' }),
@@ -3941,7 +3974,7 @@ const MO_DEF = [
     MO_I('autres', 'Autres organismes conventionnels', 'À vérifier selon la convention collective', { ok: 'Validé' })] },
   { id: 'acc', t: 'Accès et mandats', sub: 'Comptes et délégations du cabinet', items: [
     MO_I('rnet', 'Rattachement au compte net-entreprises', 'Déclarant : le cabinet', { ok: 'Fait', lk: 'net' }),
-    MO_I('dpae', 'Première DPAE', 'Fiche du premier salarié complétée · la DPAE active le compte Urssaf du client (délai variable)', { ok: 'Faite', lk: 'urssaf' }),
+    MO_I('dpae', 'Première DPAE', 'Fiche du premier salarié complétée · la DPAE active le compte Urssaf du client (délai variable)', { ok: 'Faite', lk: 'urssaf', ty: ['crea'] }),
     MO_I('rurssaf', 'Rattachement du compte Urssaf', 'Espace tiers déclarant · possible une fois le compte activé par la première DPAE', { ok: 'Fait', lk: 'urssaf' }),
     MO_I('murssaf', 'Mandat Urssaf', 'Validé d’office à la création, dès que le compte Urssaf est accessible', { ok: 'Validé', lk: 'urssaf', auto: 'rurssaf' }),
     MO_I('rib', 'RIB du client', 'Pour le paiement des cotisations sociales · reçu, jamais recopié ici', { ok: 'Reçu' }),
@@ -3976,9 +4009,12 @@ const MO_DEF = [
 ];
 const MO_ST = { todo: 'À faire', ask: 'Demandé', wait: 'En attente', plan: 'Planifié', ok: 'Fait', na: 'Non concerné' };
 const MO_DEL = 5; // délai de relance par défaut, en jours ouvrés
-const MO_MIG = [['dpae', 'acc', 'rurssaf']]; // étapes ajoutées à la liste de base après coup : [étape, rubrique, placée avant]
+const MO_MIG = [['dpae', 'acc', 'rurssaf'], ['sec:rep', 'jur'], ['ty:dpae']]; // ajouts à la liste de base après coup : [étape, rubrique, placée avant] ; rubrique entière ; types d'une étape
 const moTpl = () => { const st = S.meta.settings, t = st.moTpl; if (!(Array.isArray(t) && t.length)) return MO_DEF;
-  for (const [id, sec, before] of MO_MIG) { if ((st.moMig ||= []).includes(id)) continue; st.moMig.push(id); if (t.some(s => (s.items || []).some(it => it.id === id))) continue;
+  for (const [id, sec, before] of MO_MIG) { if ((st.moMig ||= []).includes(id)) continue; st.moMig.push(id);
+    if (id.startsWith('sec:')) { const k = id.slice(4); if (!t.some(s => s.id === k)) { const d = JSON.parse(JSON.stringify(MO_DEF.find(s => s.id === k))), i = t.findIndex(s => s.id === sec); t.splice(i < 0 ? 1 : i + 1, 0, d); } continue; }
+    if (id.startsWith('ty:')) { const k = id.slice(3), d = MO_DEF.flatMap(s => s.items).find(it => it.id === k); for (const s of t) for (const it of s.items || []) if (it.id === k && !it.ty && d && d.ty) it.ty = [...d.ty]; continue; }
+    if (t.some(s => (s.items || []).some(it => it.id === id))) continue;
     const def = MO_DEF.flatMap(s => s.items).find(it => it.id === id), S2 = t.find(s => s.id === sec) || t[0], i = (S2.items ||= []).findIndex(it => it.id === before); S2.items.splice(i < 0 ? S2.items.length : i, 0, { ...def }); }
   return t; };
 const moOn = c => !!(c && !c.deletedAt && ((c.mont && c.mont.on) || c.mo));
@@ -3986,8 +4022,8 @@ const moPeek = c => c.mo || { st: {}, j: [] };
 const moOf = c => { const m = (c.mo ||= {}); m.st ||= {}; m.j ||= []; if (!m.start) m.start = dayKey(Date.now()); return m; };
 const cabL = () => (S.meta.settings.cabL || []).filter(x => x && x.u);
 function moSecs(c) {
-  const m = moPeek(c), T = moTpl(), ids = new Set(T.map(s => s.id));
-  const out = T.map(s => ({ ...s, items: [...(s.items || []), ...(m.add || []).filter(a => a.sec === s.id).map(a => ({ ok: 'Fait', ...a, own: 1 }))] }));
+  const m = moPeek(c), T = moTpl(), ids = new Set(T.map(s => s.id)), ty = m.type || 'crea', okTy = it => !it.ty || !it.ty.length || it.ty.includes(ty);
+  const out = T.map(s => ({ ...s, items: [...(s.items || []).filter(okTy), ...(m.add || []).filter(a => a.sec === s.id).map(a => ({ ok: 'Fait', ...a, own: 1 }))] })).filter(s => s.items.length || (s.id === 'rep' && ty !== 'crea'));
   const orph = (m.add || []).filter(a => !ids.has(a.sec)); if (orph.length) out.push({ id: '_', t: 'Autres étapes', sub: 'Propres à ce dossier', items: orph.map(a => ({ ok: 'Fait', ...a, own: 1 })) });
   return out;
 }
@@ -4012,7 +4048,7 @@ function moSet(c, it, patch, quiet) { // change l'état ou les champs d'une éta
   if ('s' in patch) {
     if (patch.s === 'todo') { if (it.auto) r.s = 'todo'; else delete r.s; }
     if (patch.s !== prevS && !('d' in patch)) { if (patch.s === 'todo') delete r.d; else r.d = today; }
-    if (patch.s === 'ask' || patch.s === 'wait') { if (!r.rel || prevS !== patch.s) r.rel = moRelOf(r, r.d); } else delete r.rel;
+    if (patch.s === 'ask' || patch.s === 'wait') { if (!r.who && it.id.startsWith('rep') && m.prev && m.prev.name) r.who = m.prev.who ? m.prev.who + ' (' + m.prev.name + ')' : m.prev.name; if (!r.rel || prevS !== patch.s) r.rel = moRelOf(r, r.d); } else delete r.rel;
   }
   if (Object.keys(r).length) m.st[it.id] = r; else delete m.st[it.id];
   if ('s' in patch && patch.s !== prevS && !quiet) moLog(c, it.id, it.l + ' : ' + moStLbl(it, patch.s).toLowerCase() + (r.who && (patch.s === 'ask' || patch.s === 'wait') ? ' (auprès de ' + r.who + ')' : ''));
@@ -4054,7 +4090,7 @@ function moRowHTML(c, it, L, today) {
   const dTxt = s === 'plan' && it.id === 'an' && an && an.rdv && an.rdv.d ? an.rdv.d : r.d;
   return `<div class="mo-it mo-s-${s}" data-mosid="${esc(it.id)}">
     <button class="mo-box ${s === 'ok' ? 'on' : ''}" data-mo="tick" title="${s === 'ok' ? 'Remettre à faire' : 'Marquer « ' + esc(moStLbl(it, 'ok')) + ' » aujourd’hui'}" aria-label="${esc(it.l)}">${s === 'ok' ? '✓' : ''}</button>
-    <div class="mo-l"><div class="mo-t">${esc(it.l)}${it.own ? ' <span class="muted small">· propre au dossier</span>' : ''}</div><div class="mo-h">${esc(it.h || '')}${r.imp ? ' · validé avec le rattachement' : ''}${r.who && s !== 'ok' && s !== 'todo' ? ' · auprès de ' + esc(r.who) : ''}${r.note ? ' · ' + esc(r.note.split('\n')[0]).slice(0, 80) : ''}${moStepLinks(c, it, L)}</div></div>
+    <div class="mo-l"><div class="mo-t">${esc(it.l)}${it.own ? ' <span class="muted small">· propre au dossier</span>' : ''}</div><div class="mo-h">${esc(it.h || '')}${r.imp ? ' · validé avec le rattachement' : ''}${r.who && s !== 'ok' && s !== 'todo' ? ' · auprès de ' + esc(r.who) : ''}${r.note ? ' · ' + esc(r.note.split('\n')[0]).slice(0, 80) : ''}${it.id === 'repblanc' ? moBlancTxt(c) : ''}${moStepLinks(c, it, L)}</div></div>
     <button class="mo-chip mo-c-${s}" data-mo="step" title="Changer l’état, noter une relance">${esc(moStLbl(it, s))}</button>
     <span class="mo-d">${dTxt ? moShort(dTxt) : '—'}${rel ? `<span class="mo-rel ${relLate ? 'late' : ''}" title="Relance prévue">⏰ ${moShort(rel)}</span>` : ''}</span>
     <button class="icon xs" data-mo="step" title="Détail de l’étape" aria-label="Détail de l’étape">${ICON.chev}</button></div>`;
@@ -4071,12 +4107,13 @@ function moBlockHTML(c) {
   const m = moPeek(c), secs = moSecs(c), stt = moStats(c, secs), L = moLinks(c), today = dayKey(Date.now()), nx = moNext(c, secs);
   const jr = (m.j || []).slice().sort((a, b) => b.t - a.t), jAll = UI.moJAll === c.id, jShow = jAll ? jr : jr.slice(0, 6);
   const secSt = s => moStats(c, [s]);
-  let h = `<i data-b="montage"></i><div class="toolbar"><h2>Assistant de montage</h2><span class="mo-prog">${stt.ok} / ${stt.n} étapes · ${stt.pct} %</span><span class="sp"></span><button class="btn sm ghost" data-mo="exp" title="Copier, imprimer ou télécharger la liste">${ICON.down} Exporter la liste</button><button class="btn sm" data-mo="an" title="Fiche du rendez-vous d’analyse réglementaire">Rendez-vous d’analyse</button></div>
+  let h = `<i data-b="montage"></i><div class="toolbar"><h2>Assistant de montage</h2><span class="mo-prog">${stt.ok} / ${stt.n} étapes · ${stt.pct} %</span><span class="sp"></span><button class="btn sm ghost" data-mo="dsn" title="Lire un fichier DSN pour compléter le carnet (le fichier n’est pas conservé)">Lire une DSN</button><button class="btn sm ghost" data-mo="exp" title="Copier, imprimer ou télécharger la liste">${ICON.down} Exporter la liste</button><button class="btn sm" data-mo="an" title="Fiche du rendez-vous d’analyse réglementaire">Rendez-vous d’analyse</button></div>
   <div class="card cb-sec mo-wrap">
     <div class="mo-sum">${moRing(stt.pct)}<div class="mo-sum-t"><div><b>${stt.pct} %</b> · ${stt.ok} étape${stt.ok > 1 ? 's' : ''} faite${stt.ok > 1 ? 's' : ''} sur ${stt.n}</div><div class="cb-hint">${m.start ? 'Commencé le ' + fmtDate(parseDay(m.start)) : 'Pas encore commencé'}${stt.wait ? ' · ' + stt.wait + ' étape' + (stt.wait > 1 ? 's' : '') + ' en attente d’un tiers' : ''}${nx[0] ? ' · prochaine action le ' + moShort(nx[0].d) : ''}${c.mont && c.mont.on && montProd(c) ? ' · production en ' + mkLabel(montProd(c)) : ''}</div>
+      <div class="mo-ty"><span class="cb-hint">Type de montage</span>${Object.entries(MO_TY).map(([k, l]) => `<button class="mo-opt ${(m.type || 'crea') === k ? 'on' : ''}" data-mo="type" data-ty="${k}">${esc(l)}</button>`).join('')}</div>
       <div class="mo-secs">${secs.map(s => { const x = secSt(s); return `<button class="mo-sc ${x.n && x.ok === x.n ? 'done' : ''}" data-mo="goto" data-sec="${esc(s.id)}">${esc(s.t)} ${x.ok}/${x.n}</button>`; }).join('')}</div></div></div>
     <div class="mo-grid"><div class="mo-main">${secs.map((s, i) => { const x = secSt(s); return `<section class="mo-sec" id="mo-sec-${esc(s.id)}"><div class="mo-sh"><span class="mo-n">${i + 1}</span><h3>${esc(s.t)}</h3><span class="mo-sub">${esc(s.sub || '')}</span><span class="sp"></span><span class="mo-cnt">${x.ok} / ${x.n}</span></div>
-      ${s.items.map(it => moRowHTML(c, it, L, today)).join('')}
+      ${s.id === 'rep' ? moPrevHTML(c) : ''}${s.items.map(it => moRowHTML(c, it, L, today)).join('')}
       <div class="mo-sf">${s.id === 'an' ? `<button class="btn sm ghost" data-mo="an">Ouvrir la fiche du rendez-vous</button>` : ''}<button class="linkish" data-mo="add" data-sec="${esc(s.id)}">＋ Ajouter une étape à ce dossier</button></div></section>`; }).join('')}</div>
     <aside class="mo-side">
       <div class="mo-box2"><div class="mo-bh"><h3>Accès rapides</h3><span class="cb-hint">${String(c.siret || '').replace(/\D/g, '').length === 14 ? 'complétés avec le SIREN du dossier' : 'renseignez le SIRET pour des liens directs'}</span></div>
@@ -4091,7 +4128,7 @@ function moBlockHTML(c) {
     </aside></div></div>`;
   return h;
 }
-const moTileTag = x => { if (x.deletedAt || !(x.mont && x.mont.on)) return ''; const s = moStats(x); if (!x.mo && !s.ok) return `<span class="tag-mo" title="Assistant de montage pas encore commencé">Montage 0/${s.n}</span>`; return `<span class="tag-mo ${s.n && s.ok === s.n ? 'done' : ''}" title="Assistant de montage : ${s.ok} étapes faites sur ${s.n}${s.wait ? ', ' + s.wait + ' en attente' : ''}"><i style="--p:${s.pct}%"></i>Montage ${s.ok}/${s.n}</span>`; };
+const moTileTag = x => { if (x.deletedAt || !(x.mont && x.mont.on)) return ''; const s = moStats(x), w = x.mo && x.mo.type && x.mo.type !== 'crea' ? 'Reprise' : 'Montage'; if (!x.mo && !s.ok) return `<span class="tag-mo" title="Assistant de montage pas encore commencé">${w} 0/${s.n}</span>`; return `<span class="tag-mo ${s.n && s.ok === s.n ? 'done' : ''}" title="${esc(MO_TY[(x.mo && x.mo.type) || 'crea'])} : ${s.ok} étapes faites sur ${s.n}${s.wait ? ', ' + s.wait + ' en attente' : ''}"><i style="--p:${s.pct}%"></i>${w} ${s.ok}/${s.n}</span>`; };
 // À faire aujourd'hui : relances des étapes et rendez-vous d'analyse
 function moTodo(today) {
   const items = [], tk = dayKey(today);
@@ -4129,7 +4166,7 @@ function openMoStep(cid, sid) {
         ${s === 'ask' || s === 'wait' ? `<label class="fld"><span>Relance prévue le</span><input type="date" data-mf="rel" value="${esc(r.rel || '')}"></label>` : ''}</div>
       <datalist id="mo-who-dl">${['Dirigeant', 'DRH', 'Expert-comptable', 'Urssaf', 'Organisme de prévoyance', 'Mutuelle', 'Banque'].map(v => `<option value="${v}">`).join('')}</datalist>
       ${(s === 'ask' || s === 'wait') && r.rel ? `<div class="mo-info ${r.rel <= today ? 'late' : ''}">⏰ La relance ${r.rel <= today ? 'est dans' : 'apparaîtra dans'} « À faire aujourd’hui »${r.rel <= today ? '' : ' le ' + moShort(r.rel)}.</div>` : ''}
-      <label class="fld"><span>Note</span><textarea data-mf="note" rows="3" placeholder="Ne jamais noter d’identifiants ni de mots de passe ici.">${esc(r.note || '')}</textarea></label>
+      ${it.id === 'repblanc' ? moBlancHTML(c) : ''}<label class="fld"><span>Note</span><textarea data-mf="note" rows="3" placeholder="Ne jamais noter d’identifiants ni de mots de passe ici.">${esc(r.note || '')}</textarea></label>
       <div><div style="display:flex;align-items:center;gap:8px"><span class="mo-lab">Journal de l’étape</span></div>
         <div class="mo-jadd"><input id="mo-sj" placeholder="Noter un échange, un envoi…" autocomplete="off"><button class="btn sm" data-mx="jadd">Noter</button></div>
         ${jr.map(e => `<div class="mo-j"><span class="d">${fmtDate(e.t).slice(0, 5)}</span><span class="x">${esc(e.x)}</span></div>`).join('') || '<div class="cb-hint">Rien de noté pour cette étape.</div>'}</div></div>
@@ -4137,8 +4174,9 @@ function openMoStep(cid, sid) {
     root.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', m.close));
   };
   root.addEventListener('click', ev => {
-    const x = moItem(c, sid); if (!x) return; const it = x.it, b = ev.target.closest('[data-ms],[data-mx]'); if (!b) return;
+    const x = moItem(c, sid); if (!x) return; const it = x.it, b = ev.target.closest('[data-ms],[data-mx],[data-bx]'); if (!b) return;
     if (b.dataset.ms) { moSet(c, it, { s: b.dataset.ms }); draw(); return; }
+    if (b.dataset.bx != null) { moBlancAct(c, b.dataset.bx, b.dataset.bi); draw(); return; }
     const a = b.dataset.mx;
     if (a === 'ok') { moSet(c, it, { s: 'ok' }); m.close(); toast(it.l + ' : ' + moStLbl(it, 'ok').toLowerCase()); }
     else if (a === 'rel') { moRelance(c, it); draw(); }
@@ -4147,7 +4185,8 @@ function openMoStep(cid, sid) {
     else if (a === 'del') { const mo = moOf(c), add = mo.add || [], i = add.findIndex(z => z.id === sid); if (i < 0) return; const [rm] = add.splice(i, 1), st = mo.st[sid]; delete mo.st[sid]; touchMeta(); m.close(); toast('Étape supprimée', 'Annuler', () => { add.splice(i, 0, rm); if (st) mo.st[sid] = st; mo.add = add; touchMeta(); }); }
   });
   root.addEventListener('change', ev => {
-    const t = ev.target, f = t.dataset.mf; if (!f) return; const x = moItem(c, sid); if (!x) return;
+    const t = ev.target; if (t.dataset.bf) { moBlancSet(c, t.dataset.bf, t.type === 'checkbox' ? t.checked : t.value.trim()); draw(); return; }
+    const f = t.dataset.mf; if (!f) return; const x = moItem(c, sid); if (!x) return;
     let v = t.value.trim(); if (f === 'del') v = v ? Math.max(1, Math.min(60, +v || MO_DEL)) : '';
     const p = { [f]: v }; const r = moStepSt(c, x.it);
     if ((f === 'del' || f === 'd') && (r.s === 'ask' || r.s === 'wait')) p.rel = moRelOf({ ...r, ...p }, f === 'd' ? v || null : r.d);
@@ -4341,12 +4380,12 @@ function openMoTpl() {
     root.innerHTML = `<div class="modal-h"><h3>Assistant de montage — liste des étapes du cabinet</h3><button class="icon" data-close>${ICON.close}</button></div>
     <div class="modal-b mo-tb"><div class="muted small">Commune à tous les dossiers. Une étape retirée disparaît des dossiers (leur état est gardé si vous la remettez avec le même nom interne). Les étapes de l’analyse réglementaire ouvrent la fiche du rendez-vous.</div>
       ${T.map((s, si) => `<div class="mo-ts"><div class="mo-tsh"><input data-tf="${si}.t" value="${esc(s.t)}" class="mo-tst"><input data-tf="${si}.sub" value="${esc(s.sub || '')}" placeholder="Sous-titre"><button class="icon xs" data-tm="${si}.-1" title="Monter">↑</button><button class="icon xs" data-tm="${si}.1" title="Descendre">↓</button><button class="icon xs" data-tx="${si}" title="Retirer la rubrique">${ICON.trash}</button></div>
-        ${(s.items || []).map((it, ii) => `<div class="mo-ti"><input data-tf="${si}.items.${ii}.l" value="${esc(it.l)}" placeholder="Étape"><input data-tf="${si}.items.${ii}.h" value="${esc(it.h || '')}" placeholder="Précision" class="an-hint"><select data-tf="${si}.items.${ii}.ok" title="Libellé une fois faite">${MO_OKL.map(v => `<option ${(it.ok || 'Fait') === v ? 'selected' : ''}>${v}</option>`).join('')}</select><select data-tf="${si}.items.${ii}.lk" title="Lien utile">${[['', 'Sans lien'], ...Object.entries(LK).map(([k, v]) => [k, v[1]])].map(([v, l]) => `<option value="${v}" ${(it.lk || '') === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select><button class="icon xs" data-tm="${si}.${ii}.-1" title="Monter">↑</button><button class="icon xs" data-tm="${si}.${ii}.1" title="Descendre">↓</button><button class="icon xs" data-tx="${si}.${ii}" title="Retirer l’étape">${ICON.trash}</button></div>`).join('')}
+        ${(s.items || []).map((it, ii) => `<div class="mo-ti"><input data-tf="${si}.items.${ii}.l" value="${esc(it.l)}" placeholder="Étape"><input data-tf="${si}.items.${ii}.h" value="${esc(it.h || '')}" placeholder="Précision" class="an-hint"><select data-tf="${si}.items.${ii}.ok" title="Libellé une fois faite">${MO_OKL.map(v => `<option ${(it.ok || 'Fait') === v ? 'selected' : ''}>${v}</option>`).join('')}</select><select data-tf="${si}.items.${ii}.lk" title="Lien utile">${[['', 'Sans lien'], ...Object.entries(LK).map(([k, v]) => [k, v[1]])].map(([v, l]) => `<option value="${v}" ${(it.lk || '') === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select><select data-tty="${si}.${ii}" title="Pour quel type de montage">${MO_TYE.map(([k, l]) => `<option value="${k}" ${moTyKey(it.ty) === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select><button class="icon xs" data-tm="${si}.${ii}.-1" title="Monter">↑</button><button class="icon xs" data-tm="${si}.${ii}.1" title="Descendre">↓</button><button class="icon xs" data-tx="${si}.${ii}" title="Retirer l’étape">${ICON.trash}</button></div>`).join('')}
         <button class="linkish" data-ta="${si}">＋ Ajouter une étape</button></div>`).join('')}
       <button class="btn sm" data-ta="sec">＋ Ajouter une rubrique</button></div>
     <div class="modal-f"><button class="btn ghost" data-tr>Revenir à la liste de base</button><span class="sp"></span><button class="btn" data-close>Annuler</button><button class="btn primary" data-ts>Enregistrer</button></div>`;
     root.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', m.close)); const bb = root.querySelector('.modal-b'); if (bb) bb.scrollTop = sc; };
-  root.addEventListener('change', ev => { const t = ev.target; if (!t.dataset.tf) return; const ks = t.dataset.tf.split('.'), last = ks.pop(); let o = T; for (const k of ks) o = o[k]; const v = t.value.trim(); if (v) o[last] = v; else if (last !== 't' && last !== 'l') delete o[last]; });
+  root.addEventListener('change', ev => { const t = ev.target; if (t.dataset.tty) { const [si, ii] = t.dataset.tty.split('.').map(Number), it = T[si].items[ii], v = (MO_TYE.find(x => x[0] === t.value) || [])[2]; if (v) it.ty = [...v]; else delete it.ty; return; } if (!t.dataset.tf) return; const ks = t.dataset.tf.split('.'), last = ks.pop(); let o = T; for (const k of ks) o = o[k]; const v = t.value.trim(); if (v) o[last] = v; else if (last !== 't' && last !== 'l') delete o[last]; });
   root.addEventListener('click', ev => { const b = ev.target.closest('[data-tm],[data-tx],[data-ta],[data-tr],[data-ts]'); if (!b) return;
     if (b.dataset.tm) { const a = b.dataset.tm.split('.').map(Number); if (a.length === 2) { const [i, d] = a, j = i + d; if (j < 0 || j >= T.length) return; [T[i], T[j]] = [T[j], T[i]]; } else { const [si, i, d] = a, L = T[si].items, j = i + d; if (j < 0 || j >= L.length) return; [L[i], L[j]] = [L[j], L[i]]; } draw(); return; }
     if (b.dataset.tx) { const a = b.dataset.tx.split('.').map(Number); if (a.length === 1) { if (!confirm('Retirer la rubrique « ' + T[a[0]].t + ' » et ses étapes ?')) return; T.splice(a[0], 1); } else T[a[0]].items.splice(a[1], 1); draw(); return; }
@@ -4394,12 +4433,139 @@ document.addEventListener('click', ev => {
   else if (a === 'step' || a === 'stepid') openMoStep(c.id, sid);
   else if (a === 'an') openMoAn(c.id);
   else if (a === 'exp') openMExport(moListM(c), moFn(c, 'montage'), 'Exporter la liste du montage');
+  else if (a === 'type') { const mo = moOf(c), old = mo.type || 'crea', v = b.dataset.ty; if (old === v) return; mo.type = v; moLog(c, null, 'Type de montage : ' + MO_TY[v]); touchMeta(); toast('Type de montage : ' + MO_TY[v], 'Annuler', () => { mo.type = old; touchMeta(); }); }
+  else if (a === 'dsn') openDsnRead(c.id);
   else if (a === 'goto') document.getElementById('mo-sec-' + b.dataset.sec)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   else if (a === 'jall') { UI.moJAll = UI.moJAll === c.id ? null : c.id; scheduleRender(); }
   else if (a === 'jadd') { const i = $('#mo-jt'), v = i && i.value.trim(); if (!v) { i?.focus(); return; } moLog(c, null, v); touchMeta(); toast('Noté au journal du montage'); }
   else if (a === 'jdel') { const mo = moOf(c), i = mo.j.findIndex(e => e.id === b.dataset.jid); if (i < 0) return; const [rm] = mo.j.splice(i, 1); touchMeta(); toast('Entrée supprimée', 'Annuler', () => { mo.j.splice(i, 0, rm); touchMeta(); }); }
   else if (a === 'add') { const l = (prompt('Nouvelle étape pour ' + c.name + ' :') || '').trim(); if (!l) return; const mo = moOf(c); (mo.add ||= []).push({ id: 'p' + newId(), sec: b.dataset.sec, l, h: '' }); moLog(c, null, 'Étape ajoutée : ' + l); touchMeta(); }
 });
+/* ---------- Reprises de dossiers et lecture d'une DSN (v1.72.0) ----------
+   client.mo.type = 'crea' | 'dsn' | 'silae' | 'man' ; client.mo.prev = { name, who, contact, fin, last } (ancien prestataire) ;
+   client.mo.blanc = { mk, e: [{ id, t, d, ok }] } (paie à blanc). La DSN lue n'est jamais conservée. */
+const MO_TYE = [['', 'Tous les montages', null], ['crea', 'Création seulement', ['crea']], ['rep', 'Toutes les reprises', MO_REP], ['dsn', 'Reprise · DSN', ['dsn']], ['silae', 'Reprise · Silae', ['silae']], ['man', 'Reprise manuelle', ['man']]];
+const moTyKey = ty => { if (!ty || !ty.length) return ''; const k = [...ty].sort().join(','); const f = MO_TYE.find(x => x[2] && [...x[2]].sort().join(',') === k); return f ? f[0] : ''; };
+function moPrevHTML(c) {
+  const p = moPeek(c).prev || {};
+  const f = (k, l, ph, type) => `<label class="fld"><span>${l}</span><input data-mop="${k}" ${type ? `type="${type}"` : ''} value="${esc(k === 'last' && p.last ? mkLabelShort(p.last) : p[k] || '')}" placeholder="${esc(ph)}"></label>`;
+  return `<div class="mo-prev"><div class="mo-prev-h">Ancien prestataire</div>${f('name', 'Cabinet ou service', 'ex. Cabinet Martin')}${f('who', 'Interlocuteur', 'ex. Mme Leroy, gestionnaire de paie')}${f('contact', 'E-mail ou téléphone', '')}${f('fin', 'Fin de sa mission', '', 'date')}${f('last', 'Dernier mois traité', 'MM/AAAA')}</div>`;
+}
+const mkLabelShort = mk => mk ? mk.slice(5, 7) + '/' + mk.slice(0, 4) : '';
+document.addEventListener('change', ev => {
+  const t = ev.target; if (!t.dataset || !t.dataset.mop || t.closest('.overlay')) return;
+  const c = UI.cbId ? clientOf(UI.cbId) : null; if (!c) return;
+  const mo = moOf(c), p = (mo.prev ||= {}), k = t.dataset.mop; let v = t.value.trim();
+  if (k === 'last' && v) { const mk = parseMk(v); if (!mk) { toast('Mois illisible : écrivez par exemple 11/2026'); return; } v = mk; }
+  if (v) p[k] = v; else delete p[k];
+  if (k === 'name' && v && !mo.j.some(e => e.x.startsWith('Ancien prestataire'))) moLog(c, null, 'Ancien prestataire : ' + v);
+  touchMeta();
+});
+/* Paie à blanc de contrôle */
+function moBlancTxt(c) {
+  const b = moPeek(c).blanc; if (!b || (!b.mk && !(b.e || []).length)) return '';
+  const n = (b.e || []).filter(x => x.t || x.d).length, k = (b.e || []).filter(x => (x.t || x.d) && !x.ok).length;
+  return ' · paie à blanc' + (b.mk ? ' de ' + mkLabelShort(b.mk) : '') + ' : ' + (n ? n + ' écart' + (n > 1 ? 's' : '') + (k ? ', ' + k + ' à corriger' : ', tous corrigés') : 'aucun écart noté');
+}
+function moBlancHTML(c) {
+  const b = moPeek(c).blanc || {}, E = b.e || [], k = E.filter(x => !x.ok).length;
+  return `<div class="mo-bl"><div class="mo-lab">Paie à blanc</div>
+    <div class="mo-f2"><label class="fld"><span>Mois contrôlé</span><input data-bf="mk" value="${esc(mkLabelShort(b.mk))}" placeholder="MM/AAAA"></label></div>
+    <div class="cb-hint">${E.length ? E.length + ' écart' + (E.length > 1 ? 's' : '') + ' noté' + (E.length > 1 ? 's' : '') + (k ? ' · ' + k + ' à corriger' : ' · tous corrigés') : 'Notez les écarts trouvés avec le dernier bulletin de l’ancien prestataire, puis cochez-les une fois corrigés.'}</div>
+    ${E.map((x, i) => `<div class="mo-bl-r ${x.ok ? 'done' : ''}"><input type="checkbox" data-bf="e.${i}.ok" ${x.ok ? 'checked' : ''} title="Corrigé"><input data-bf="e.${i}.t" value="${esc(x.t || '')}" placeholder="Salarié ou rubrique"><input data-bf="e.${i}.d" value="${esc(x.d || '')}" placeholder="Écart constaté, explication"><button class="icon xs" data-bx="del" data-bi="${i}" title="Retirer">${ICON.trash}</button></div>`).join('')}
+    <div><button class="linkish" data-bx="add">＋ Noter un écart</button></div></div>`;
+}
+function moBlancSet(c, path, v) {
+  const b = (moOf(c).blanc ||= { e: [] });
+  if (path === 'mk') { if (!v) { delete b.mk; touchMeta(); return; } const mk = parseMk(v); if (!mk) { toast('Mois illisible : écrivez par exemple 11/2026'); return; } b.mk = mk; touchMeta(); return; }
+  const [, i, f] = path.split('.'), x = (b.e ||= [])[+i]; if (!x) return;
+  if (f === 'ok') { if (v) x.ok = dayKey(Date.now()); else delete x.ok; if (v) moLog(c, 'repblanc', 'Écart corrigé : ' + [x.t, x.d].filter(Boolean).join(' — ')); }
+  else if (v) x[f] = v; else delete x[f];
+  touchMeta();
+}
+function moBlancAct(c, a, i) {
+  const b = (moOf(c).blanc ||= { e: [] }); b.e ||= [];
+  if (a === 'add') { b.e.push({ id: newId() }); touchMeta(); setTimeout(() => { const ins = document.querySelectorAll('#mo-step [data-bf$=".t"]'); ins[ins.length - 1]?.focus(); }, 40); }
+  else if (a === 'del') { const [rm] = b.e.splice(+i, 1); touchMeta(); toast('Écart retiré', 'Annuler', () => { b.e.splice(+i, 0, rm); touchMeta(); }); }
+}
+/* Lecture d'une DSN (norme NEODeS) : le fichier est lu sur cet appareil et n'est pas conservé ;
+   seules quelques informations de l'entreprise sont retenues, jamais de données individuelles. */
+function dsnParse(text) {
+  const R = { siren: '', nic: '', apen: '', apet: '', eff: null, nInd: 0, idcc: [], at: [], prev: [], mk: '', nEtab: 0 };
+  let curAt = '', curPrev = null; const seenAt = new Set(), seenId = new Set(), seenPrev = new Set();
+  for (const line of text.split(/\r?\n/)) {
+    const m = /^(S\d{2}\.G\d{2}\.\d{2}\.\d{3}),'(.*)'\s*$/.exec(line); if (!m) continue;
+    const k = m[1], v = m[2].trim();
+    if (k === 'S20.G00.05.005' && /^\d{8}$/.test(v)) R.mk = v.slice(4, 8) + '-' + v.slice(2, 4);
+    else if (k === 'S21.G00.06.001') R.siren = v;
+    else if (k === 'S21.G00.06.003') R.apen = v;
+    else if (k === 'S21.G00.11.001') { R.nEtab++; if (R.nEtab === 1) R.nic = v; }
+    else if (k === 'S21.G00.11.002') { if (R.nEtab <= 1) R.apet = v; }
+    else if (k === 'S21.G00.11.008') { if (R.nEtab <= 1 && v !== '') R.eff = +v; }
+    else if (k === 'S21.G00.15.001') { curPrev = { ref: v }; }
+    else if (k === 'S21.G00.15.002') { if (curPrev) { curPrev.org = v; const key = curPrev.org + '|' + curPrev.ref; if (!seenPrev.has(key)) { seenPrev.add(key); R.prev.push(curPrev); } } }
+    else if (k === 'S21.G00.15.003') { if (curPrev) curPrev.del = v; }
+    else if (k === 'S21.G00.30.002') R.nInd++;
+    else if (k === 'S21.G00.40.017') { if (!seenId.has(v)) { seenId.add(v); R.idcc.push(v); } }
+    else if (k === 'S21.G00.40.040') curAt = v;
+    else if (k === 'S21.G00.40.043') { const key = curAt + '|' + v; if (curAt && !seenAt.has(key)) { seenAt.add(key); R.at.push({ code: curAt, taux: v }); } }
+  }
+  return R;
+}
+const dsnTaux = v => String(v).replace('.', ',') + ' %';
+function dsnPlan(c, R) {
+  const out = [], b = cbPeek(c), siret = R.siren && R.nic ? R.siren + R.nic : '';
+  if (siret && /^\d{14}$/.test(siret) && String(c.siret || '').replace(/\D/g, '') !== siret) out.push({ t: 'SIRET : ' + fmtSiret(siret), d: c.siret ? 'remplace ' + fmtSiret(String(c.siret).replace(/\D/g, '')) : 'pour les liens directs (avis Sirene, Pappers…)', on: !c.siret, run: () => { c.siret = siret; } });
+  const newCcn = R.idcc.filter(i => /^\d{1,4}$/.test(i) && +i !== CCN_NONE && !(b.ccn || []).some(k => k.i === +i));
+  if (newCcn.length && !(b.ccn || []).some(ccnIsNone)) out.push({ t: 'Convention collective : ' + newCcn.map(i => 'IDCC ' + idccStr(+i) + (ccnOf(+i) ? ' (' + (ccnOf(+i)[2] || ccnOf(+i)[1]) + ')' : '')).join(', '), d: 'ajoutée au bloc Identité du carnet', on: true, run: () => { const bb = cbOf(c); bb.ccn ||= []; for (const i of newCcn) bb.ccn.push({ i: +i, t: ccnOf(+i) ? ccnOf(+i)[1] : 'IDCC ' + i }); } });
+  if (R.nInd) { const mk = montProd(c) || defaultCycleMonth(), cur = effBs(mk, c.id).n; if (cur !== R.nInd) out.push({ t: 'Nombre de bulletins : ' + R.nInd, d: 'salariés déclarés dans la DSN' + (R.mk ? ' de ' + mkLabelShort(R.mk) : '') + ', repris dans Mon cycle à partir de ' + mkLabel(mk) + (cur != null ? ' (au lieu de ' + cur + ')' : ''), on: cur == null, run: () => cySet(mk, c.id, { bs: R.nInd }) }); }
+  const step = (sid, note, ok) => { const x = moItem(c, sid); if (!x) return null; const r = moStepSt(c, x.it); return () => moSet(c, x.it, { ...(ok && r.s !== 'ok' && r.s !== 'na' ? { s: 'ok' } : {}), note: [r.note, note].filter(Boolean).join('\n') }, true); };
+  const ape = R.apen || R.apet; if (ape) { const run = step('ape', 'Code APE ' + ape + (R.apet && R.apet !== R.apen ? ' (établissement : ' + R.apet + ')' : '') + ' — lu dans la DSN', true); if (run) out.push({ t: 'Code APE : ' + ape, d: 'étape « Code APE » validée, avec une note', on: true, run }); }
+  if (R.at.length) { const txt = R.at.map(a => a.code + ' à ' + dsnTaux(a.taux)).join(', '), run = step('atmp', 'Code risque AT/MP ' + txt + ' — lu dans la DSN', R.at.length === 1); if (run) out.push({ t: 'Code risque et taux AT/MP : ' + txt, d: R.at.length === 1 ? 'étape « Code risque AT/MP et taux » validée, avec une note' : 'plusieurs codes : noté sur l’étape, à vérifier', on: true, run }); }
+  if (R.prev.length) { const txt = R.prev.map(p => 'organisme ' + p.org + ' · contrat ' + p.ref + (p.del ? ' · délégataire ' + p.del : '')).join(' ; '), run = step('prev', 'Contrats déclarés en DSN (prévoyance, santé) : ' + txt, false); if (run) out.push({ t: 'Contrats complémentaires déclarés : ' + R.prev.length, d: txt + ' — noté sur l’étape « Prévoyance obligatoire »', on: true, run }); }
+  return out;
+}
+function openDsnRead(cid) {
+  const c = clientOf(cid); if (!c) return;
+  const m = modal('<div id="dsn-rd"></div>', 'wide'), root = m.el.querySelector('#dsn-rd');
+  let R = null, plan = [], names = [];
+  const draw = () => {
+    root.innerHTML = `<div class="modal-h"><div><div class="muted small">${esc(c.name)} · Assistant de montage</div><h3>Lire une DSN</h3></div><button class="icon" data-close>${ICON.close}</button></div>
+    <div class="modal-b">${!R ? `<label class="dsn-drop" id="dsn-drop"><input type="file" id="dsn-f" multiple hidden><b>Déposez ici un fichier DSN</b><br><span class="small">ou cliquez pour le choisir (plusieurs mois possibles : le plus récent est retenu)</span></label>
+      <div class="cb-hint">Le fichier est lu sur cet appareil et n’est pas conservé. Antevorta n’en garde que les informations de l’entreprise que vous cochez ; aucune donnée individuelle des salariés n’est retenue.</div>`
+      : `<div class="muted small">${esc(names.join(', '))}${R.mk ? ' · DSN de ' + esc(mkLabel(R.mk)) : ''}${R.nEtab > 1 ? ' · ' + R.nEtab + ' établissements : le premier est retenu' : ''}${R.siren && c.siret && !String(c.siret).replace(/\D/g, '').startsWith(R.siren) ? ' · <b>attention : SIREN ' + esc(R.siren) + ' différent de celui du carnet</b>' : ''}</div>
+      ${plan.length ? plan.map((x, i) => `<label class="dsn-ap"><input type="checkbox" data-dpi="${i}" ${x.on ? 'checked' : ''}><span><b>${esc(x.t)}</b><span class="muted small" style="display:block">${esc(x.d)}</span></span></label>`).join('') : '<div class="muted">Rien de nouveau à reporter : le carnet et les étapes contiennent déjà ces informations.</div>'}
+      <div class="cb-hint">Lu aussi : ${R.nInd} salarié${R.nInd > 1 ? 's' : ''} déclaré${R.nInd > 1 ? 's' : ''}${R.eff != null ? ', effectif de fin de période ' + R.eff : ''}. Les codes des organismes complémentaires se retrouvent sur les fiches de paramétrage.</div>`}</div>
+    <div class="modal-f">${R ? '<button class="btn ghost" data-dagain>Lire un autre fichier</button>' : ''}<span class="sp"></span><button class="btn" data-close>${R && plan.length ? 'Annuler' : 'Fermer'}</button>${R && plan.length ? '<button class="btn primary" data-dgo>Compléter</button>' : ''}</div>`;
+    root.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', m.close));
+    const inp = root.querySelector('#dsn-f'), drop = root.querySelector('#dsn-drop');
+    if (inp) {
+      inp.addEventListener('change', () => read([...inp.files]));
+      drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
+      drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+      drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); read([...e.dataTransfer.files]); });
+    }
+  };
+  const read = async files => {
+    files = files.filter(f => f.size < 60e6); if (!files.length) return;
+    const res = [];
+    for (const f of files) { const txt = new TextDecoder('windows-1252').decode(await f.arrayBuffer()); const r = dsnParse(txt); if (r.siren || r.nInd) res.push([f.name, r]); }
+    if (!res.length) { toast('Ce fichier ne ressemble pas à une DSN (lignes « S21.G00… » introuvables)'); return; }
+    res.sort((a, b) => (b[1].mk || '').localeCompare(a[1].mk || '')); R = res[0][1]; names = res.map(x => x[0]); plan = dsnPlan(c, R); draw();
+  };
+  root.addEventListener('click', ev => {
+    if (ev.target.closest('[data-dagain]')) { R = null; draw(); return; }
+    if (!ev.target.closest('[data-dgo]')) return;
+    const snap = JSON.stringify({ siret: c.siret || null, ccn: (c.cb || {}).ccn || null, mo: c.mo || null }), mk = montProd(c) || defaultCycleMonth(), bs0 = cyRow(mk, c.id).bs;
+    const sel = [...root.querySelectorAll('[data-dpi]:checked')].map(i => plan[+i.dataset.dpi]); if (!sel.length) { m.close(); return; }
+    moOf(c); for (const x of sel) x.run();
+    moLog(c, 'repdsn', 'DSN' + (R.mk ? ' de ' + mkLabelShort(R.mk) : '') + ' lue : ' + sel.map(x => { const w = x.t.split(' : ')[0]; return w.charAt(0).toLowerCase() + w.slice(1); }).join(', ') + ' reporté' + (sel.length > 1 ? 's' : ''));
+    touchMeta(); m.close();
+    toast(sel.length + ' information' + (sel.length > 1 ? 's' : '') + ' reportée' + (sel.length > 1 ? 's' : '') + ' dans le carnet', 'Annuler', () => { const s0 = JSON.parse(snap); if (s0.siret) c.siret = s0.siret; else delete c.siret; if (s0.ccn) cbOf(c).ccn = s0.ccn; else if (c.cb) c.cb.ccn = []; if (s0.mo) c.mo = s0.mo; else delete c.mo; cySet(mk, c.id, { bs: bs0 == null ? '' : bs0 }); touchMeta(); });
+  });
+  draw();
+}
+
 document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target && ev.target.id === 'mo-jt') { ev.preventDefault(); document.querySelector('[data-mo=jadd]')?.click(); } });
 
 /* ---------- Copie d'un carnet (v1.44.0) : à la création d'un dossier ou depuis un carnet existant ----------
