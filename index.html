@@ -1340,8 +1340,8 @@ const FIREBASE_CONFIG = {
   appId: "1:29403974929:web:d0b19351eb4f058155d0b0"
 };
 const FB_VERSION = '12.16.0';
-const APP_VERSION = '1.72.0';
-const APP_DATE = '13/12/2026';
+const APP_VERSION = '1.72.1';
+const APP_DATE = '14/12/2026';
 /* =========================================================
    Utilitaires
    ========================================================= */
@@ -3219,6 +3219,7 @@ document.addEventListener('click', ev => { const z = ev.target.closest('[data-ui
 document.addEventListener('click', ev => { if (ev.target.closest('#dsc-btn')) toggleDsc(); else if (ev.target.closest('#help-btn')) openHelp(); else if (ev.target.closest('#ver')) openNews(null); });
 /* ---------- Nouveautés de la version et aide par écran (v1.45.0) ---------- */
 const NEWS = [
+  ['1.72.1', '14/12/2026', ['Correctif : une date tapée au clavier (ex. 12/10/2026) n’est plus enregistrée avec l’année « 0002 » dès le premier chiffre de l’année. La date n’est retenue qu’une fois l’année complète ; une date laissée incomplète reprend sa valeur précédente.']],
   ['1.72.0', '13/12/2026', ['Assistant de montage : type de montage au choix — création, reprise depuis une DSN, reprise depuis une sauvegarde Silae ou reprise manuelle. Une reprise ajoute la rubrique « Reprise du dossier » (lettre confraternelle, documents, compteurs, absences en cours, acomptes et saisies, étapes propres à la DSN, à la sauvegarde Silae ou à la saisie manuelle, changement de déclarant DSN) et retire la première DPAE, le compte Urssaf étant déjà actif.', 'Fiche « Ancien prestataire » (cabinet, interlocuteur, coordonnées, fin de mission, dernier mois traité) : il est proposé comme interlocuteur des étapes de reprise, et les relances remontent dans « À faire aujourd’hui ».', 'Paie à blanc de contrôle : mois contrôlé et écarts trouvés, à cocher une fois corrigés.', 'Lire une DSN : Antevorta lit le fichier sur place, sans le conserver ni garder de données individuelles, et propose de compléter le carnet (SIRET, convention collective, nombre de bulletins) et les étapes du montage (code APE, code risque et taux AT/MP, contrats de prévoyance et de mutuelle déclarés).']],
   ['1.71.0', '11/12/2026', ['Assistant de montage : nouvelle étape « Première DPAE » dans Accès et mandats, avant le rattachement du compte Urssaf. Elle suppose la fiche du premier salarié complétée ; c’est la DPAE qui active le compte Urssaf du client, après un délai plus ou moins long. Si vous avez modifié la liste des étapes, l’étape y est ajoutée une fois, au même endroit.']],
   ['1.70.0', '10/12/2026', ['Nouvel assistant de montage, dans le carnet de chaque dossier « En montage » : une liste de contrôle en 7 rubriques (juridique, caisses et organismes, accès et mandats, prévoyance et mutuelle, analyse réglementaire, mise en production, post-production). Chaque étape a un état (à faire, demandé, en attente, fait, non concerné), une date, un interlocuteur, une note et son journal ; une relance datée remonte dans « À faire aujourd’hui ».', 'Accès rapides complétés avec le SIREN du dossier (avis Sirene, Pappers, Annuaire des entreprises, net-entreprises, Urssaf, impots.gouv, Agirc-Arrco, codes risques AT/MP) et liens du cabinet (Réglages › Mon travail › Assistant de montage), aussi affichés sur les étapes concernées. Progression sur la tuile, journal du montage, export de la liste.', 'Rendez-vous d’analyse réglementaire : déroulement du cycle de paie, congés payés, journée de solidarité, points de la convention collective (modèle par IDCC), primes, accords et usages, compte rendu à exporter. Une fois validé par le client, Antevorta propose d’appliquer ses choix aux paramètres du cycle, aux calendriers et au calendrier annuel ; le bloc « Règles du dossier » les garde dans le carnet.', 'La liste des étapes est un modèle du cabinet modifiable dans les Réglages ; chaque dossier peut ajouter ses propres étapes.']],
@@ -3930,6 +3931,13 @@ function montTodo(today) { // passage en production : rappel la première semain
   for (const c of S.meta.clients) if (!c.deletedAt && !c.archived && isMine(c) && c.mont && c.mont.on && montProd(c) === cur && c.mont.seen !== cur) items.push({ mk: cur, cid: c.id, f: 'mont', txt: '🚀 ' + c.name + ' entre dans votre cycle de paie ce mois-ci (fin du montage)', d: today });
   return items;
 }
+
+/* Saisie d'une date au clavier (v1.72.1) : pendant la frappe de l'année, le navigateur signale déjà une date « complète »
+   (0002, 0020, 0202…) ; l'enregistrer redessinait l'écran et figeait cette année. Tant que l'année n'a pas 4 chiffres
+   plausibles (1900 à 2199), l'événement n'est pas transmis ; à la sortie du champ, une date incomplète reprend sa valeur. */
+const dateYearOk = v => { const y = +String(v || '').slice(0, 4); return !v || (y >= 1900 && y <= 2199); };
+['input', 'change'].forEach(t => window.addEventListener(t, ev => { const el = ev.target; if (el && el.tagName === 'INPUT' && el.type === 'date' && !dateYearOk(el.value)) ev.stopImmediatePropagation(); }, true));
+window.addEventListener('focusout', ev => { const el = ev.target; if (!el || el.tagName !== 'INPUT' || el.type !== 'date' || dateYearOk(el.value)) return; el.value = el.defaultValue || ''; toast('Date incomplète, non enregistrée : tapez l’année sur 4 chiffres (ex. 12/10/2026)'); }, true);
 /* ---------- Assistant de montage (v1.70.0) ----------
    client.mo = { start, st: { [id d'étape]: { s, d, who, del, rel, note } }, add: [{ id, sec, l, h }], j: [{ id, t, sid, x }], an: { … } }
      s : ask (demandé), wait (en attente), plan (planifié), ok (fait), na (non concerné) ; absent = à faire.
